@@ -6,32 +6,38 @@
   <title>四川乐龄学院 · 2027春季学期选课小助手</title>
   <style>
     :root {
-      /* 东方莫兰迪松石竹青 + 高级宣纸暖灰白（低饱和、零眩光、极度护眼） */
+      /* 中间区域保持干净高级的暖灰白 + 纯白卡片 + 黑灰分明文字 */
       --bg: #f5f6f4;
       --paper: #ffffff;
-      --ink: #1a1d1c;          /* 主标题/课程名：纯净深炭黑 */
-      --gray: #828885;         /* 副信息（老师/教室/学费/说明）：柔和中灰 */
-      --gray-light: #b6bcba;   /* 弱分隔符 */
-      --line: #e7e9e6;         /* 极细中性灰分割线 */
+      --ink: #1a1d1c;          /* 主题/课程名：纯净深炭黑 */
+      --gray: #7e8582;         /* 副信息（老师/教室/学费/说明）：柔和中灰 */
+      --gray-light: #b6bcb9;   /* 弱引导符 */
+      --line: #e7e9e6;         /* 极细中性分割线 */
 
-      /* 低饱和雅致竹青（克制点睛） */
-      --accent: #356354;
-      --accent-soft: #edf3f0;
-      --accent-border: #cddbd5;
+      /* 顶部：明润有生机的春日嫩叶绿（明亮温暖、激发报课兴趣） */
+      --spring-1: #24914e;
+      --spring-2: #47b86b;
+      --accent: #2b9855;
+      --accent-deep: #1d7e42;
+      --accent-soft: #ebf7ef;
+      --accent-border: #bce2c8;
 
-      /* 底部「我的课表」：温润暖香槟金（与界面区分，柔和不刺眼） */
-      --gold-bg: #f5e4bc;
-      --gold-bg-empty: #faf3e3;
-      --gold-border: #dfc58b;
-      --gold-ink: #523b12;
-      --gold-btn: #5c4214;
+      /* 底部「我的课表」与金额高亮：明朗向阳金黄 & 醒目暖琥珀橙 */
+      --yellow-1: #ffd646;
+      --yellow-2: #ffbb1e;
+      --yellow-empty-1: #ffe88f;
+      --yellow-empty-2: #ffd75e;
+      --yellow-border: #e8a412;
+      --yellow-ink: #4d2c00;
+      --yellow-btn: #543100;
+      --highlight-orange: #d85a12;
 
-      /* 冲突提示：克制豆沙红 */
-      --red: #c2473b;
+      /* 冲突提示 */
+      --red: #c64538;
       --red-bg: #fcf2f1;
       --red-line: #ecc4c0;
 
-      --shadow-card: 0 2px 8px rgba(20, 26, 23, 0.035);
+      --shadow-card: 0 2px 10px rgba(20, 28, 23, 0.04);
       --radius-lg: 16px;
       --radius-md: 13px;
     }
@@ -48,6 +54,7 @@
       color: var(--ink);
       background: var(--bg);
       min-height: 100vh;
+      min-height: 100dvh;
       font-size: 18px;
       line-height: 1.35;
       -webkit-font-smoothing: antialiased;
@@ -66,37 +73,67 @@
       max-width: 660px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 76px;
+      min-height: 100dvh;
+      padding-bottom: 74px;
     }
 
-    /* ========== 顶部低饱和松石竹青题头（沉静温润、不刺眼） ========== */
+    /* 首页满屏弹性铺满布局 */
+    .app-shell.is-home {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+
+    /* 纯净截屏模式：隐藏底部空距 */
+    .app-shell.is-clean-shot {
+      padding-bottom: 20px;
+    }
+
+    /* ========== 顶部明润春叶绿横幅 ========== */
     .hero-header {
-      background: #356354;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--spring-1) 0%, #34a55d 52%, var(--spring-2) 100%);
       color: #ffffff;
-      padding: 20px 18px 18px;
-      border-radius: 0 0 20px 20px;
+      padding: 25px 18px 23px;
+      border-radius: 0 0 22px 22px;
       text-align: center;
+      box-shadow: 0 6px 20px rgba(36, 145, 78, 0.20);
+      flex-shrink: 0;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      right: -32px;
+      top: -32px;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 250, 200, 0.26) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
     }
 
     .hero-header.compact {
       padding: 11px 16px;
       border-radius: 0 0 14px 14px;
+      box-shadow: 0 3px 12px rgba(36, 145, 78, 0.15);
     }
 
     .hero-school {
       margin: 0;
-      font-size: 25px;
+      font-size: 27px;
       line-height: 1.24;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.5px;
     }
 
     .hero-subtitle-main {
-      margin: 3px 0 0;
-      font-size: 19px;
+      margin: 4px 0 0;
+      font-size: 20px;
       line-height: 1.28;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.90);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.96);
     }
 
     .hero-header.compact .hero-school {
@@ -108,71 +145,89 @@
       font-size: 17px;
       display: inline;
       margin: 0 0 0 6px;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.93);
     }
 
-    /* 椭圆形框框提示语 */
     .hero-oval-tip {
-      margin: 12px auto 0;
+      margin: 13px auto 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 5px 18px;
+      padding: 6px 20px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      color: rgba(255, 255, 255, 0.94);
-      font-size: 15px;
-      font-weight: 400;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 500;
       line-height: 1.3;
     }
 
     .main-wrap {
-      padding: 14px 14px 10px;
+      padding: 13px 14px 12px;
+    }
+
+    .app-shell.is-home .main-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 15px 12px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* ========== 首页：无简笔画极简高级 2x2 导览卡 ========== */
+    /* ========== 首页：满屏铺展四宫格 + 上课与报名咨询 ========== */
+    #homeView {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      max-height: 690px;
+    }
+
     .welcome-tip {
-      margin: 2px 2px 11px;
+      margin: 0 2px 12px;
+      flex-shrink: 0;
     }
 
     .welcome-tip h2 {
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .entry-grid {
+      flex: 1 1 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 11px;
+      grid-auto-rows: 1fr;
+      gap: 13px;
+      min-height: 290px;
     }
 
     .entry-card {
-      position: relative;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px 17px;
+      border-radius: 18px;
+      padding: 22px 17px;
       text-align: left;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 112px;
+      justify-content: center;
+      gap: 10px;
+      min-height: 140px;
       box-shadow: var(--shadow-card);
-      transition: background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .entry-card:active,
     .entry-card:hover {
-      background: #fafcfb;
+      background: #fafdfb;
       border-color: var(--accent-border);
+      box-shadow: 0 6px 18px rgba(36, 145, 78, 0.08);
+      transform: translateY(-1px);
     }
 
     .entry-card-top {
@@ -183,41 +238,42 @@
     }
 
     .entry-card-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.25;
       color: var(--ink);
     }
 
     .entry-card-arrow {
-      font-size: 20px;
+      font-size: 22px;
       color: var(--gray-light);
       font-weight: 400;
       line-height: 1;
     }
 
     .entry-card-desc {
-      font-size: 15.5px;
-      line-height: 1.38;
+      font-size: 16px;
+      line-height: 1.45;
       color: var(--gray);
       font-weight: 400;
     }
 
-    /* 首页学院信息卡片 */
+    /* 首页底部学院信息卡片（精简无多余括号解释） */
     .campus-info-card {
-      margin-top: 14px;
+      margin-top: 15px;
+      flex-shrink: 0;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
+      border-radius: 16px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-card);
     }
 
     .campus-info-title {
-      font-size: 16px;
+      font-size: 17.5px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .campus-info-list {
@@ -225,14 +281,14 @@
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 4px;
-      font-size: 15px;
-      line-height: 1.4;
+      gap: 5px;
+      font-size: 16px;
+      line-height: 1.42;
       color: var(--gray);
       font-weight: 400;
     }
 
-    /* ========== 子页面极简导航与路径条 ========== */
+    /* ========== 子页面极简导航（无重复标题框） ========== */
     .sub-topbar {
       display: flex;
       align-items: center;
@@ -260,14 +316,14 @@
     }
 
     .nav-btn.home-link {
-      color: var(--accent);
+      color: var(--accent-deep);
     }
 
     .breadcrumb-bar {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 11px;
-      padding: 9px 12px;
+      padding: 10px 13px;
       margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
@@ -278,7 +334,7 @@
     }
 
     .breadcrumb-text {
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.25;
@@ -309,19 +365,20 @@
       box-shadow: var(--shadow-card);
     }
 
+    .step-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .step-heading {
-      margin: 0 0 3px;
-      font-size: 20px;
+      margin: 0;
+      font-size: 19.5px;
       font-weight: 700;
       line-height: 1.25;
       color: var(--ink);
-    }
-
-    .step-subhint {
-      margin: 0 0 12px;
-      font-size: 15px;
-      color: var(--gray);
-      font-weight: 400;
     }
 
     .list-count-bar {
@@ -442,7 +499,7 @@
       font-weight: 600;
     }
 
-    /* ========== 极简高级两行课程卡片（黑字课名 + 灰字详情 + 右侧雅青圆加号） ========== */
+    /* ========== 极简高级两行课程卡片 ========== */
     .course-list-wrap {
       display: grid;
       gap: 8px;
@@ -477,8 +534,8 @@
     }
 
     .course-card.is-selected {
-      background: #f9fbfa;
-      border-color: #b7ccc3;
+      background: #f8fcf9;
+      border-color: #a9d8b8;
     }
 
     .course-card.has-conflict {
@@ -532,7 +589,6 @@
       line-height: 1.35;
     }
 
-    /* 右侧雅青底圆形「＋」号按钮 */
     .plus-action-btn {
       flex-shrink: 0;
       width: 38px;
@@ -542,6 +598,7 @@
       color: #ffffff;
       display: grid;
       place-items: center;
+      box-shadow: 0 2px 8px rgba(43, 152, 85, 0.25);
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
@@ -550,14 +607,16 @@
     }
 
     .plus-action-btn.is-added {
-      background: #d6a449;
-      color: #ffffff;
+      background: #ffb824;
+      color: #4d2c00;
+      box-shadow: 0 2px 8px rgba(245, 175, 25, 0.28);
     }
 
     .plus-action-btn.is-conflict-btn {
       background: var(--red-bg);
       color: var(--red);
       border: 1.5px solid #e2a8a2;
+      box-shadow: none;
     }
 
     .conflict-banner {
@@ -582,91 +641,123 @@
       font-weight: 600;
     }
 
-    /* ========== 我的课表（成果页） ========== */
-    .plan-summary-hero {
+    /* ========== 我的课表：上下拉通整版排版（无多余日期地点，头部醒目撞色区分） ========== */
+    .plan-full-sheet {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 16px 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(20, 30, 24, 0.05);
     }
 
-    .plan-summary-top {
+    /* 整版课表头部：用淡雅春绿底纹 + 醒目春绿标题 + 暖琥珀橙金额字色与下方课程列表拉开鲜明区分 */
+    .plan-sheet-head {
+      background: linear-gradient(180deg, #eef9f1 0%, #f8fcf9 100%);
+      border-bottom: 1.5px solid #d5ecdd;
+      padding: 18px 18px 16px;
+    }
+
+    .plan-sheet-head-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 4px;
+      margin-bottom: 7px;
     }
 
-    .plan-summary-title {
+    .plan-sheet-title {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent-deep);
+      letter-spacing: 0.3px;
     }
 
     .plan-clear-btn {
-      background: var(--bg);
-      border: 1px solid #dcded9;
-      color: var(--gray);
+      background: #ffffff;
+      border: 1px solid #cde2d4;
+      color: #5c7063;
       padding: 4px 10px;
       border-radius: 7px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
     }
 
-    .plan-total-numbers {
-      font-size: 18px;
+    .plan-sheet-summary {
+      font-size: 19px;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-deep);
+      line-height: 1.3;
     }
 
-    .plan-start-note {
-      margin-top: 4px;
-      font-size: 14.5px;
-      color: var(--gray);
+    .plan-sheet-summary .num-highlight {
+      color: var(--highlight-orange);
+      font-size: 21px;
+      font-weight: 800;
     }
 
-    .plan-conflict-alert {
+    .plan-conflict-strip {
       background: var(--red-bg);
-      border: 1px solid var(--red-line);
+      border-bottom: 1px solid var(--red-line);
       color: var(--red);
-      border-radius: var(--radius-md);
-      padding: 10px 13px;
-      margin-bottom: 12px;
-      font-size: 15.5px;
+      padding: 10px 18px;
+      font-size: 15px;
       font-weight: 600;
       line-height: 1.45;
     }
 
-    .plan-item-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 8px;
+    /* 上下拉通的星期与课程行（同一张整版白纸内无缝贯通） */
+    .plan-sheet-body {
+      padding: 4px 18px 8px;
+    }
+
+    .plan-day-section {
+      padding: 12px 0 4px;
+    }
+
+    .plan-day-section + .plan-day-section {
+      border-top: 1px solid #eceee9;
+    }
+
+    .plan-day-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-deep);
+      margin-bottom: 6px;
+    }
+
+    .plan-day-tag::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .plan-row {
+      padding: 9px 0;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
       align-items: center;
-      box-shadow: var(--shadow-card);
     }
 
-    .plan-item-card.conflict-item {
-      border-color: var(--red-line);
+    .plan-row + .plan-row {
+      border-top: 1px dashed #eff1ee;
     }
 
-    .plan-item-name {
-      font-size: 19px;
+    .plan-row-name {
+      font-size: 19.5px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 3px;
-      line-height: 1.26;
+      line-height: 1.28;
     }
 
-    .plan-item-meta {
+    .plan-row-meta {
       font-size: 15.5px;
       color: var(--gray);
       font-weight: 400;
@@ -674,88 +765,93 @@
     }
 
     .plan-remove-btn {
-      min-height: 34px;
-      padding: 0 11px;
-      border-radius: 8px;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 7px;
       background: var(--bg);
-      border: 1px solid #dcded9;
-      color: #686e6b;
-      font-size: 14.5px;
+      border: 1px solid #e0e2de;
+      color: #767c79;
+      font-size: 14px;
       font-weight: 500;
       white-space: nowrap;
+    }
+
+    /* 整版课表下方操作区：截屏留存 + 复制文字 */
+    .plan-bottom-actions {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-screenshot-mode {
+      min-height: 50px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--spring-1) 0%, var(--spring-2) 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(36, 145, 78, 0.22);
+    }
+
+    .btn-copy-text {
+      min-height: 50px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--yellow-1) 0%, var(--yellow-2) 100%);
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow-ink);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(235, 165, 15, 0.20);
     }
 
     .continue-add-btn {
       width: 100%;
       min-height: 44px;
-      margin: 4px 0 14px;
-      border-radius: 11px;
-      background: var(--paper);
-      border: 1px dashed #b9c4be;
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .save-actions-box {
+      border-radius: 12px;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 15px 14px;
-      display: grid;
-      gap: 10px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .save-box-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
       color: var(--ink);
-    }
-
-    .primary-action-btn {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 18.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .secondary-action-btn {
-      width: 100%;
-      min-height: 46px;
-      border-radius: 12px;
-      background: var(--gold-bg-empty);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-ink);
-      font-size: 17.5px;
+      font-size: 16.5px;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .screenshot-tip-box {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14.5px;
-      font-weight: 400;
+    /* 纯净截屏状态下隐藏编辑与操作控件，让整版课表一尘不染 */
+    .is-clean-shot .sub-topbar,
+    .is-clean-shot .plan-clear-btn,
+    .is-clean-shot .plan-remove-btn,
+    .is-clean-shot .plan-bottom-actions {
+      display: none !important;
+    }
+
+    .clean-shot-hint {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 15px;
       color: var(--gray);
-      line-height: 1.5;
+    }
+
+    .is-clean-shot .clean-shot-hint {
+      display: block;
     }
 
     .empty-plan-box {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 30px 18px;
+      padding: 32px 18px;
       text-align: center;
       box-shadow: var(--shadow-card);
     }
@@ -772,43 +868,43 @@
       color: var(--gray);
     }
 
-    /* ========== 底部小巧温润暖香槟金「我的课表」悬浮胶囊（异色区分、柔和护眼） ========== */
+    /* ========== 底部明朗暖阳金黄「我的课表」悬浮胶囊 ========== */
     .floating-bar-wrap {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
-      padding: 6px 16px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 16px calc(10px + env(safe-area-inset-bottom));
       pointer-events: none;
     }
 
     .floating-bar {
       pointer-events: auto;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      background: var(--gold-bg);
-      color: var(--gold-ink);
-      border: 1px solid var(--gold-border);
+      background: linear-gradient(135deg, var(--yellow-1) 0%, var(--yellow-2) 100%);
+      color: var(--yellow-ink);
+      border: 1px solid var(--yellow-border);
       border-radius: 999px;
-      padding: 6px 8px 6px 16px;
-      min-height: 44px;
+      padding: 6px 8px 6px 17px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 16px rgba(120, 90, 30, 0.14);
+      box-shadow: 0 6px 20px rgba(235, 160, 15, 0.28);
     }
 
     .floating-bar.is-empty {
-      background: var(--gold-bg-empty);
-      color: var(--gold-ink);
-      border: 1px solid #e5d4ab;
-      box-shadow: 0 3px 12px rgba(120, 90, 30, 0.08);
+      background: linear-gradient(135deg, var(--yellow-empty-1) 0%, var(--yellow-empty-2) 100%);
+      color: var(--yellow-ink);
+      border: 1px solid #ebb22d;
+      box-shadow: 0 5px 16px rgba(230, 160, 20, 0.20);
     }
 
     .floating-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.2;
       white-space: nowrap;
@@ -818,23 +914,18 @@
 
     .floating-go-btn {
       flex-shrink: 0;
-      height: 30px;
-      padding: 0 12px;
+      height: 32px;
+      padding: 0 13px;
       border-radius: 999px;
-      background: var(--gold-btn);
-      color: #fffaf0;
+      background: var(--yellow-btn);
+      color: #fffbeb;
       font-size: 14.5px;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
     }
 
-    .floating-bar.is-empty .floating-go-btn {
-      background: #e9d29c;
-      color: var(--gold-ink);
-    }
-
-    /* ========== 弹窗：冲突提醒 & 课表长图预览 ========== */
+    /* ========== 冲突提醒弹窗 ========== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -898,64 +989,15 @@
     }
 
     .modal-btn.replace {
-      background: var(--gold-bg-empty);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-ink);
+      background: #ffe88f;
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow-ink);
     }
 
     .modal-btn.keep-both {
       background: var(--bg);
       color: var(--gray);
       font-size: 16px;
-    }
-
-    /* 图片预览弹窗 */
-    .poster-modal-card {
-      width: min(100%, 500px);
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--paper);
-      border-radius: 18px;
-      padding: 14px 14px 16px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
-    }
-
-    .poster-guide-banner {
-      flex-shrink: 0;
-      background: var(--gold-bg-empty);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-ink);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.38;
-      margin-bottom: 9px;
-      text-align: center;
-    }
-
-    .poster-img-box {
-      flex: 1 1 auto;
-      min-height: 180px;
-      overflow-y: auto;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--bg);
-      margin-bottom: 10px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .poster-img-box img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .poster-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
     }
 
     /* 轻提示 Toast */
@@ -965,29 +1007,29 @@
       top: 16px;
       transform: translateX(-50%);
       z-index: 120;
-      background: rgba(26, 29, 28, 0.90);
+      background: rgba(26, 29, 28, 0.92);
       color: #ffffff;
-      padding: 9px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 500;
       max-width: 90vw;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
 
     @media (max-width: 370px) {
-      .hero-school { font-size: 23px; }
-      .hero-subtitle-main { font-size: 17.5px; }
-      .hero-oval-tip { font-size: 14px; padding: 4px 13px; }
-      .entry-card { padding: 15px 13px; min-height: 104px; }
-      .entry-card-title { font-size: 19.5px; }
+      .hero-school { font-size: 24px; }
+      .hero-subtitle-main { font-size: 18px; }
+      .hero-oval-tip { font-size: 14px; padding: 5px 14px; }
+      .entry-card { padding: 17px 14px; min-height: 124px; }
+      .entry-card-title { font-size: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 顶部沉静松石竹青题头 -->
+  <div class="app-shell is-home" id="appShell">
+    <!-- 顶部明润春叶绿题头 -->
     <header class="hero-header" id="heroHeader">
       <h1 class="hero-school">四川乐龄学院</h1>
       <div class="hero-subtitle-main">2027春季学期选课小助手</div>
@@ -995,7 +1037,7 @@
     </header>
 
     <main class="main-wrap">
-      <!-- ==================== 首页：纯粹高级无简笔画四宫格 ==================== -->
+      <!-- ==================== 首页：满屏饱满四宫格 + 上课与报名咨询 ==================== -->
       <section id="homeView">
         <div class="welcome-tip">
           <h2>请选择选课方式</h2>
@@ -1038,9 +1080,9 @@
         <div class="campus-info-card">
           <div class="campus-info-title">上课与报名咨询</div>
           <ul class="campus-info-list">
-            <li>开课时间：2027年3月8日起上课（共106门课）</li>
+            <li>开课时间：2027年3月8日起上课</li>
             <li>报名咨询：028-87026060</li>
-            <li>上课地点：四川开放大学（川博校区课程除外）</li>
+            <li>上课地点：四川开放大学</li>
           </ul>
         </div>
       </section>
@@ -1055,7 +1097,7 @@
         <div id="pickerContent"></div>
       </section>
 
-      <!-- ==================== 我的课表（成果页） ==================== -->
+      <!-- ==================== 我的课表（上下拉通整版页） ==================== -->
       <section id="planView" class="hidden">
         <div class="sub-topbar">
           <button type="button" class="nav-btn" id="btnBackFromPlan">← 继续选课</button>
@@ -1066,7 +1108,7 @@
     </main>
   </div>
 
-  <!-- 底部温润暖香槟金「我的课表」胶囊栏 -->
+  <!-- 底部明朗暖阳金黄「我的课表」胶囊栏 -->
   <div class="floating-bar-wrap" id="floatingBarWrap">
     <div class="floating-bar is-empty" id="floatingBar" role="button" tabindex="0" aria-label="查看我的课表">
       <div class="floating-title" id="floatingTitle">我的课表（暂未选课）</div>
@@ -1083,25 +1125,6 @@
         <button type="button" class="modal-btn safe" id="btnConflictCancel">先不加这门课</button>
         <button type="button" class="modal-btn replace" id="btnConflictReplace">替换旧课，改选这门课</button>
         <button type="button" class="modal-btn keep-both" id="btnConflictKeepBoth">两门都先留着对比</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 课表图片预览与保存弹窗 -->
-  <div class="modal-backdrop hidden" id="posterModal" role="dialog" aria-modal="true">
-    <div class="poster-modal-card">
-      <div class="poster-guide-banner">
-        微信内请直接【长按下方图片】保存到相册或发给好友；也可直接【截屏】保存
-      </div>
-      <div class="poster-img-box">
-        <img id="posterPreviewImg" alt="我的2027春季课表图片" />
-      </div>
-      <div class="modal-btn-stack">
-        <div class="poster-btn-row">
-          <button type="button" class="modal-btn safe" id="btnDownloadPoster">保存图片</button>
-          <button type="button" class="modal-btn replace" id="btnCopyFromModal">复制文字</button>
-        </div>
-        <button type="button" class="modal-btn keep-both" id="btnClosePoster">关闭窗口</button>
       </div>
     </div>
   </div>
@@ -2516,6 +2539,7 @@
       teacher: "",
       room: "",
       roomDayFilter: "ALL",
+      cleanShot: false,
       selectedIds: new Set(),
       pendingConflictCourseId: null,
       pendingConflictWithIds: []
@@ -2553,7 +2577,7 @@
     }
 
     let toastTimer = null;
-    function showToast(msg, duration = 1800) {
+    function showToast(msg, duration = 2000) {
       const el = $("#toastTip");
       el.textContent = msg;
       el.classList.remove("hidden");
@@ -2609,6 +2633,7 @@
 
     /* ========== 导航切换 ========== */
     function enterMode(mode) {
+      state.cleanShot = false;
       state.view = "picker";
       state.lastNonPlanView = "picker";
       state.mode = mode;
@@ -2624,6 +2649,7 @@
     }
 
     function goHome() {
+      state.cleanShot = false;
       state.view = "home";
       state.lastNonPlanView = "home";
       render();
@@ -2631,6 +2657,7 @@
     }
 
     function goPlan() {
+      state.cleanShot = false;
       if (state.view !== "plan") {
         state.lastNonPlanView = state.view;
       }
@@ -2704,14 +2731,11 @@
 
     /* ========== 极简高级两行卡片：按上下文智能去重，黑字课名 + 灰字副信息 ========== */
     function renderCourseCardHtml(course, opts = {}) {
-      // opts: { hideWeekday, hideTimeIfEqual, hideTeacher, hideRoom }
       const isSelected = state.selectedIds.has(course.id);
       const conflicts = findConflicts(course);
       const hasConflict = conflicts.length > 0;
 
-      // 按当前浏览上下文组装不重复的灰色辅助信息行
       const metaParts = [];
-
       const showWeekday = !opts.hideWeekday;
       const showTime = !(opts.hideTimeIfEqual && course.time === opts.hideTimeIfEqual);
 
@@ -2739,7 +2763,7 @@
 
       let btnClass = "plus-action-btn";
       let iconSvg = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
           <line x1="12" y1="5.5" x2="12" y2="18.5"></line>
           <line x1="5.5" y1="12" x2="18.5" y2="12"></line>
         </svg>
@@ -2749,7 +2773,7 @@
       if (isSelected) {
         btnClass += " is-added";
         iconSvg = `
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="5 12.5 9.8 17.2 19 7.5"></polyline>
           </svg>
         `;
@@ -2778,7 +2802,7 @@
       `;
     }
 
-    /* ========== 四大选课视图渲染 ========== */
+    /* ========== 四大选课视图渲染（合并多余重复标题） ========== */
     function renderBreadcrumb(text, buttons) {
       const wrap = $("#breadcrumbWrap");
       if (!text) {
@@ -2806,7 +2830,7 @@
             <button type="button" class="big-choice-btn row-between" data-pick-day="${d}">
               <div>
                 <div class="choice-main">${WEEKDAY_NAMES[d]}</div>
-                <div class="choice-sub">共 ${count} 门课</div>
+                <div class="choice-sub">${count} 门课</div>
               </div>
               <span class="choice-arrow">›</span>
             </button>
@@ -2814,8 +2838,9 @@
         }).join("");
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">请选择星期几上课</h2>
-            <p class="step-subhint">点选一天，再选上午或下午时段</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">请选择星期</h2>
+            </div>
             <div class="choice-grid-1">${cards}</div>
           </div>
         `;
@@ -2824,9 +2849,7 @@
 
       const dayCourses = COURSES.filter(c => c.weekday === state.day);
       if (!state.period) {
-        renderBreadcrumb(`${WEEKDAY_NAMES[state.day]}`, [
-          { label: "换星期", action: "reset-day" }
-        ]);
+        renderBreadcrumb("", []);
         const periodBtns = TIME_PERIODS.map(p => {
           const range = { start: toMinutes(p.start), end: toMinutes(p.end) };
           const matched = dayCourses.filter(c => rangesOverlap(getCourseRange(c), range));
@@ -2844,14 +2867,16 @@
 
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">选择${WEEKDAY_NAMES[state.day]}时段</h2>
-            <p class="step-subhint">也可直接查看当天全部课程</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">${WEEKDAY_NAMES[state.day]} · 请选择时段</h2>
+              <button type="button" class="crumb-chip" data-crumb-action="reset-day">换星期</button>
+            </div>
             <div class="choice-grid-1">
               ${periodBtns}
               <button type="button" class="big-choice-btn row-between all-btn" data-pick-period="ALL">
                 <div>
-                  <div class="choice-main">${WEEKDAY_NAMES[state.day]}全天所有课程</div>
-                  <div class="choice-sub">共 ${dayCourses.length} 门课</div>
+                  <div class="choice-main">全天所有课程</div>
+                  <div class="choice-sub">${dayCourses.length} 门课</div>
                 </div>
                 <span class="choice-arrow">›</span>
               </button>
@@ -2861,7 +2886,6 @@
         return;
       }
 
-      // 全天模式：按时段分组，组内不再重复写星期与时间
       if (state.period === "ALL") {
         const sorted = sortCourses(dayCourses);
         const timeKeys = uniqueInOrder(sorted.map(c => c.time));
@@ -2873,7 +2897,7 @@
           const items = sorted.filter(c => c.time === tk);
           return `
             <div class="day-group-block">
-              <div class="day-group-header">${escapeHtml(tk)} <span>（${items.length}门）</span></div>
+              <div class="day-group-header">${escapeHtml(tk)} <span>${items.length} 门</span></div>
               <div class="course-list-wrap">
                 ${items.map(c => renderCourseCardHtml(c, { hideWeekday: true, hideTimeIfEqual: tk })).join("")}
               </div>
@@ -2882,17 +2906,12 @@
         }).join("");
 
         box.innerHTML = `
-          <div class="list-count-bar">
-            <span>共 ${sorted.length} 门课</span>
-            <span>点右侧「＋」加入课表</span>
-          </div>
           ${groupsHtml}
-          <button type="button" class="after-list-back" data-crumb-action="reset-period">← 返回换一个时段</button>
+          <button type="button" class="after-list-back" data-crumb-action="reset-period">← 换一个时段</button>
         `;
         return;
       }
 
-      // 具体时段模式：顶部已写明星期与时段，卡片内彻底去掉重复时间！
       const p = TIME_PERIODS.find(item => item.key === state.period);
       const range = { start: toMinutes(p.start), end: toMinutes(p.end) };
       const list = sortCourses(dayCourses.filter(c => rangesOverlap(getCourseRange(c), range)));
@@ -2903,14 +2922,10 @@
       ]);
 
       box.innerHTML = `
-        <div class="list-count-bar">
-          <span>共 ${list.length} 门课</span>
-          <span>点右侧「＋」加入课表</span>
-        </div>
         <div class="course-list-wrap">
           ${list.map(c => renderCourseCardHtml(c, { hideWeekday: true, hideTimeIfEqual: p.key })).join("")}
         </div>
-        <button type="button" class="after-list-back" data-crumb-action="reset-period">← 返回换一个时段</button>
+        <button type="button" class="after-list-back" data-crumb-action="reset-period">← 换一个时段</button>
       `;
     }
 
@@ -2932,8 +2947,9 @@
 
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">请先选择系别</h2>
-            <p class="step-subhint">点选系别后，再挑选具体门类</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">请选择系别</h2>
+            </div>
             <div class="choice-grid-2">${deptBtns}</div>
           </div>
         `;
@@ -2944,10 +2960,7 @@
       const interests = uniqueInOrder(deptCourses.map(c => c.interest));
 
       if (!state.interest) {
-        renderBreadcrumb(`${state.department}`, [
-          { label: "换系别", action: "reset-dept" }
-        ]);
-
+        renderBreadcrumb("", []);
         const interestBtns = interests.map(intr => {
           const cnt = deptCourses.filter(c => c.interest === intr).length;
           return `
@@ -2960,13 +2973,15 @@
 
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">选择「${escapeHtml(state.department)}」门类</h2>
-            <p class="step-subhint">点选门类查看具体班级</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">${escapeHtml(state.department)} · 请选择门类</h2>
+              <button type="button" class="crumb-chip" data-crumb-action="reset-dept">换系别</button>
+            </div>
             <div class="choice-grid-2">
               ${interestBtns}
               <button type="button" class="big-choice-btn all-btn" data-pick-interest="ALL">
                 <div class="choice-main">本系全部课程</div>
-                <div class="choice-sub">共 ${deptCourses.length} 个班</div>
+                <div class="choice-sub">${deptCourses.length} 个班</div>
               </button>
             </div>
           </div>
@@ -2986,14 +3001,10 @@
       ]);
 
       box.innerHTML = `
-        <div class="list-count-bar">
-          <span>共 ${list.length} 个班级</span>
-          <span>点右侧「＋」加入课表</span>
-        </div>
         <div class="course-list-wrap">
           ${list.map(c => renderCourseCardHtml(c)).join("")}
         </div>
-        <button type="button" class="after-list-back" data-crumb-action="reset-interest">← 换看「${escapeHtml(state.department)}」其他门类</button>
+        <button type="button" class="after-list-back" data-crumb-action="reset-interest">← 换看其他门类</button>
       `;
     }
 
@@ -3009,15 +3020,16 @@
           return `
             <button type="button" class="big-choice-btn" data-pick-dept="${escapeHtml(dep)}">
               <div class="choice-main">${escapeHtml(dep)}</div>
-              <div class="choice-sub">${tCount} 位老师 · ${dc.length} 门课</div>
+              <div class="choice-sub">${tCount} 位老师</div>
             </button>
           `;
         }).join("");
 
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">请先选择老师所在系别</h2>
-            <p class="step-subhint">点选系别后查看老师名单</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">请选择系别</h2>
+            </div>
             <div class="choice-grid-2">${deptBtns}</div>
           </div>
         `;
@@ -3029,10 +3041,7 @@
         .sort((a, b) => a.localeCompare(b, "zh-Hans-CN"));
 
       if (!state.teacher) {
-        renderBreadcrumb(`${state.department}`, [
-          { label: "换系别", action: "reset-dept" }
-        ]);
-
+        renderBreadcrumb("", []);
         const teacherBtns = teachers.map(tea => {
           const cnt = deptCourses.filter(c => c.teacher === tea).length;
           return `
@@ -3045,8 +3054,10 @@
 
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">选择「${escapeHtml(state.department)}」老师</h2>
-            <p class="step-subhint">点击姓名查看所教班级</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">${escapeHtml(state.department)} · 请选择老师</h2>
+              <button type="button" class="crumb-chip" data-crumb-action="reset-dept">换系别</button>
+            </div>
             <div class="choice-grid-3">${teacherBtns}</div>
           </div>
         `;
@@ -3061,10 +3072,9 @@
         { label: "换系别", action: "reset-dept" }
       ]);
 
-      // 顶部已显示老师名，卡片内自动隐藏重复的老师名
       const extraHtml = otherDeptList.length ? `
         <div class="list-count-bar" style="margin-top:14px;">
-          <span>${escapeHtml(state.teacher)}老师在其他系还有 ${otherDeptList.length} 门课</span>
+          <span>其他系课程</span>
         </div>
         <div class="course-list-wrap">
           ${otherDeptList.map(c => renderCourseCardHtml(c, { hideTeacher: true })).join("")}
@@ -3072,15 +3082,11 @@
       ` : "";
 
       box.innerHTML = `
-        <div class="list-count-bar">
-          <span>共 ${list.length} 门课</span>
-          <span>点右侧「＋」加入课表</span>
-        </div>
         <div class="course-list-wrap">
           ${list.map(c => renderCourseCardHtml(c, { hideTeacher: true })).join("")}
         </div>
         ${extraHtml}
-        <button type="button" class="after-list-back" data-crumb-action="reset-teacher">← 返回换看其他老师</button>
+        <button type="button" class="after-list-back" data-crumb-action="reset-teacher">← 换看其他老师</button>
       `;
     }
 
@@ -3117,8 +3123,9 @@
 
         box.innerHTML = `
           <div class="step-panel">
-            <h2 class="step-heading">请选择上课教室</h2>
-            <p class="step-subhint">点选教室查看周一至周五课程</p>
+            <div class="step-panel-head">
+              <h2 class="step-heading">请选择教室</h2>
+            </div>
             <div class="choice-grid-2">${roomBtns}</div>
           </div>
         `;
@@ -3128,7 +3135,7 @@
       const roomCourses = sortCourses(COURSES.filter(c => c.classroom === state.room));
       const activeDays = WEEKDAYS.filter(d => roomCourses.some(c => c.weekday === d));
 
-      renderBreadcrumb(`${state.room}（${roomCourses.length}门）`, [
+      renderBreadcrumb(`${state.room}`, [
         { label: "换教室", action: "reset-room" }
       ]);
 
@@ -3137,7 +3144,7 @@
           <button type="button" class="day-pill ${state.roomDayFilter === "ALL" ? "active" : ""}" data-room-day="ALL">全部</button>
           ${activeDays.map(d => {
             const cnt = roomCourses.filter(c => c.weekday === d).length;
-            return `<button type="button" class="day-pill ${state.roomDayFilter === d ? "active" : ""}" data-room-day="${d}">周${d}(${cnt})</button>`;
+            return `<button type="button" class="day-pill ${state.roomDayFilter === d ? "active" : ""}" data-room-day="${d}">周${d}</button>`;
           }).join("")}
         </div>
       ` : "";
@@ -3146,14 +3153,11 @@
         ? activeDays
         : activeDays.filter(d => d === state.roomDayFilter);
 
-      // 顶部已显示教室、分组头已显示星期，卡片里隐藏重复的星期与教室名
       const groupsHtml = daysToShow.map(d => {
         const dList = roomCourses.filter(c => c.weekday === d);
         return `
           <div class="day-group-block">
-            <div class="day-group-header">
-              ${WEEKDAY_NAMES[d]} <span>${dList.length} 门课</span>
-            </div>
+            <div class="day-group-header">${WEEKDAY_NAMES[d]}</div>
             <div class="course-list-wrap">
               ${dList.map(c => renderCourseCardHtml(c, { hideWeekday: true, hideRoom: true })).join("")}
             </div>
@@ -3164,11 +3168,11 @@
       box.innerHTML = `
         ${filterPillsHtml}
         ${groupsHtml}
-        <button type="button" class="after-list-back" data-crumb-action="reset-room">← 返回换一间教室</button>
+        <button type="button" class="after-list-back" data-crumb-action="reset-room">← 换一间教室</button>
       `;
     }
 
-    /* ========== 我的课表（成果页）渲染 ========== */
+    /* ========== 我的课表：上下拉通整版排版 + 截屏留存 + 复制文字 ========== */
     function getConflictPairs(selected) {
       const pairs = [];
       const seen = new Set();
@@ -3193,8 +3197,8 @@
         box.innerHTML = `
           <div class="empty-plan-box">
             <h3>您的课表还是空的</h3>
-            <p>点选课程右侧的「＋」号，就会自动汇总到这里</p>
-            <button type="button" class="primary-action-btn" id="btnEmptyGoPick">去挑选课程</button>
+            <p>点选课程右侧的「＋」号，就会汇总到这里</p>
+            <button type="button" class="btn-screenshot-mode" style="width:100%;" id="btnEmptyGoPick">去挑选课程</button>
           </div>
         `;
         $("#btnEmptyGoPick").addEventListener("click", goHome);
@@ -3204,34 +3208,31 @@
       const sum = totalTuition(selected);
       const conflictPairs = getConflictPairs(selected);
 
-      const conflictAlertHtml = conflictPairs.length > 0 ? `
-        <div class="plan-conflict-alert">
-          时间重叠提醒（共 ${conflictPairs.length} 处）：
-          <div style="margin-top:4px;font-weight:500;">
-            ${conflictPairs.map(([a, b]) => `· 周${a.weekday}：《${escapeHtml(a.title)}》与《${escapeHtml(b.title)}》`).join("<br/>")}
-          </div>
+      const conflictStripHtml = conflictPairs.length > 0 ? `
+        <div class="plan-conflict-strip">
+          时间冲突提醒：${conflictPairs.map(([a, b]) => `周${a.weekday}《${escapeHtml(a.title)}》与《${escapeHtml(b.title)}》重叠`).join("；")}
         </div>
       ` : "";
 
       const activeDays = WEEKDAYS.filter(d => selected.some(c => c.weekday === d));
-      const groupedHtml = activeDays.map(d => {
+      const sectionsHtml = activeDays.map(d => {
         const dayItems = selected.filter(c => c.weekday === d);
         return `
-          <div class="day-group-block">
-            <div class="day-group-header">${WEEKDAY_NAMES[d]} <span>${dayItems.length} 门课</span></div>
+          <div class="plan-day-section">
+            <div class="plan-day-tag">${WEEKDAY_NAMES[d]}</div>
             ${dayItems.map(c => {
               const hasCf = findConflicts(c, selected).length > 0;
               return `
-                <div class="plan-item-card ${hasCf ? "conflict-item" : ""}">
+                <div class="plan-row">
                   <div>
-                    <div class="plan-item-name">
+                    <div class="plan-row-name">
                       ${escapeHtml(c.title)}
                       ${c.badge ? `<span class="course-note-badge">${escapeHtml(c.badge)}</span>` : ""}
                     </div>
-                    <div class="plan-item-meta">
+                    <div class="plan-row-meta">
                       ${escapeHtml(c.time)} · ${escapeHtml(c.teacher)} · ${escapeHtml(c.classroom)} · ${c.tuition}元
                     </div>
-                    ${hasCf ? `<div style="color:var(--red);font-size:14.5px;margin-top:3px;">与同日已选课程时间重叠</div>` : ""}
+
                   </div>
                   <button type="button" class="plan-remove-btn" data-remove-plan="${c.id}">移除</button>
                 </div>
@@ -3242,36 +3243,35 @@
       }).join("");
 
       box.innerHTML = `
-        <div class="plan-summary-hero">
-          <div class="plan-summary-top">
-            <h2 class="plan-summary-title">我的2027春季课表</h2>
-            <button type="button" class="plan-clear-btn" id="btnClearAllPlan">清空重选</button>
+        <div class="plan-full-sheet">
+          <div class="plan-sheet-head">
+            <div class="plan-sheet-head-top">
+              <h2 class="plan-sheet-title">我的2027春季课表</h2>
+              <button type="button" class="plan-clear-btn" id="btnClearAllPlan">清空重选</button>
+            </div>
+            <div class="plan-sheet-summary">
+              已选 <span class="num-highlight">${selected.length}</span> 门课 · 合计 <span class="num-highlight">${sum}</span> 元
+            </div>
           </div>
-          <div class="plan-total-numbers">已选 ${selected.length} 门课程 · 合计 ${sum} 元</div>
-          <div class="plan-start-note">2027年3月8日起上课 · 四川开放大学</div>
+          ${conflictStripHtml}
+          <div class="plan-sheet-body">
+            ${sectionsHtml}
+          </div>
         </div>
 
-        ${conflictAlertHtml}
+        <div class="clean-shot-hint">请直接用手机【截屏】保存当前课表（轻触屏幕恢复操作）</div>
 
-        ${groupedHtml}
-
-        <button type="button" class="continue-add-btn" id="btnContinuePick">＋ 继续添加其他课程</button>
-
-        <div class="save-actions-box">
-          <h3 class="save-box-title">保存或分享选课单</h3>
-          <button type="button" class="primary-action-btn" id="btnGeneratePoster">
-            生成我的课表图片
-          </button>
-          <button type="button" class="secondary-action-btn" id="btnCopyPlanText">
-            复制课表文字（粘贴到微信）
-          </button>
-          <div class="screenshot-tip-box">
-            保存提示：点击「生成我的课表图片」后长按图片即可存入相册或发给好友；也可直接用手机【截屏】保存本页，或复制文字粘贴到微信备忘。
+        <div class="plan-bottom-actions">
+          <div class="plan-action-grid">
+            <button type="button" class="btn-screenshot-mode" id="btnScreenshotSave">截屏留存</button>
+            <button type="button" class="btn-copy-text" id="btnCopyPlanText">复制课表文字</button>
           </div>
+
         </div>
       `;
 
-      $("#btnClearAllPlan").addEventListener("click", () => {
+      $("#btnClearAllPlan").addEventListener("click", e => {
+        e.stopPropagation();
         if (confirm("确定要清空当前已选的全部课程吗？")) {
           state.selectedIds.clear();
           saveSelection();
@@ -3280,34 +3280,39 @@
         }
       });
 
-      $("#btnContinuePick").addEventListener("click", goHome);
-      $("#btnCopyPlanText").addEventListener("click", copyPlanToClipboard);
-      $("#btnGeneratePoster").addEventListener("click", openPosterModal);
+
+      $("#btnCopyPlanText").addEventListener("click", e => {
+        e.stopPropagation();
+        copyPlanToClipboard();
+      });
+      $("#btnScreenshotSave").addEventListener("click", e => {
+        e.stopPropagation();
+        state.cleanShot = true;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("已切换为整版纯净课表，请直接用手机截屏保存", 2800);
+      });
     }
 
-    /* ========== 复制文字版课表 ========== */
+    /* ========== 复制文字版课表（简洁无无关尾巴） ========== */
     function buildPlanPlainText() {
       const selected = getSelectedCourses();
-      if (!selected.length) return "【四川乐龄学院 · 2027春季学期选课小助手】暂未选择课程。";
+      if (!selected.length) return "我的2027春季课表：暂未选择课程。";
       const sum = totalTuition(selected);
       const lines = selected.map((c, idx) =>
         `${idx + 1}. ${c.name}\n   周${c.weekday} ${c.time} · ${c.teacher} · ${c.classroom} · ${c.tuition}元`
       );
       const conflictPairs = getConflictPairs(selected);
       const conflictNote = conflictPairs.length
-        ? `\n时间重叠提醒：\n` + conflictPairs.map(([a, b]) => `· 周${a.weekday}《${a.title}》与《${b.title}》时间重叠`).join("\n")
+        ? `时间冲突提醒：` + conflictPairs.map(([a, b]) => `周${a.weekday}《${a.title}》与《${b.title}》重叠`).join("；")
         : "";
 
       return [
-        "【四川乐龄学院 · 2027春季学期我的课表】",
+        "【我的2027春季课表】",
+        `已选 ${selected.length} 门课 · 合计 ${sum} 元`,
         "------------------------",
         ...lines,
-        "------------------------",
-        `已选共 ${selected.length} 门课程，学费合计：${sum} 元`,
-        conflictNote,
-        "开课时间：2027年3月8日起上课",
-        "报名咨询：028-87026060",
-        "上课地点：四川开放大学（特殊标注校区以教室为准）"
+        conflictNote
       ].filter(Boolean).join("\n");
     }
 
@@ -3337,199 +3342,13 @@
         document.body.removeChild(ta);
       }
       if (ok) {
-        showToast("已复制课表文字，可粘贴到微信保存", 2500);
+        showToast("已复制课表文字，可粘贴到微信留存", 2400);
       } else {
-        alert("复制未成功，请直接截屏保存或使用生成课表图片功能。");
+        alert("复制未成功，请直接用手机截屏留存。");
       }
     }
 
-    /* ========== Canvas 绘制高级雅青 + 黑灰层级课表图片 ========== */
-    function drawRoundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const chars = Array.from(text);
-      const lines = [];
-      let current = "";
-      for (const ch of chars) {
-        const test = current + ch;
-        if (ctx.measureText(test).width > maxWidth && current.length > 0) {
-          lines.push(current);
-          current = ch;
-        } else {
-          current = test;
-        }
-      }
-      if (current) lines.push(current);
-      return lines;
-    }
-
-    function generatePosterDataUrl() {
-      const selected = getSelectedCourses();
-      const W = 780;
-      const dpr = 2;
-      const padX = 34;
-      const cardW = W - padX * 2;
-
-      const measureCanvas = document.createElement("canvas");
-      const mctx = measureCanvas.getContext("2d");
-      const fontFamily = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
-
-      const preparedCards = selected.map(c => {
-        mctx.font = `700 32px ${fontFamily}`;
-        const displayTitle = c.badge ? `${c.title}（${c.badge}）` : c.title;
-        const titleLines = wrapCanvasLines(mctx, displayTitle, cardW - 48);
-        mctx.font = `400 25px ${fontFamily}`;
-        const metaStr = `周${c.weekday} ${c.time}  ·  ${c.teacher}  ·  ${c.classroom}  ·  ${c.tuition}元`;
-        const metaLines = wrapCanvasLines(mctx, metaStr, cardW - 48);
-        const hasCf = findConflicts(c, selected).length > 0;
-        const baseH = 44 + titleLines.length * 42 + metaLines.length * 34 + (hasCf ? 34 : 0);
-        return { course: c, titleLines, metaLines, hasCf, cardH: baseH };
-      });
-
-      const headerH = 204;
-      const cardsTotalH = preparedCards.reduce((acc, item) => acc + item.cardH + 12, 0);
-      const summaryH = 90;
-      const footerH = 148;
-      const H = headerH + 22 + cardsTotalH + 10 + summaryH + footerH;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-      ctx.textBaseline = "top";
-
-      // 1. 宣纸暖灰白背景
-      ctx.fillStyle = "#f5f6f4";
-      ctx.fillRect(0, 0, W, H);
-
-      // 2. 沉静松石竹青题头
-      ctx.fillStyle = "#356354";
-      ctx.fillRect(0, 0, W, headerH);
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `700 42px ${fontFamily}`;
-      ctx.fillText("四川乐龄学院", W / 2, 34);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
-      ctx.font = `500 30px ${fontFamily}`;
-      ctx.fillText("2027春季学期 · 我的选课单", W / 2, 88);
-
-      // 椭圆细框开课日期
-      drawRoundRect(ctx, W / 2 - 175, 138, 350, 44, 22);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.13)";
-      ctx.fill();
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-      ctx.stroke();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-      ctx.font = `500 22px ${fontFamily}`;
-      ctx.fillText("2027年3月8日起上课", W / 2, 148);
-      ctx.textAlign = "left";
-
-      // 3. 课程卡片（黑字课名 + 灰字副信息，干净高级）
-      let curY = headerH + 22;
-      preparedCards.forEach(item => {
-        const { titleLines, metaLines, hasCf, cardH } = item;
-
-        drawRoundRect(ctx, padX, curY, cardW, cardH, 14);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = hasCf ? "#e5b8b3" : "#e5e7e4";
-        ctx.stroke();
-
-        // 第一行：黑色课程名
-        ctx.fillStyle = "#1a1d1c";
-        ctx.font = `700 32px ${fontFamily}`;
-        let ty = curY + 20;
-        titleLines.forEach(ln => {
-          ctx.fillText(ln, padX + 24, ty);
-          ty += 42;
-        });
-
-        // 第二行：灰色星期时间 · 老师 · 教室 · 学费
-        let my = ty + 4;
-        ctx.fillStyle = "#7f8582";
-        ctx.font = `400 25px ${fontFamily}`;
-        metaLines.forEach(ml => {
-          ctx.fillText(ml, padX + 24, my);
-          my += 34;
-        });
-
-        if (hasCf) {
-          ctx.fillStyle = "#c2473b";
-          ctx.font = `500 22px ${fontFamily}`;
-          ctx.fillText("提醒：与同日已选课程时间有重叠", padX + 24, my + 2);
-        }
-
-        curY += cardH + 12;
-      });
-
-      // 4. 温润暖香槟金合计栏
-      const sum = totalTuition(selected);
-      curY += 6;
-      drawRoundRect(ctx, padX, curY, cardW, summaryH, 14);
-      ctx.fillStyle = "#f5e4bc";
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "#dfc58b";
-      ctx.stroke();
-
-      ctx.fillStyle = "#523b12";
-      ctx.font = `700 30px ${fontFamily}`;
-      ctx.fillText(`共选 ${selected.length} 门课程`, padX + 26, curY + 28);
-
-      ctx.textAlign = "right";
-      ctx.font = `700 32px ${fontFamily}`;
-      ctx.fillText(`学费合计：${sum} 元`, W - padX - 26, curY + 27);
-      ctx.textAlign = "left";
-
-      // 5. 页脚灰色说明
-      const footY = curY + summaryH + 20;
-      ctx.fillStyle = "#5f6663";
-      ctx.font = `500 23px ${fontFamily}`;
-      ctx.fillText("开课时间：2027年3月8日起上课   ｜   报名咨询：028-87026060", padX + 4, footY);
-      ctx.fillStyle = "#828885";
-      ctx.font = `400 22px ${fontFamily}`;
-      ctx.fillText("上课地点：四川开放大学（川博校区课程在四川博物院校区上课）", padX + 4, footY + 36);
-
-      return canvas.toDataURL("image/png");
-    }
-
-    function openPosterModal() {
-      const selected = getSelectedCourses();
-      if (!selected.length) return;
-      try {
-        const dataUrl = generatePosterDataUrl();
-        $("#posterPreviewImg").src = dataUrl;
-        $("#posterModal").classList.remove("hidden");
-      } catch (e) {
-        alert("生成课表图片失败，您可以直接截屏本页保存。");
-      }
-    }
-
-    function downloadPosterImage() {
-      const src = $("#posterPreviewImg").src;
-      if (!src) return;
-      const a = document.createElement("a");
-      a.href = src;
-      a.download = "四川乐龄学院27春_我的课表.png";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast("已触发保存；微信内请长按图片保存", 2600);
-    }
-
-    /* ========== 底部温润暖香槟金悬浮栏 ========== */
+    /* ========== 底部明朗暖阳黄悬浮栏 ========== */
     function renderFloatingBar() {
       const wrap = $("#floatingBarWrap");
       if (state.view === "plan") {
@@ -3552,16 +3371,19 @@
         const cfCount = getConflictPairs(selected).length;
         bar.classList.remove("is-empty");
         titleEl.textContent = cfCount > 0
-          ? `我的课表：已选 ${selected.length} 门 · ${sum} 元（含冲突）`
-          : `我的课表：已选 ${selected.length} 门 · 共 ${sum} 元`;
-        btnEl.textContent = "查看课表 ›";
+          ? `我的课表 · ${selected.length}门 · ${sum}元（冲突）`
+          : `我的课表 · 已选 ${selected.length} 门 · ${sum} 元`;
+        btnEl.textContent = "查看 ›";
       }
     }
 
     function render() {
+      const shell = $("#appShell");
       const hero = $("#heroHeader");
       const ovalTip = $("#heroOvalTip");
 
+      shell.classList.toggle("is-home", state.view === "home");
+      shell.classList.toggle("is-clean-shot", state.view === "plan" && state.cleanShot);
       $("#homeView").classList.toggle("hidden", state.view !== "home");
       $("#pickerView").classList.toggle("hidden", state.view !== "picker");
       $("#planView").classList.toggle("hidden", state.view !== "plan");
@@ -3588,6 +3410,13 @@
 
     /* ========== 全局事件委托 ========== */
     document.addEventListener("click", e => {
+      // 在纯净截屏状态下，轻触任意处即可恢复按钮
+      if (state.view === "plan" && state.cleanShot) {
+        state.cleanShot = false;
+        render();
+        return;
+      }
+
       const entryBtn = e.target.closest("[data-entry]");
       if (entryBtn) { enterMode(entryBtn.dataset.entry); return; }
 
@@ -3685,6 +3514,7 @@
     $("#btnStepBack").addEventListener("click", stepBack);
     $("#btnGoHome").addEventListener("click", goHome);
     $("#btnBackFromPlan").addEventListener("click", () => {
+      state.cleanShot = false;
       state.view = state.lastNonPlanView || "home";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3715,14 +3545,6 @@
       if (c) showToast(`已同时保留《${c.title}》`);
     });
 
-    $("#btnDownloadPoster").addEventListener("click", downloadPosterImage);
-    $("#btnCopyFromModal").addEventListener("click", copyPlanToClipboard);
-    $("#btnClosePoster").addEventListener("click", () => {
-      $("#posterModal").classList.add("hidden");
-    });
-    $("#posterModal").addEventListener("click", e => {
-      if (e.target === $("#posterModal")) $("#posterModal").classList.add("hidden");
-    });
     $("#conflictModal").addEventListener("click", e => {
       if (e.target === $("#conflictModal")) closeConflictModal();
     });
