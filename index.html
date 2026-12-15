@@ -95,7 +95,7 @@
       overflow: hidden;
       background: linear-gradient(135deg, var(--spring-1) 0%, #34a55d 52%, var(--spring-2) 100%);
       color: #ffffff;
-      padding: 25px 18px 23px;
+      padding: 21px 18px 19px;
       border-radius: 0 0 22px 22px;
       text-align: center;
       box-shadow: 0 6px 20px rgba(36, 145, 78, 0.20);
@@ -148,18 +148,38 @@
       color: rgba(255, 255, 255, 0.93);
     }
 
+    .hero-tips-stack {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
     .hero-oval-tip {
-      margin: 13px auto 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 20px;
+      padding: 5px 20px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.62);
       color: #ffffff;
       font-size: 15.5px;
       font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .hero-notice-block {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 14px;
+      border-radius: 8px;
+      background: #fff1b8;
+      color: #573400;
+      font-size: 14.5px;
+      font-weight: 600;
       line-height: 1.3;
     }
 
@@ -580,6 +600,17 @@
       font-size: 13.5px;
       font-weight: 400;
       line-height: 1.3;
+    }
+
+    .course-note-badge.is-campus-green {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 600;
+    }
+
+    .campus-green-txt {
+      color: var(--accent-deep);
+      font-weight: 600;
     }
 
     .course-line-2 {
@@ -1038,7 +1069,10 @@
     <header class="hero-header" id="heroHeader">
       <h1 class="hero-school">四川乐龄学院</h1>
       <div class="hero-subtitle-main">2027春季学期选课小助手</div>
-      <div class="hero-oval-tip" id="heroOvalTip">不用打字，点选下方入口即可轻松选课</div>
+      <div class="hero-tips-stack" id="heroOvalTip">
+        <div class="hero-oval-tip">不用打字，点选下方入口即可轻松选课</div>
+        <div class="hero-notice-block">仅用于帮助选课，没有报名功能</div>
+      </div>
     </header>
 
     <main class="main-wrap">
@@ -2752,15 +2786,27 @@
         metaParts.push(course.time);
       }
 
+      const isChuanbo = course.classroom.indexOf("川博") !== -1 || course.classroom.indexOf("博物院") !== -1;
+
       if (!opts.hideTeacher) {
-        metaParts.push(course.teacher);
+        metaParts.push(escapeHtml(course.teacher));
       }
       if (!opts.hideRoom) {
-        metaParts.push(course.classroom);
+        if (isChuanbo) {
+          metaParts.push(`<span class="campus-green-txt">${escapeHtml(course.classroom)}</span>`);
+        } else {
+          metaParts.push(escapeHtml(course.classroom));
+        }
       }
-      metaParts.push(`${course.tuition}元`);
+      metaParts.push(escapeHtml(`${course.tuition}元`));
 
-      const grayMetaLine = metaParts.map(escapeHtml).join(" · ");
+      // prepend time part (already escaped)
+      for (let i = 0; i < metaParts.length; i++) {
+        if (i === 0 && (showWeekday || showTime)) {
+          metaParts[0] = escapeHtml(metaParts[0]);
+        }
+      }
+      const grayMetaLine = metaParts.join(" · ");
 
       const conflictBannerHtml = hasConflict
         ? `<div class="conflict-banner">与已选《${escapeHtml(conflicts[0].title)}》（周${conflicts[0].weekday} ${conflicts[0].time}）时间冲突</div>`
@@ -2794,7 +2840,7 @@
             <div class="course-info-col">
               <div class="course-line-1">
                 <h3 class="course-title">${escapeHtml(course.title)}</h3>
-                ${course.badge ? `<span class="course-note-badge">${escapeHtml(course.badge)}</span>` : ""}
+                ${(course.badge && !(isChuanbo && !opts.hideRoom)) ? `<span class="course-note-badge">${escapeHtml(course.badge)}</span>` : ""}
               </div>
               <div class="course-line-2">${grayMetaLine}</div>
             </div>
@@ -3220,15 +3266,19 @@
             <div class="plan-day-tag">${WEEKDAY_NAMES[d]}</div>
             ${dayItems.map(c => {
               const hasCf = findConflicts(c, selected).length > 0;
+              const isCb = c.classroom.indexOf("川博") !== -1 || c.classroom.indexOf("博物院") !== -1;
+              const roomHtml = isCb
+                ? `<span class="campus-green-txt">${escapeHtml(c.classroom)}</span>`
+                : escapeHtml(c.classroom);
               return `
                 <div class="plan-row ${hasCf ? "is-conflict" : ""}">
                   <div>
                     <div class="plan-row-name">
                       ${escapeHtml(c.title)}
-                      ${c.badge ? `<span class="course-note-badge">${escapeHtml(c.badge)}</span>` : ""}
+                      ${(c.badge && !isCb) ? `<span class="course-note-badge">${escapeHtml(c.badge)}</span>` : ""}
                     </div>
                     <div class="plan-row-meta">
-                      ${escapeHtml(c.time)} · ${escapeHtml(c.teacher)} · ${escapeHtml(c.classroom)} · ${c.tuition}元
+                      ${escapeHtml(c.time)} · ${escapeHtml(c.teacher)} · ${roomHtml} · ${c.tuition}元
                     </div>
 
                   </div>
