@@ -6,39 +6,34 @@
   <title>四川乐龄学院 · 2027春季学期选课小助手</title>
   <style>
     :root {
-      /* 清新明快春芽绿配色体系 */
-      --bg: #f4fbf7;
+      /* 东方莫兰迪松石竹青 + 高级宣纸暖灰白（低饱和、零眩光、极度护眼） */
+      --bg: #f5f6f4;
       --paper: #ffffff;
-      --ink: #162a20;
-      --ink-2: #415c4e;
-      --muted: #688274;
-      --line: #cfeadf;
-      --green-dark: #137a4b;
-      --green: #1ea866;
-      --green-bright: #32c47c;
-      --green-light: #e4f8ee;
-      --green-pale: #effaf4;
+      --ink: #1a1d1c;          /* 主标题/课程名：纯净深炭黑 */
+      --gray: #828885;         /* 副信息（老师/教室/学费/说明）：柔和中灰 */
+      --gray-light: #b6bcba;   /* 弱分隔符 */
+      --line: #e7e9e6;         /* 极细中性灰分割线 */
 
-      /* 暖阳黄 / 琥珀色（用于底部我的课表异色区分 & 学费） */
-      --yellow-bar: #ffb82e;
-      --yellow-bar-deep: #f59e0b;
-      --yellow-soft: #fff3cc;
-      --yellow-border: #f2c14e;
-      --yellow-ink: #593500;
+      /* 低饱和雅致竹青（克制点睛） */
+      --accent: #356354;
+      --accent-soft: #edf3f0;
+      --accent-border: #cddbd5;
 
-      --amber: #d46214;
-      --amber-bg: #fff3e8;
-      --amber-line: #f6cca8;
+      /* 底部「我的课表」：温润暖香槟金（与界面区分，柔和不刺眼） */
+      --gold-bg: #f5e4bc;
+      --gold-bg-empty: #faf3e3;
+      --gold-border: #dfc58b;
+      --gold-ink: #523b12;
+      --gold-btn: #5c4214;
 
-      --red: #d13b2e;
-      --red-bg: #fff1f0;
-      --red-line: #f5bcb6;
+      /* 冲突提示：克制豆沙红 */
+      --red: #c2473b;
+      --red-bg: #fcf2f1;
+      --red-line: #ecc4c0;
 
-      --shadow-sm: 0 3px 10px rgba(24, 130, 80, 0.06);
-      --shadow-md: 0 8px 22px rgba(24, 130, 80, 0.11);
+      --shadow-card: 0 2px 8px rgba(20, 26, 23, 0.035);
       --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
+      --radius-md: 13px;
     }
 
     * {
@@ -49,13 +44,13 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       color: var(--ink);
-      background: linear-gradient(180deg, #e5f8ee 0%, var(--bg) 220px, #f2faf5 100%);
+      background: var(--bg);
       min-height: 100vh;
       font-size: 18px;
-      line-height: 1.32;
-      letter-spacing: 0;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
     }
 
     button {
@@ -65,25 +60,21 @@
       cursor: pointer;
       background: none;
       padding: 0;
-      letter-spacing: 0;
     }
 
     .app-shell {
-      max-width: 680px;
+      max-width: 660px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 78px;
+      padding-bottom: 76px;
     }
 
-    /* ========== 顶部清新春芽绿抬头 ========== */
+    /* ========== 顶部低饱和松石竹青题头（沉静温润、不刺眼） ========== */
     .hero-header {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #19995c 0%, #27b570 55%, #46cc88 100%);
+      background: #356354;
       color: #ffffff;
-      padding: 18px 18px 18px;
-      border-radius: 0 0 22px 22px;
-      box-shadow: 0 6px 20px rgba(25, 153, 92, 0.18);
+      padding: 20px 18px 18px;
+      border-radius: 0 0 20px 20px;
       text-align: center;
     }
 
@@ -92,88 +83,67 @@
       border-radius: 0 0 14px 14px;
     }
 
-    .hero-decor {
-      position: absolute;
-      right: -28px;
-      top: -28px;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 70%);
-      pointer-events: none;
-    }
-
-    .hero-decor-left {
-      position: absolute;
-      left: -24px;
-      bottom: -30px;
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
-      pointer-events: none;
-    }
-
     .hero-school {
       margin: 0;
-      font-size: 26px;
-      line-height: 1.22;
-      font-weight: 900;
+      font-size: 25px;
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
 
     .hero-subtitle-main {
       margin: 3px 0 0;
-      font-size: 21px;
-      line-height: 1.25;
-      font-weight: 800;
-      opacity: 0.98;
+      font-size: 19px;
+      line-height: 1.28;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.90);
     }
 
     .hero-header.compact .hero-school {
-      font-size: 19px;
+      font-size: 18px;
       display: inline;
     }
 
     .hero-header.compact .hero-subtitle-main {
-      font-size: 18px;
+      font-size: 17px;
       display: inline;
       margin: 0 0 0 6px;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     /* 椭圆形框框提示语 */
     .hero-oval-tip {
-      margin: 11px auto 0;
+      margin: 12px auto 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 18px;
+      padding: 5px 18px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.20);
-      border: 1.5px solid rgba(255, 255, 255, 0.62);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.25;
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.3;
     }
 
     .main-wrap {
-      padding: 12px 13px 10px;
+      padding: 14px 14px 10px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* ========== 首页：紧凑清爽 2x2 四宫格 ========== */
+    /* ========== 首页：无简笔画极简高级 2x2 导览卡 ========== */
     .welcome-tip {
-      margin: 2px 2px 10px;
+      margin: 2px 2px 11px;
     }
 
     .welcome-tip h2 {
       margin: 0;
-      font-size: 21px;
-      font-weight: 900;
+      font-size: 19px;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -184,82 +154,70 @@
     }
 
     .entry-card {
+      position: relative;
       background: var(--paper);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 15px 14px 14px;
+      padding: 18px 16px 17px;
       text-align: left;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 7px;
-      min-height: 138px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 112px;
+      box-shadow: var(--shadow-card);
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
 
     .entry-card:active,
     .entry-card:hover {
-      border-color: var(--green);
-      background: var(--green-pale);
-      transform: translateY(-1px);
+      background: #fafcfb;
+      border-color: var(--accent-border);
     }
 
-    .entry-icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: var(--green-light);
-      color: var(--green);
-      flex-shrink: 0;
-    }
-
-    .entry-icon-box.icon-amber {
-      background: #fff1e3;
-      color: #e06d1b;
-    }
-
-    .entry-icon-box.icon-sky {
-      background: #e3f5ff;
-      color: #1582c2;
-    }
-
-    .entry-icon-box.icon-lime {
-      background: #eaf8dc;
-      color: #4ea01c;
+    .entry-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
     }
 
     .entry-card-title {
       font-size: 21px;
-      font-weight: 900;
-      line-height: 1.2;
+      font-weight: 700;
+      line-height: 1.25;
       color: var(--ink);
+    }
+
+    .entry-card-arrow {
+      font-size: 20px;
+      color: var(--gray-light);
+      font-weight: 400;
+      line-height: 1;
     }
 
     .entry-card-desc {
       font-size: 15.5px;
-      line-height: 1.3;
-      color: var(--ink-2);
-      font-weight: 500;
+      line-height: 1.38;
+      color: var(--gray);
+      font-weight: 400;
     }
 
     /* 首页学院信息卡片 */
     .campus-info-card {
-      margin-top: 13px;
+      margin-top: 14px;
       background: var(--paper);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      box-shadow: var(--shadow-sm);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-card);
     }
 
     .campus-info-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--green-dark);
-      margin-bottom: 5px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
 
     .campus-info-list {
@@ -267,68 +225,62 @@
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 3px;
-      font-size: 16px;
-      line-height: 1.35;
-      color: var(--ink-2);
+      gap: 4px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--gray);
+      font-weight: 400;
     }
 
-    .campus-info-list strong {
-      color: var(--ink);
-    }
-
-    /* ========== 选课子页面紧凑导航与路径条 ========== */
+    /* ========== 子页面极简导航与路径条 ========== */
     .sub-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .nav-btn {
-      min-height: 40px;
+      min-height: 38px;
       padding: 0 13px;
       border-radius: 10px;
       background: var(--paper);
-      border: 1.5px solid var(--line);
-      font-size: 17px;
-      font-weight: 800;
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 600;
       color: var(--ink);
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
-    .nav-btn:active,
-    .nav-btn:hover {
-      border-color: var(--green);
-      background: var(--green-light);
+    .nav-btn:active {
+      background: var(--accent-soft);
     }
 
     .nav-btn.home-link {
-      color: var(--green-dark);
-      background: var(--green-light);
-      border-color: #b7e6ce;
+      color: var(--accent);
     }
 
     .breadcrumb-bar {
-      background: var(--green-light);
-      border: 1.5px solid #bce8d1;
-      border-radius: 10px;
-      padding: 8px 11px;
-      margin-bottom: 9px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      box-shadow: var(--shadow-card);
     }
 
     .breadcrumb-text {
       font-size: 18px;
-      font-weight: 900;
-      color: var(--green-dark);
+      font-weight: 700;
+      color: var(--ink);
       line-height: 1.25;
     }
 
@@ -339,50 +291,50 @@
     }
 
     .crumb-chip {
-      min-height: 32px;
+      min-height: 30px;
       padding: 2px 10px;
       border-radius: 7px;
-      background: #ffffff;
-      border: 1.5px solid var(--green);
-      color: var(--green-dark);
-      font-size: 15px;
-      font-weight: 800;
+      background: var(--bg);
+      border: 1px solid #dcded9;
+      color: #555b58;
+      font-size: 14.5px;
+      font-weight: 500;
     }
 
     .step-panel {
       background: var(--paper);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 13px 13px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 15px 14px;
+      box-shadow: var(--shadow-card);
     }
 
     .step-heading {
       margin: 0 0 3px;
       font-size: 20px;
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.25;
       color: var(--ink);
     }
 
     .step-subhint {
-      margin: 0 0 11px;
-      font-size: 15.5px;
-      color: var(--ink-2);
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--gray);
+      font-weight: 400;
     }
 
-    /* 紧凑列表顶栏说明 */
     .list-count-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 0 2px 8px;
-      font-size: 16px;
-      color: var(--ink-2);
-      font-weight: 700;
+      margin: 0 3px 8px;
+      font-size: 14.5px;
+      color: var(--gray);
+      font-weight: 400;
     }
 
-    /* 选择按钮网格（紧凑高密度） */
+    /* 选择按钮网格 */
     .choice-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -408,74 +360,60 @@
     }
 
     .big-choice-btn {
-      background: #f9fdfb;
-      border: 1.5px solid var(--line);
+      background: #fafbfa;
+      border: 1px solid var(--line);
       border-radius: 11px;
-      padding: 11px 12px;
+      padding: 12px 13px;
       min-height: 56px;
       text-align: left;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       transition: 0.12s ease;
     }
 
     .big-choice-btn:active,
     .big-choice-btn:hover {
-      border-color: var(--green);
-      background: var(--green-light);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
 
     .big-choice-btn.row-between {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
+      padding: 12px 15px;
     }
 
     .big-choice-btn.all-btn {
-      background: var(--green-pale);
-      border-style: dashed;
-      border-color: var(--green);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
     }
 
     .big-choice-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
-      background: #f3f6f4;
+      background: #f4f5f4;
     }
 
     .choice-main {
-      font-size: 19.5px;
-      font-weight: 900;
+      font-size: 19px;
+      font-weight: 700;
       color: var(--ink);
-      line-height: 1.22;
+      line-height: 1.24;
     }
 
     .choice-sub {
       font-size: 14.5px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 400;
+      color: var(--gray);
     }
 
     .choice-arrow {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--green);
-    }
-
-    .campus-tag-inline {
-      display: inline-block;
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid var(--amber-line);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-top: 2px;
-      align-self: flex-start;
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--gray-light);
     }
 
     /* 教室内星期快捷筛选条 */
@@ -487,82 +425,78 @@
     }
 
     .day-pill {
-      min-height: 36px;
-      padding: 4px 12px;
+      min-height: 34px;
+      padding: 4px 13px;
       border-radius: 999px;
       background: var(--paper);
-      border: 1.5px solid var(--line);
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink-2);
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--gray);
     }
 
     .day-pill.active {
-      background: var(--green);
-      border-color: var(--green);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
+      font-weight: 600;
     }
 
-    /* ========== 紧凑大字课程卡片 + 右侧绿底加号按钮 ========== */
+    /* ========== 极简高级两行课程卡片（黑字课名 + 灰字详情 + 右侧雅青圆加号） ========== */
     .course-list-wrap {
       display: grid;
       gap: 8px;
     }
 
     .day-group-block {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .day-group-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 6px;
-      margin: 2px 0 7px;
-      padding: 6px 12px;
-      background: var(--green);
-      color: #ffffff;
-      border-radius: 9px;
-      font-size: 18px;
-      font-weight: 900;
+      margin: 4px 2px 7px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .day-group-header span {
-      font-size: 15px;
-      font-weight: 600;
-      opacity: 0.92;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--gray);
     }
 
     .course-card {
       background: var(--paper);
-      border: 1.5px solid var(--line);
-      border-radius: 13px;
-      padding: 11px 12px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
     }
 
     .course-card.is-selected {
-      border-color: var(--green);
-      border-width: 2px;
-      background: #f2fcf6;
+      background: #f9fbfa;
+      border-color: #b7ccc3;
     }
 
     .course-card.has-conflict {
-      border-color: #eea49c;
-      background: #fffdfd;
+      border-color: var(--red-line);
     }
 
     .course-card-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .course-info-col {
       min-width: 0;
       flex: 1 1 auto;
       display: grid;
-      gap: 3px;
+      gap: 4px;
     }
 
     .course-line-1 {
@@ -574,118 +508,88 @@
 
     .course-title {
       margin: 0;
-      font-size: 20.5px;
-      font-weight: 900;
-      line-height: 1.22;
+      font-size: 19.5px;
+      font-weight: 700;
+      line-height: 1.26;
       color: var(--ink);
     }
 
     .course-note-badge {
       display: inline-block;
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid var(--amber-line);
+      background: #f2f3f1;
+      color: #6f7572;
       padding: 1px 7px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.25;
+      border-radius: 5px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.3;
     }
 
     .course-line-2 {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--gray);
+      line-height: 1.35;
     }
 
-    .course-time-txt {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--green-dark);
-    }
-
-    .course-price-txt {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--amber);
-    }
-
-    .course-line-3 {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--ink-2);
-      line-height: 1.28;
-    }
-
-    .course-line-3 .special-campus {
-      color: var(--amber);
-      font-weight: 800;
-    }
-
-    /* 右侧绿底白色加号按钮 */
+    /* 右侧雅青底圆形「＋」号按钮 */
     .plus-action-btn {
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--green);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
       color: #ffffff;
       display: grid;
       place-items: center;
-      box-shadow: 0 3px 10px rgba(30, 168, 102, 0.28);
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
     .plus-action-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
     }
 
     .plus-action-btn.is-added {
-      background: var(--yellow-bar);
-      color: #4a2c00;
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.28);
+      background: #d6a449;
+      color: #ffffff;
     }
 
     .plus-action-btn.is-conflict-btn {
-      background: #fff0ee;
+      background: var(--red-bg);
       color: var(--red);
-      border: 2px solid #eb9990;
-      box-shadow: none;
+      border: 1.5px solid #e2a8a2;
     }
 
     .conflict-banner {
       margin-top: 6px;
-      padding: 5px 9px;
-      background: var(--red-bg);
-      border: 1px solid var(--red-line);
+      padding-top: 5px;
+      border-top: 1px dashed var(--red-line);
       color: var(--red);
-      border-radius: 7px;
-      font-size: 15.5px;
-      font-weight: 800;
+      font-size: 14.5px;
+      font-weight: 500;
       line-height: 1.3;
     }
 
     .after-list-back {
-      margin-top: 11px;
+      margin-top: 12px;
       width: 100%;
       min-height: 44px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--paper);
-      border: 1.5px solid var(--green);
-      color: var(--green-dark);
-      font-size: 17.5px;
-      font-weight: 800;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 16.5px;
+      font-weight: 600;
     }
 
     /* ========== 我的课表（成果页） ========== */
     .plan-summary-hero {
-      background: linear-gradient(135deg, #19995c 0%, #32be7b 100%);
-      color: #ffffff;
+      background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 15px 16px;
+      padding: 16px 16px;
       margin-bottom: 12px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-card);
     }
 
     .plan-summary-top {
@@ -693,233 +597,219 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .plan-summary-title {
       margin: 0;
-      font-size: 21px;
-      font-weight: 900;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .plan-clear-btn {
-      background: rgba(255, 255, 255, 0.20);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
+      background: var(--bg);
+      border: 1px solid #dcded9;
+      color: var(--gray);
       padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
+      border-radius: 7px;
+      font-size: 14.5px;
+      font-weight: 500;
     }
 
     .plan-total-numbers {
-      font-size: 20px;
-      font-weight: 900;
-      color: #fff8d6;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .plan-start-note {
-      margin-top: 5px;
-      font-size: 15.5px;
-      opacity: 0.95;
+      margin-top: 4px;
+      font-size: 14.5px;
+      color: var(--gray);
     }
 
     .plan-conflict-alert {
       background: var(--red-bg);
-      border: 1.5px solid var(--red-line);
+      border: 1px solid var(--red-line);
       color: var(--red);
       border-radius: var(--radius-md);
       padding: 10px 13px;
       margin-bottom: 12px;
-      font-size: 16.5px;
-      font-weight: 800;
-      line-height: 1.4;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .plan-item-card {
       background: var(--paper);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 11px 12px;
+      padding: 12px 14px;
       margin-bottom: 8px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
       align-items: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
     }
 
     .plan-item-card.conflict-item {
-      border-color: #e3887e;
-      background: #fffafa;
+      border-color: var(--red-line);
     }
 
     .plan-item-name {
-      font-size: 19.5px;
-      font-weight: 900;
+      font-size: 19px;
+      font-weight: 700;
       color: var(--ink);
       margin-bottom: 3px;
-      line-height: 1.25;
+      line-height: 1.26;
     }
 
     .plan-item-meta {
-      font-size: 16.5px;
-      color: var(--ink-2);
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .plan-item-time {
-      color: var(--green-dark);
-      font-weight: 900;
-    }
-
-    .plan-item-price {
-      color: var(--amber);
-      font-weight: 900;
+      font-size: 15.5px;
+      color: var(--gray);
+      font-weight: 400;
+      line-height: 1.36;
     }
 
     .plan-remove-btn {
-      min-height: 36px;
+      min-height: 34px;
       padding: 0 11px;
       border-radius: 8px;
-      background: var(--red-bg);
-      border: 1px solid var(--red-line);
-      color: var(--red);
-      font-size: 15.5px;
-      font-weight: 800;
+      background: var(--bg);
+      border: 1px solid #dcded9;
+      color: #686e6b;
+      font-size: 14.5px;
+      font-weight: 500;
       white-space: nowrap;
     }
 
     .continue-add-btn {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       margin: 4px 0 14px;
-      border-radius: 12px;
-      background: var(--green-pale);
-      border: 1.5px dashed var(--green);
-      color: var(--green-dark);
-      font-size: 18.5px;
-      font-weight: 900;
+      border-radius: 11px;
+      background: var(--paper);
+      border: 1px dashed #b9c4be;
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 600;
     }
 
     .save-actions-box {
       background: var(--paper);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 14px 14px;
+      padding: 15px 14px;
       display: grid;
       gap: 10px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
     }
 
     .save-box-title {
       margin: 0;
-      font-size: 19px;
-      font-weight: 900;
+      font-size: 18px;
+      font-weight: 700;
       color: var(--ink);
     }
 
     .primary-action-btn {
       width: 100%;
-      min-height: 52px;
+      min-height: 50px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #19995c 0%, #2cb975 100%);
+      background: var(--accent);
       color: #ffffff;
-      font-size: 19.5px;
-      font-weight: 900;
+      font-size: 18.5px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 16px rgba(25, 153, 92, 0.24);
     }
 
     .secondary-action-btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 46px;
       border-radius: 12px;
-      background: var(--yellow-soft);
-      border: 1.5px solid var(--yellow-border);
-      color: var(--yellow-ink);
-      font-size: 18.5px;
-      font-weight: 900;
+      background: var(--gold-bg-empty);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-ink);
+      font-size: 17.5px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
     }
 
     .screenshot-tip-box {
-      background: #fffaf0;
-      border: 1px solid #efd599;
-      color: #634408;
+      background: var(--bg);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.45;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--gray);
+      line-height: 1.5;
     }
 
     .empty-plan-box {
       background: var(--paper);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 28px 18px;
+      padding: 30px 18px;
       text-align: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
     }
 
     .empty-plan-box h3 {
-      margin: 8px 0 6px;
-      font-size: 21px;
-      font-weight: 900;
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
     }
 
     .empty-plan-box p {
       margin: 0 0 18px;
-      font-size: 17px;
-      color: var(--ink-2);
+      font-size: 16px;
+      color: var(--gray);
     }
 
-    /* ========== 底部小巧暖黄色「我的课表」悬浮胶囊栏（异色区分主题） ========== */
+    /* ========== 底部小巧温润暖香槟金「我的课表」悬浮胶囊（异色区分、柔和护眼） ========== */
     .floating-bar-wrap {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
-      padding: 6px 14px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 16px calc(8px + env(safe-area-inset-bottom));
       pointer-events: none;
     }
 
     .floating-bar {
       pointer-events: auto;
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto;
-      background: linear-gradient(135deg, #ffc43d 0%, #ffa91a 100%);
-      color: #4a2a00;
-      border: 1.5px solid #e69500;
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border: 1px solid var(--gold-border);
       border-radius: 999px;
-      padding: 7px 9px 7px 16px;
-      min-height: 46px;
+      padding: 6px 8px 6px 16px;
+      min-height: 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 6px 20px rgba(230, 145, 0, 0.28);
+      box-shadow: 0 4px 16px rgba(120, 90, 30, 0.14);
     }
 
     .floating-bar.is-empty {
-      background: #fff6d6;
-      color: #5c3900;
-      border: 1.5px solid #efc254;
-      box-shadow: 0 4px 14px rgba(190, 130, 10, 0.14);
+      background: var(--gold-bg-empty);
+      color: var(--gold-ink);
+      border: 1px solid #e5d4ab;
+      box-shadow: 0 3px 12px rgba(120, 90, 30, 0.08);
     }
 
     .floating-title {
-      font-size: 17px;
-      font-weight: 900;
+      font-size: 16px;
+      font-weight: 700;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -928,20 +818,20 @@
 
     .floating-go-btn {
       flex-shrink: 0;
-      height: 32px;
-      padding: 0 13px;
+      height: 30px;
+      padding: 0 12px;
       border-radius: 999px;
-      background: #593300;
-      color: #fff9e6;
-      font-size: 15.5px;
-      font-weight: 800;
+      background: var(--gold-btn);
+      color: #fffaf0;
+      font-size: 14.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
     }
 
     .floating-bar.is-empty .floating-go-btn {
-      background: #f5b82e;
-      color: #4a2a00;
+      background: #e9d29c;
+      color: var(--gold-ink);
     }
 
     /* ========== 弹窗：冲突提醒 & 课表长图预览 ========== */
@@ -949,7 +839,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(15, 32, 22, 0.58);
+      background: rgba(20, 24, 22, 0.52);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -957,36 +847,35 @@
     }
 
     .modal-card {
-      width: min(100%, 460px);
+      width: min(100%, 440px);
       max-height: 90vh;
       overflow-y: auto;
       background: var(--paper);
       border-radius: 18px;
       padding: 18px 16px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.20);
     }
 
     .modal-title {
       margin: 0 0 10px;
-      font-size: 21px;
-      font-weight: 900;
+      font-size: 20px;
+      font-weight: 700;
       color: var(--red);
     }
 
     .modal-body-text {
-      font-size: 18px;
-      line-height: 1.45;
+      font-size: 17px;
+      line-height: 1.48;
       color: var(--ink);
       margin-bottom: 14px;
     }
 
     .modal-highlight-box {
-      background: #f5fbf7;
-      border: 1.5px solid var(--line);
+      background: var(--bg);
       border-radius: 10px;
       padding: 10px 12px;
       margin: 8px 0;
-      font-size: 17.5px;
+      font-size: 16.5px;
     }
 
     .modal-btn-stack {
@@ -996,53 +885,52 @@
 
     .modal-btn {
       width: 100%;
-      min-height: 46px;
+      min-height: 45px;
       border-radius: 11px;
-      font-size: 18px;
-      font-weight: 900;
+      font-size: 17px;
+      font-weight: 600;
       padding: 8px 12px;
     }
 
     .modal-btn.safe {
-      background: var(--green);
+      background: var(--accent);
       color: #ffffff;
     }
 
     .modal-btn.replace {
-      background: var(--yellow-soft);
-      border: 1.5px solid var(--yellow-border);
-      color: var(--yellow-ink);
+      background: var(--gold-bg-empty);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-ink);
     }
 
     .modal-btn.keep-both {
-      background: #f3f7f4;
-      border: 1.5px solid var(--line);
-      color: var(--ink-2);
-      font-size: 16.5px;
+      background: var(--bg);
+      color: var(--gray);
+      font-size: 16px;
     }
 
     /* 图片预览弹窗 */
     .poster-modal-card {
-      width: min(100%, 520px);
+      width: min(100%, 500px);
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       background: var(--paper);
       border-radius: 18px;
       padding: 14px 14px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
     }
 
     .poster-guide-banner {
       flex-shrink: 0;
-      background: var(--yellow-soft);
-      border: 1.5px solid var(--yellow-border);
-      color: var(--yellow-ink);
+      background: var(--gold-bg-empty);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-ink);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 16.5px;
-      font-weight: 900;
-      line-height: 1.35;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.38;
       margin-bottom: 9px;
       text-align: center;
     }
@@ -1051,9 +939,9 @@
       flex: 1 1 auto;
       min-height: 180px;
       overflow-y: auto;
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      background: #eef7f2;
+      background: var(--bg);
       margin-bottom: 10px;
       -webkit-overflow-scrolling: touch;
     }
@@ -1077,107 +965,82 @@
       top: 16px;
       transform: translateX(-50%);
       z-index: 120;
-      background: rgba(19, 46, 31, 0.94);
+      background: rgba(26, 29, 28, 0.90);
       color: #ffffff;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 500;
       max-width: 90vw;
       text-align: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
 
     @media (max-width: 370px) {
       .hero-school { font-size: 23px; }
-      .hero-subtitle-main { font-size: 19px; }
-      .hero-oval-tip { font-size: 14.5px; padding: 5px 13px; }
-      .entry-card { padding: 13px 11px; min-height: 126px; }
+      .hero-subtitle-main { font-size: 17.5px; }
+      .hero-oval-tip { font-size: 14px; padding: 4px 13px; }
+      .entry-card { padding: 15px 13px; min-height: 104px; }
       .entry-card-title { font-size: 19.5px; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 顶部清新春芽绿横幅：去除多余顶部色条，保留主标题 + 椭圆框提示 -->
+    <!-- 顶部沉静松石竹青题头 -->
     <header class="hero-header" id="heroHeader">
-      <div class="hero-decor"></div>
-      <div class="hero-decor-left"></div>
       <h1 class="hero-school">四川乐龄学院</h1>
       <div class="hero-subtitle-main">2027春季学期选课小助手</div>
       <div class="hero-oval-tip" id="heroOvalTip">不用打字，点选下方入口即可轻松选课</div>
     </header>
 
     <main class="main-wrap">
-      <!-- ==================== 首页：四大选课入口 ==================== -->
+      <!-- ==================== 首页：纯粹高级无简笔画四宫格 ==================== -->
       <section id="homeView">
         <div class="welcome-tip">
-          <h2>请选择一种选课方式：</h2>
+          <h2>请选择选课方式</h2>
         </div>
 
         <div class="entry-grid">
-          <!-- 1. 按时间选课 -->
           <button type="button" class="entry-card" data-entry="time">
-            <div class="entry-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <polyline points="12 7 12 12 15.5 14"></polyline>
-              </svg>
+            <div class="entry-card-top">
+              <span class="entry-card-title">按时间选课</span>
+              <span class="entry-card-arrow">›</span>
             </div>
-            <div class="entry-card-title">按时间选课</div>
             <div class="entry-card-desc">先点星期几<br/>再点上课时段</div>
           </button>
 
-          <!-- 2. 按兴趣选课 -->
           <button type="button" class="entry-card" data-entry="interest">
-            <div class="entry-icon-box icon-amber">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="13.5" cy="6.5" r="1" fill="currentColor"></circle>
-                <circle cx="17.5" cy="10.5" r="1" fill="currentColor"></circle>
-                <circle cx="8.5" cy="7.5" r="1" fill="currentColor"></circle>
-                <circle cx="6.5" cy="12.5" r="1" fill="currentColor"></circle>
-                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"></path>
-              </svg>
+            <div class="entry-card-top">
+              <span class="entry-card-title">按兴趣选课</span>
+              <span class="entry-card-arrow">›</span>
             </div>
-            <div class="entry-card-title">按兴趣选课</div>
             <div class="entry-card-desc">先点所属系别<br/>再点具体门类</div>
           </button>
 
-          <!-- 3. 按老师选课 -->
           <button type="button" class="entry-card" data-entry="teacher">
-            <div class="entry-icon-box icon-sky">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"></path>
-              </svg>
+            <div class="entry-card-top">
+              <span class="entry-card-title">按老师选课</span>
+              <span class="entry-card-arrow">›</span>
             </div>
-            <div class="entry-card-title">按老师选课</div>
             <div class="entry-card-desc">先点所属系别<br/>再点授课老师</div>
           </button>
 
-          <!-- 4. 按教室选课 -->
           <button type="button" class="entry-card" data-entry="room">
-            <div class="entry-icon-box icon-lime">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 21h18"></path>
-                <path d="M5 21V7l7-4 7 4v14"></path>
-                <path d="M9 11h2"></path>
-                <path d="M13 11h2"></path>
-                <path d="M9 15h2"></path>
-                <path d="M13 15h2"></path>
-              </svg>
+            <div class="entry-card-top">
+              <span class="entry-card-title">按教室选课</span>
+              <span class="entry-card-arrow">›</span>
             </div>
-            <div class="entry-card-title">按教室选课</div>
             <div class="entry-card-desc">直接点选教室<br/>查看全周课程</div>
           </button>
         </div>
 
         <div class="campus-info-card">
-          <div class="campus-info-title">2027年春季班上课与咨询信息</div>
+          <div class="campus-info-title">上课与报名咨询</div>
           <ul class="campus-info-list">
-            <li><strong>开课时间：</strong>2027年3月8日起上课（共106门课）</li>
-            <li><strong>报名咨询：</strong>028-87026060</li>
-            <li><strong>上课地点：</strong>四川开放大学（川博校区课程除外）</li>
+            <li>开课时间：2027年3月8日起上课（共106门课）</li>
+            <li>报名咨询：028-87026060</li>
+            <li>上课地点：四川开放大学（川博校区课程除外）</li>
           </ul>
         </div>
       </section>
@@ -1203,10 +1066,10 @@
     </main>
   </div>
 
-  <!-- 底部小巧暖黄色「我的课表」悬浮胶囊栏 -->
+  <!-- 底部温润暖香槟金「我的课表」胶囊栏 -->
   <div class="floating-bar-wrap" id="floatingBarWrap">
     <div class="floating-bar is-empty" id="floatingBar" role="button" tabindex="0" aria-label="查看我的课表">
-      <div class="floating-title" id="floatingTitle">我的课表：暂未选课</div>
+      <div class="floating-title" id="floatingTitle">我的课表（暂未选课）</div>
       <div class="floating-go-btn" id="floatingBtnTxt">查看 ›</div>
     </div>
   </div>
@@ -1214,7 +1077,7 @@
   <!-- 时间冲突二次确认弹窗 -->
   <div class="modal-backdrop hidden" id="conflictModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h3 class="modal-title">⏰ 上课时间冲突提醒</h3>
+      <h3 class="modal-title">上课时间冲突提醒</h3>
       <div class="modal-body-text" id="conflictModalBody"></div>
       <div class="modal-btn-stack">
         <button type="button" class="modal-btn safe" id="btnConflictCancel">先不加这门课</button>
@@ -1228,14 +1091,14 @@
   <div class="modal-backdrop hidden" id="posterModal" role="dialog" aria-modal="true">
     <div class="poster-modal-card">
       <div class="poster-guide-banner">
-        微信内请直接【长按下方图片】保存到相册或发给好友；也可直接【截屏】保存！
+        微信内请直接【长按下方图片】保存到相册或发给好友；也可直接【截屏】保存
       </div>
       <div class="poster-img-box">
         <img id="posterPreviewImg" alt="我的2027春季课表图片" />
       </div>
       <div class="modal-btn-stack">
         <div class="poster-btn-row">
-          <button type="button" class="modal-btn safe" id="btnDownloadPoster">⬇ 保存图片</button>
+          <button type="button" class="modal-btn safe" id="btnDownloadPoster">保存图片</button>
           <button type="button" class="modal-btn replace" id="btnCopyFromModal">复制文字</button>
         </div>
         <button type="button" class="modal-btn keep-both" id="btnClosePoster">关闭窗口</button>
@@ -2658,7 +2521,6 @@
       pendingConflictWithIds: []
     };
 
-    /* ========== 本地持久化 ========== */
     function loadSavedSelection() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2680,7 +2542,6 @@
       } catch (e) {}
     }
 
-    /* ========== 工具函数与时间冲突计算 ========== */
     const $ = sel => document.querySelector(sel);
 
     function escapeHtml(str) {
@@ -2692,7 +2553,7 @@
     }
 
     let toastTimer = null;
-    function showToast(msg, duration = 1900) {
+    function showToast(msg, duration = 1800) {
       const el = $("#toastTip");
       el.textContent = msg;
       el.classList.remove("hidden");
@@ -2746,11 +2607,7 @@
       return list.reduce((sum, c) => sum + (Number(c.tuition) || 0), 0);
     }
 
-    function isSpecialCampus(classroom) {
-      return classroom.indexOf("博物院") !== -1 || classroom.indexOf("银杏苑") !== -1;
-    }
-
-    /* ========== 导航与视图切换 ========== */
+    /* ========== 导航切换 ========== */
     function enterMode(mode) {
       state.view = "picker";
       state.lastNonPlanView = "picker";
@@ -2820,7 +2677,7 @@
       state.selectedIds.add(courseId);
       saveSelection();
       render();
-      showToast(`✓ 已加入《${course.title}》`);
+      showToast(`已加入《${course.title}》`);
     }
 
     function openConflictModal(course, conflicts) {
@@ -2829,12 +2686,12 @@
 
       const conflictNames = conflicts.map(c => `《${escapeHtml(c.title)}》（周${c.weekday} ${c.time}）`).join("、");
       $("#conflictModalBody").innerHTML = `
-        <div>您刚点击的课程：</div>
+        <div>您选择的课程：</div>
         <div class="modal-highlight-box">
           <strong>《${escapeHtml(course.title)}》</strong><br/>
-          周${escapeHtml(course.weekday)} ${escapeHtml(course.time)} · ${escapeHtml(course.classroom)}
+          <span style="color:var(--gray);font-size:15.5px;">周${escapeHtml(course.weekday)} ${escapeHtml(course.time)} · ${escapeHtml(course.classroom)}</span>
         </div>
-        <div>与已选的 ${conflictNames} <strong>时间重叠</strong>了，请选择：</div>
+        <div>与已选的 ${conflictNames} 上课时间重叠，请选择：</div>
       `;
       $("#conflictModal").classList.remove("hidden");
     }
@@ -2845,22 +2702,46 @@
       $("#conflictModal").classList.add("hidden");
     }
 
-    /* ========== 紧凑课程卡片 HTML（去除重复小色块 + 右侧绿底加号按钮） ========== */
-    function renderCourseCardHtml(course) {
+    /* ========== 极简高级两行卡片：按上下文智能去重，黑字课名 + 灰字副信息 ========== */
+    function renderCourseCardHtml(course, opts = {}) {
+      // opts: { hideWeekday, hideTimeIfEqual, hideTeacher, hideRoom }
       const isSelected = state.selectedIds.has(course.id);
       const conflicts = findConflicts(course);
       const hasConflict = conflicts.length > 0;
-      const specialRoom = isSpecialCampus(course.classroom);
+
+      // 按当前浏览上下文组装不重复的灰色辅助信息行
+      const metaParts = [];
+
+      const showWeekday = !opts.hideWeekday;
+      const showTime = !(opts.hideTimeIfEqual && course.time === opts.hideTimeIfEqual);
+
+      if (showWeekday && showTime) {
+        metaParts.push(`周${course.weekday} ${course.time}`);
+      } else if (showWeekday && !showTime) {
+        metaParts.push(`周${course.weekday}`);
+      } else if (!showWeekday && showTime) {
+        metaParts.push(course.time);
+      }
+
+      if (!opts.hideTeacher) {
+        metaParts.push(course.teacher);
+      }
+      if (!opts.hideRoom) {
+        metaParts.push(course.classroom);
+      }
+      metaParts.push(`${course.tuition}元`);
+
+      const grayMetaLine = metaParts.map(escapeHtml).join(" · ");
 
       const conflictBannerHtml = hasConflict
-        ? `<div class="conflict-banner">⚠ 与已选《${escapeHtml(conflicts[0].title)}》（周${conflicts[0].weekday} ${conflicts[0].time}）时间冲突</div>`
+        ? `<div class="conflict-banner">与已选《${escapeHtml(conflicts[0].title)}》（周${conflicts[0].weekday} ${conflicts[0].time}）时间冲突</div>`
         : "";
 
       let btnClass = "plus-action-btn";
       let iconSvg = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="12" y1="5.5" x2="12" y2="18.5"></line>
+          <line x1="5.5" y1="12" x2="18.5" y2="12"></line>
         </svg>
       `;
       let ariaTxt = `加入${course.title}`;
@@ -2868,8 +2749,8 @@
       if (isSelected) {
         btnClass += " is-added";
         iconSvg = `
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="4.5 12.5 9.5 17.5 19.5 7"></polyline>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="5 12.5 9.8 17.2 19 7.5"></polyline>
           </svg>
         `;
         ariaTxt = `已选${course.title}，点击移除`;
@@ -2886,13 +2767,7 @@
                 <h3 class="course-title">${escapeHtml(course.title)}</h3>
                 ${course.badge ? `<span class="course-note-badge">${escapeHtml(course.badge)}</span>` : ""}
               </div>
-              <div class="course-line-2">
-                <span class="course-time-txt">周${escapeHtml(course.weekday)} ${escapeHtml(course.time)}</span>
-                <span class="course-price-txt">${course.tuition}元</span>
-              </div>
-              <div class="course-line-3">
-                ${escapeHtml(course.teacher)} · <span class="${specialRoom ? "special-campus" : ""}">${escapeHtml(course.classroom)}</span>
-              </div>
+              <div class="course-line-2">${grayMetaLine}</div>
             </div>
             <button type="button" class="${btnClass}" data-toggle-course="${course.id}" aria-label="${escapeHtml(ariaTxt)}">
               ${iconSvg}
@@ -2959,8 +2834,8 @@
           return `
             <button type="button" class="big-choice-btn row-between" data-pick-period="${p.key}" ${disabled ? "disabled" : ""}>
               <div>
-                <div class="choice-main">${p.title}（${p.label}）</div>
-                <div class="choice-sub">${disabled ? "暂无课程" : `${matched.length} 门课`}</div>
+                <div class="choice-main">${p.label}</div>
+                <div class="choice-sub">${p.title} · ${disabled ? "暂无课程" : `${matched.length} 门课`}</div>
               </div>
               <span class="choice-arrow">${disabled ? "" : "›"}</span>
             </button>
@@ -2986,19 +2861,43 @@
         return;
       }
 
-      let list = [];
-      let periodTitle = "";
+      // 全天模式：按时段分组，组内不再重复写星期与时间
       if (state.period === "ALL") {
-        list = sortCourses(dayCourses);
-        periodTitle = "全天";
-      } else {
-        const p = TIME_PERIODS.find(item => item.key === state.period);
-        const range = { start: toMinutes(p.start), end: toMinutes(p.end) };
-        list = sortCourses(dayCourses.filter(c => rangesOverlap(getCourseRange(c), range)));
-        periodTitle = p.label;
+        const sorted = sortCourses(dayCourses);
+        const timeKeys = uniqueInOrder(sorted.map(c => c.time));
+        renderBreadcrumb(`${WEEKDAY_NAMES[state.day]} · 全天`, [
+          { label: "换时段", action: "reset-period" },
+          { label: "换星期", action: "reset-day" }
+        ]);
+        const groupsHtml = timeKeys.map(tk => {
+          const items = sorted.filter(c => c.time === tk);
+          return `
+            <div class="day-group-block">
+              <div class="day-group-header">${escapeHtml(tk)} <span>（${items.length}门）</span></div>
+              <div class="course-list-wrap">
+                ${items.map(c => renderCourseCardHtml(c, { hideWeekday: true, hideTimeIfEqual: tk })).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="list-count-bar">
+            <span>共 ${sorted.length} 门课</span>
+            <span>点右侧「＋」加入课表</span>
+          </div>
+          ${groupsHtml}
+          <button type="button" class="after-list-back" data-crumb-action="reset-period">← 返回换一个时段</button>
+        `;
+        return;
       }
 
-      renderBreadcrumb(`${WEEKDAY_NAMES[state.day]} › ${periodTitle}`, [
+      // 具体时段模式：顶部已写明星期与时段，卡片内彻底去掉重复时间！
+      const p = TIME_PERIODS.find(item => item.key === state.period);
+      const range = { start: toMinutes(p.start), end: toMinutes(p.end) };
+      const list = sortCourses(dayCourses.filter(c => rangesOverlap(getCourseRange(c), range)));
+
+      renderBreadcrumb(`${WEEKDAY_NAMES[state.day]} · ${p.label}`, [
         { label: "换时段", action: "reset-period" },
         { label: "换星期", action: "reset-day" }
       ]);
@@ -3009,7 +2908,7 @@
           <span>点右侧「＋」加入课表</span>
         </div>
         <div class="course-list-wrap">
-          ${list.map(renderCourseCardHtml).join("")}
+          ${list.map(c => renderCourseCardHtml(c, { hideWeekday: true, hideTimeIfEqual: p.key })).join("")}
         </div>
         <button type="button" class="after-list-back" data-crumb-action="reset-period">← 返回换一个时段</button>
       `;
@@ -3081,7 +2980,7 @@
       );
       const titleLabel = isAll ? `全部课程` : state.interest;
 
-      renderBreadcrumb(`${state.department} › ${titleLabel}`, [
+      renderBreadcrumb(`${state.department} · ${titleLabel}`, [
         { label: "换门类", action: "reset-interest" },
         { label: "换系别", action: "reset-dept" }
       ]);
@@ -3092,7 +2991,7 @@
           <span>点右侧「＋」加入课表</span>
         </div>
         <div class="course-list-wrap">
-          ${list.map(renderCourseCardHtml).join("")}
+          ${list.map(c => renderCourseCardHtml(c)).join("")}
         </div>
         <button type="button" class="after-list-back" data-crumb-action="reset-interest">← 换看「${escapeHtml(state.department)}」其他门类</button>
       `;
@@ -3157,17 +3056,18 @@
       const list = sortCourses(COURSES.filter(c => c.department === state.department && c.teacher === state.teacher));
       const otherDeptList = sortCourses(COURSES.filter(c => c.department !== state.department && c.teacher === state.teacher));
 
-      renderBreadcrumb(`${state.department} › ${state.teacher}老师`, [
+      renderBreadcrumb(`${state.department} · ${state.teacher}老师`, [
         { label: "换老师", action: "reset-teacher" },
         { label: "换系别", action: "reset-dept" }
       ]);
 
+      // 顶部已显示老师名，卡片内自动隐藏重复的老师名
       const extraHtml = otherDeptList.length ? `
-        <div class="list-count-bar" style="margin-top:12px;">
-          <span>${escapeHtml(state.teacher)}老师在其他系还有 ${otherDeptList.length} 门课：</span>
+        <div class="list-count-bar" style="margin-top:14px;">
+          <span>${escapeHtml(state.teacher)}老师在其他系还有 ${otherDeptList.length} 门课</span>
         </div>
         <div class="course-list-wrap">
-          ${otherDeptList.map(renderCourseCardHtml).join("")}
+          ${otherDeptList.map(c => renderCourseCardHtml(c, { hideTeacher: true })).join("")}
         </div>
       ` : "";
 
@@ -3177,7 +3077,7 @@
           <span>点右侧「＋」加入课表</span>
         </div>
         <div class="course-list-wrap">
-          ${list.map(renderCourseCardHtml).join("")}
+          ${list.map(c => renderCourseCardHtml(c, { hideTeacher: true })).join("")}
         </div>
         ${extraHtml}
         <button type="button" class="after-list-back" data-crumb-action="reset-teacher">← 返回换看其他老师</button>
@@ -3207,12 +3107,10 @@
         renderBreadcrumb("", []);
         const roomBtns = allRooms.map(rm => {
           const cnt = COURSES.filter(c => c.classroom === rm).length;
-          const isMuseum = rm.indexOf("博物院") !== -1;
           return `
             <button type="button" class="big-choice-btn" data-pick-room="${escapeHtml(rm)}">
               <div class="choice-main">${escapeHtml(rm)}</div>
               <div class="choice-sub">${cnt} 门课</div>
-              ${isMuseum ? `<span class="campus-tag-inline">川博教学点</span>` : ""}
             </button>
           `;
         }).join("");
@@ -3248,25 +3146,22 @@
         ? activeDays
         : activeDays.filter(d => d === state.roomDayFilter);
 
+      // 顶部已显示教室、分组头已显示星期，卡片里隐藏重复的星期与教室名
       const groupsHtml = daysToShow.map(d => {
         const dList = roomCourses.filter(c => c.weekday === d);
         return `
           <div class="day-group-block">
             <div class="day-group-header">
-              ${WEEKDAY_NAMES[d]} <span>（${dList.length}门）</span>
+              ${WEEKDAY_NAMES[d]} <span>${dList.length} 门课</span>
             </div>
             <div class="course-list-wrap">
-              ${dList.map(renderCourseCardHtml).join("")}
+              ${dList.map(c => renderCourseCardHtml(c, { hideWeekday: true, hideRoom: true })).join("")}
             </div>
           </div>
         `;
       }).join("");
 
       box.innerHTML = `
-        <div class="list-count-bar">
-          <span>按星期排列</span>
-          <span>点右侧「＋」加入课表</span>
-        </div>
         ${filterPillsHtml}
         ${groupsHtml}
         <button type="button" class="after-list-back" data-crumb-action="reset-room">← 返回换一间教室</button>
@@ -3297,9 +3192,8 @@
       if (selected.length === 0) {
         box.innerHTML = `
           <div class="empty-plan-box">
-            <div style="font-size: 42px;">🌱</div>
             <h3>您的课表还是空的</h3>
-            <p>点选课程右侧的绿色「＋」号，就会自动汇总到这里。</p>
+            <p>点选课程右侧的「＋」号，就会自动汇总到这里</p>
             <button type="button" class="primary-action-btn" id="btnEmptyGoPick">去挑选课程</button>
           </div>
         `;
@@ -3312,8 +3206,8 @@
 
       const conflictAlertHtml = conflictPairs.length > 0 ? `
         <div class="plan-conflict-alert">
-          ⚠ 时间重叠提醒（共 ${conflictPairs.length} 处）：
-          <div style="margin-top:4px;font-weight:700;">
+          时间重叠提醒（共 ${conflictPairs.length} 处）：
+          <div style="margin-top:4px;font-weight:500;">
             ${conflictPairs.map(([a, b]) => `· 周${a.weekday}：《${escapeHtml(a.title)}》与《${escapeHtml(b.title)}》`).join("<br/>")}
           </div>
         </div>
@@ -3324,7 +3218,7 @@
         const dayItems = selected.filter(c => c.weekday === d);
         return `
           <div class="day-group-block">
-            <div class="day-group-header">${WEEKDAY_NAMES[d]} <span>（${dayItems.length}门）</span></div>
+            <div class="day-group-header">${WEEKDAY_NAMES[d]} <span>${dayItems.length} 门课</span></div>
             ${dayItems.map(c => {
               const hasCf = findConflicts(c, selected).length > 0;
               return `
@@ -3335,10 +3229,9 @@
                       ${c.badge ? `<span class="course-note-badge">${escapeHtml(c.badge)}</span>` : ""}
                     </div>
                     <div class="plan-item-meta">
-                      <span class="plan-item-time">周${escapeHtml(c.weekday)} ${escapeHtml(c.time)}</span> · <span class="plan-item-price">${c.tuition}元</span><br/>
-                      ${escapeHtml(c.teacher)} · ${escapeHtml(c.classroom)}
+                      ${escapeHtml(c.time)} · ${escapeHtml(c.teacher)} · ${escapeHtml(c.classroom)} · ${c.tuition}元
                     </div>
-                    ${hasCf ? `<div style="color:var(--red);font-size:15px;font-weight:800;margin-top:3px;">⚠ 与同日已选课程时间重叠</div>` : ""}
+                    ${hasCf ? `<div style="color:var(--red);font-size:14.5px;margin-top:3px;">与同日已选课程时间重叠</div>` : ""}
                   </div>
                   <button type="button" class="plan-remove-btn" data-remove-plan="${c.id}">移除</button>
                 </div>
@@ -3354,7 +3247,7 @@
             <h2 class="plan-summary-title">我的2027春季课表</h2>
             <button type="button" class="plan-clear-btn" id="btnClearAllPlan">清空重选</button>
           </div>
-          <div class="plan-total-numbers">共选 ${selected.length} 门课程 · 学费合计 ${sum} 元</div>
+          <div class="plan-total-numbers">已选 ${selected.length} 门课程 · 合计 ${sum} 元</div>
           <div class="plan-start-note">2027年3月8日起上课 · 四川开放大学</div>
         </div>
 
@@ -3365,15 +3258,15 @@
         <button type="button" class="continue-add-btn" id="btnContinuePick">＋ 继续添加其他课程</button>
 
         <div class="save-actions-box">
-          <h3 class="save-box-title">保存或分享我的选课单</h3>
+          <h3 class="save-box-title">保存或分享选课单</h3>
           <button type="button" class="primary-action-btn" id="btnGeneratePoster">
-            <span>生成我的课表图片</span>
+            生成我的课表图片
           </button>
           <button type="button" class="secondary-action-btn" id="btnCopyPlanText">
-            <span>复制课表文字（粘贴到微信）</span>
+            复制课表文字（粘贴到微信）
           </button>
           <div class="screenshot-tip-box">
-            <strong>保存小贴士：</strong>点击「生成我的课表图片」后长按图片即可存入相册或发给微信好友；您也可以直接用手机<strong>【截屏】</strong>保存本页，或复制文字粘贴到微信备忘。
+            保存提示：点击「生成我的课表图片」后长按图片即可存入相册或发给好友；也可直接用手机【截屏】保存本页，或复制文字粘贴到微信备忘。
           </div>
         </div>
       `;
@@ -3398,11 +3291,11 @@
       if (!selected.length) return "【四川乐龄学院 · 2027春季学期选课小助手】暂未选择课程。";
       const sum = totalTuition(selected);
       const lines = selected.map((c, idx) =>
-        `${idx + 1}. 《${c.name}》\n   周${c.weekday} ${c.time} ｜ ${c.teacher} ｜ ${c.classroom} ｜ ${c.tuition}元`
+        `${idx + 1}. ${c.name}\n   周${c.weekday} ${c.time} · ${c.teacher} · ${c.classroom} · ${c.tuition}元`
       );
       const conflictPairs = getConflictPairs(selected);
       const conflictNote = conflictPairs.length
-        ? `\n⚠ 时间重叠提醒：\n` + conflictPairs.map(([a, b]) => `· 周${a.weekday}《${a.title}》与《${b.title}》时间重叠`).join("\n")
+        ? `\n时间重叠提醒：\n` + conflictPairs.map(([a, b]) => `· 周${a.weekday}《${a.title}》与《${b.title}》时间重叠`).join("\n")
         : "";
 
       return [
@@ -3444,13 +3337,13 @@
         document.body.removeChild(ta);
       }
       if (ok) {
-        showToast("✓ 已复制课表文字！可粘贴到微信保存", 2600);
+        showToast("已复制课表文字，可粘贴到微信保存", 2500);
       } else {
         alert("复制未成功，请直接截屏保存或使用生成课表图片功能。");
       }
     }
 
-    /* ========== Canvas 绘制清新春芽绿课表图片 ========== */
+    /* ========== Canvas 绘制高级雅青 + 黑灰层级课表图片 ========== */
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -3480,32 +3373,32 @@
 
     function generatePosterDataUrl() {
       const selected = getSelectedCourses();
-      const W = 800;
+      const W = 780;
       const dpr = 2;
-      const padX = 32;
+      const padX = 34;
       const cardW = W - padX * 2;
 
       const measureCanvas = document.createElement("canvas");
       const mctx = measureCanvas.getContext("2d");
-
       const fontFamily = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+
       const preparedCards = selected.map(c => {
-        mctx.font = `900 34px ${fontFamily}`;
+        mctx.font = `700 32px ${fontFamily}`;
         const displayTitle = c.badge ? `${c.title}（${c.badge}）` : c.title;
         const titleLines = wrapCanvasLines(mctx, displayTitle, cardW - 48);
-        mctx.font = `700 25px ${fontFamily}`;
-        const metaStr = `老师：${c.teacher}  ｜  教室：${c.classroom}`;
+        mctx.font = `400 25px ${fontFamily}`;
+        const metaStr = `周${c.weekday} ${c.time}  ·  ${c.teacher}  ·  ${c.classroom}  ·  ${c.tuition}元`;
         const metaLines = wrapCanvasLines(mctx, metaStr, cardW - 48);
         const hasCf = findConflicts(c, selected).length > 0;
-        const baseH = 98 + titleLines.length * 42 + metaLines.length * 33 + (hasCf ? 36 : 0);
+        const baseH = 44 + titleLines.length * 42 + metaLines.length * 34 + (hasCf ? 34 : 0);
         return { course: c, titleLines, metaLines, hasCf, cardH: baseH };
       });
 
-      const headerH = 216;
-      const cardsTotalH = preparedCards.reduce((acc, item) => acc + item.cardH + 14, 0);
-      const summaryH = 98;
-      const footerH = 158;
-      const H = headerH + 22 + cardsTotalH + 8 + summaryH + footerH;
+      const headerH = 204;
+      const cardsTotalH = preparedCards.reduce((acc, item) => acc + item.cardH + 12, 0);
+      const summaryH = 90;
+      const footerH = 148;
+      const H = headerH + 22 + cardsTotalH + 10 + summaryH + footerH;
 
       const canvas = document.createElement("canvas");
       canvas.width = W * dpr;
@@ -3514,127 +3407,100 @@
       ctx.scale(dpr, dpr);
       ctx.textBaseline = "top";
 
-      // 1. 清新薄荷白底色
-      ctx.fillStyle = "#f3fbf6";
+      // 1. 宣纸暖灰白背景
+      ctx.fillStyle = "#f5f6f4";
       ctx.fillRect(0, 0, W, H);
 
-      // 2. 顶部清新春芽绿渐变横幅
-      const grad = ctx.createLinearGradient(0, 0, W, headerH);
-      grad.addColorStop(0, "#18985b");
-      grad.addColorStop(0.55, "#27b570");
-      grad.addColorStop(1, "#45cb87");
-      ctx.fillStyle = grad;
+      // 2. 沉静松石竹青题头
+      ctx.fillStyle = "#356354";
       ctx.fillRect(0, 0, W, headerH);
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
-      ctx.beginPath();
-      ctx.arc(W - 50, 40, 110, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 主标题居中排布
       ctx.textAlign = "center";
       ctx.fillStyle = "#ffffff";
-      ctx.font = `900 44px ${fontFamily}`;
+      ctx.font = `700 42px ${fontFamily}`;
       ctx.fillText("四川乐龄学院", W / 2, 34);
-      ctx.font = `800 32px ${fontFamily}`;
-      ctx.fillText("2027春季学期 · 我的选课单", W / 2, 92);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
+      ctx.font = `500 30px ${fontFamily}`;
+      ctx.fillText("2027春季学期 · 我的选课单", W / 2, 88);
 
-      // 椭圆胶囊开课日期
-      drawRoundRect(ctx, W / 2 - 190, 144, 380, 48, 24);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+      // 椭圆细框开课日期
+      drawRoundRect(ctx, W / 2 - 175, 138, 350, 44, 22);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.13)";
       ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
       ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `800 24px ${fontFamily}`;
-      ctx.fillText("2027年3月8日起上课", W / 2, 155);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.font = `500 22px ${fontFamily}`;
+      ctx.fillText("2027年3月8日起上课", W / 2, 148);
       ctx.textAlign = "left";
 
-      // 3. 逐张绘制紧凑课程卡片
+      // 3. 课程卡片（黑字课名 + 灰字副信息，干净高级）
       let curY = headerH + 22;
       preparedCards.forEach(item => {
-        const { course: c, titleLines, metaLines, hasCf, cardH } = item;
+        const { titleLines, metaLines, hasCf, cardH } = item;
 
-        drawRoundRect(ctx, padX, curY, cardW, cardH, 16);
+        drawRoundRect(ctx, padX, curY, cardW, cardH, 14);
         ctx.fillStyle = "#ffffff";
         ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = hasCf ? "#eb9990" : "#cce8da";
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = hasCf ? "#e5b8b3" : "#e5e7e4";
         ctx.stroke();
 
-        // 第一行：星期翠绿胶囊 + 时间 + 右侧暖橙学费
-        drawRoundRect(ctx, padX + 22, curY + 18, 96, 42, 10);
-        ctx.fillStyle = "#1ea866";
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `900 25px ${fontFamily}`;
-        ctx.textAlign = "center";
-        ctx.fillText("周" + c.weekday, padX + 22 + 48, curY + 26);
-        ctx.textAlign = "left";
-
-        ctx.fillStyle = "#137a4b";
-        ctx.font = `900 29px ${fontFamily}`;
-        ctx.fillText(c.time, padX + 132, curY + 24);
-
-        ctx.font = `900 29px ${fontFamily}`;
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#d46214";
-        ctx.fillText(`${c.tuition}元`, W - padX - 24, curY + 24);
-        ctx.textAlign = "left";
-
-        // 第二行：课程名
-        ctx.fillStyle = "#162a20";
-        ctx.font = `900 34px ${fontFamily}`;
-        let titleY = curY + 74;
+        // 第一行：黑色课程名
+        ctx.fillStyle = "#1a1d1c";
+        ctx.font = `700 32px ${fontFamily}`;
+        let ty = curY + 20;
         titleLines.forEach(ln => {
-          ctx.fillText(ln, padX + 24, titleY);
-          titleY += 42;
+          ctx.fillText(ln, padX + 24, ty);
+          ty += 42;
         });
 
-        // 第三行：老师 ｜ 教室
-        let metaY = titleY + 4;
-        ctx.fillStyle = "#486355";
-        ctx.font = `700 25px ${fontFamily}`;
+        // 第二行：灰色星期时间 · 老师 · 教室 · 学费
+        let my = ty + 4;
+        ctx.fillStyle = "#7f8582";
+        ctx.font = `400 25px ${fontFamily}`;
         metaLines.forEach(ml => {
-          ctx.fillText(ml, padX + 24, metaY);
-          metaY += 33;
+          ctx.fillText(ml, padX + 24, my);
+          my += 34;
         });
 
         if (hasCf) {
-          ctx.fillStyle = "#d13b2e";
-          ctx.font = `800 22px ${fontFamily}`;
-          ctx.fillText("⚠ 与同日其他已选课程时间重叠", padX + 24, metaY + 2);
+          ctx.fillStyle = "#c2473b";
+          ctx.font = `500 22px ${fontFamily}`;
+          ctx.fillText("提醒：与同日已选课程时间有重叠", padX + 24, my + 2);
         }
 
-        curY += cardH + 14;
+        curY += cardH + 12;
       });
 
-      // 4. 暖阳黄合计横幅（与界面底部课表主题呼应）
+      // 4. 温润暖香槟金合计栏
       const sum = totalTuition(selected);
       curY += 6;
-      drawRoundRect(ctx, padX, curY, cardW, summaryH, 16);
-      ctx.fillStyle = "#ffb82e";
+      drawRoundRect(ctx, padX, curY, cardW, summaryH, 14);
+      ctx.fillStyle = "#f5e4bc";
       ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#dfc58b";
+      ctx.stroke();
 
-      ctx.fillStyle = "#4a2a00";
-      ctx.font = `900 33px ${fontFamily}`;
-      ctx.fillText(`共选 ${selected.length} 门课程`, padX + 28, curY + 31);
+      ctx.fillStyle = "#523b12";
+      ctx.font = `700 30px ${fontFamily}`;
+      ctx.fillText(`共选 ${selected.length} 门课程`, padX + 26, curY + 28);
 
       ctx.textAlign = "right";
-      ctx.font = `900 35px ${fontFamily}`;
-      ctx.fillText(`学费合计：${sum} 元`, W - padX - 28, curY + 30);
+      ctx.font = `700 32px ${fontFamily}`;
+      ctx.fillText(`学费合计：${sum} 元`, W - padX - 26, curY + 27);
       ctx.textAlign = "left";
 
-      // 5. 页脚
-      const footY = curY + summaryH + 22;
-      ctx.fillStyle = "#1c6b45";
-      ctx.font = `800 24px ${fontFamily}`;
-      ctx.fillText("开课时间：2027年3月8日起上课", padX + 6, footY);
-      ctx.fillText("报名咨询：028-87026060", padX + 6, footY + 36);
-      ctx.fillStyle = "#567062";
-      ctx.font = `700 23px ${fontFamily}`;
-      ctx.fillText("上课地点：四川开放大学（川博校区课程在四川博物院校区上课）", padX + 6, footY + 72);
+      // 5. 页脚灰色说明
+      const footY = curY + summaryH + 20;
+      ctx.fillStyle = "#5f6663";
+      ctx.font = `500 23px ${fontFamily}`;
+      ctx.fillText("开课时间：2027年3月8日起上课   ｜   报名咨询：028-87026060", padX + 4, footY);
+      ctx.fillStyle = "#828885";
+      ctx.font = `400 22px ${fontFamily}`;
+      ctx.fillText("上课地点：四川开放大学（川博校区课程在四川博物院校区上课）", padX + 4, footY + 36);
 
       return canvas.toDataURL("image/png");
     }
@@ -3660,10 +3526,10 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast("已触发保存；微信内请长按图片保存", 2800);
+      showToast("已触发保存；微信内请长按图片保存", 2600);
     }
 
-    /* ========== 底部小巧暖黄色悬浮栏渲染 ========== */
+    /* ========== 底部温润暖香槟金悬浮栏 ========== */
     function renderFloatingBar() {
       const wrap = $("#floatingBarWrap");
       if (state.view === "plan") {
@@ -3686,7 +3552,7 @@
         const cfCount = getConflictPairs(selected).length;
         bar.classList.remove("is-empty");
         titleEl.textContent = cfCount > 0
-          ? `我的课表：${selected.length}门 · ${sum}元（含冲突）`
+          ? `我的课表：已选 ${selected.length} 门 · ${sum} 元（含冲突）`
           : `我的课表：已选 ${selected.length} 门 · 共 ${sum} 元`;
         btnEl.textContent = "查看课表 ›";
       }
@@ -3723,10 +3589,7 @@
     /* ========== 全局事件委托 ========== */
     document.addEventListener("click", e => {
       const entryBtn = e.target.closest("[data-entry]");
-      if (entryBtn) {
-        enterMode(entryBtn.dataset.entry);
-        return;
-      }
+      if (entryBtn) { enterMode(entryBtn.dataset.entry); return; }
 
       const dayBtn = e.target.closest("[data-pick-day]");
       if (dayBtn) {
@@ -3839,7 +3702,7 @@
       const c = COURSES.find(item => item.id === newId);
       closeConflictModal();
       render();
-      if (c) showToast(`✓ 已替换为《${c.title}》`);
+      if (c) showToast(`已替换为《${c.title}》`);
     });
     $("#btnConflictKeepBoth").addEventListener("click", () => {
       const newId = state.pendingConflictCourseId;
