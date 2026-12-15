@@ -2,1838 +2,4008 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>乐龄学院选课助手 Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2" />
+  <title>四川乐龄学院27春选课助手</title>
   <style>
     :root {
-      --bg: #f6f7f2;
+      --bg: #f3f8f2;
+      --bg-soft: #e7f2e5;
       --paper: #ffffff;
-      --ink: #17211b;
-      --muted: #607064;
-      --line: #dfe6da;
-      --green: #4f8f45;
-      --green-2: #e8f3e4;
-      --gold: #d89b34;
-      --red: #c8483c;
-      --blue: #3c78a8;
-      --shadow: 0 16px 44px rgba(29, 50, 33, .11);
-      --radius: 8px;
+      --ink: #152418;
+      --ink-2: #3e5342;
+      --muted: #5c7060;
+      --line: #cfe0d0;
+      --green-dark: #1f5630;
+      --green: #2d6f41;
+      --green-mid: #3d8752;
+      --green-light: #e6f3e8;
+      --green-pale: #f2f9f3;
+      --amber: #c45614;
+      --amber-bg: #fff3ea;
+      --amber-line: #f3cba8;
+      --gold-badge: #fef6d8;
+      --red: #c2392b;
+      --red-bg: #fdf1ef;
+      --red-line: #f1bcb6;
+      --shadow-sm: 0 4px 14px rgba(29, 75, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(29, 75, 42, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       color: var(--ink);
-      background: linear-gradient(180deg, #f9fbf5 0%, var(--bg) 44%, #eef4ec 100%);
-      letter-spacing: 0;
-    }
-
-    button, input, select {
-      font: inherit;
+      background: linear-gradient(180deg, #eaf4e8 0%, var(--bg) 260px, #edf5eb 100%);
+      min-height: 100vh;
+      font-size: 18px;
+      line-height: 1.5;
     }
 
     button {
+      font: inherit;
+      color: inherit;
       border: 0;
       cursor: pointer;
+      background: none;
+      padding: 0;
     }
 
-    .app {
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
       min-height: 100vh;
-      display: grid;
-      grid-template-rows: auto 1fr;
+      padding-bottom: 112px;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, .92);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(14px);
+    /* ========== 顶部春季学院绿抬头 ========== */
+    .hero-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, #1f5730 0%, #2e7343 58%, #438f59 100%);
+      color: #ffffff;
+      padding: 24px 20px 22px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 10px 26px rgba(28, 78, 42, 0.18);
     }
 
-    .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+    .hero-header.compact {
+      padding: 16px 18px 16px;
+      border-radius: 0 0 18px 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      background: var(--green);
-      border-radius: 8px;
-      font-weight: 800;
-      flex: 0 0 auto;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.2;
-    }
-
-    .brand p {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .summary {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .summary strong {
-      color: var(--ink);
-      font-size: 18px;
-    }
-
-    main {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 20px 22px;
-    }
-
-    .start-page {
-      min-height: calc(100vh - 70px);
-      display: grid;
-      place-items: center;
-    }
-
-    .start-card {
-      width: min(100%, 520px);
-      padding: 28px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .start-card h2 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      line-height: 1.25;
-    }
-
-    .start-card p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .entry-options {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .entry-option {
-      width: 100%;
-      min-height: 66px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fbfcfa;
-      color: var(--ink);
-      text-align: left;
-      font-weight: 800;
-      transition: .16s ease;
-    }
-
-    .entry-option::before {
-      content: "";
-      width: 20px;
-      height: 20px;
-      border: 2px solid #b9c8b3;
+    .hero-decor {
+      position: absolute;
+      right: -24px;
+      top: -22px;
+      width: 150px;
+      height: 150px;
       border-radius: 50%;
-      background: #fff;
-      box-shadow: inset 0 0 0 5px #fff;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
     }
 
-    .entry-option:hover {
-      border-color: #b7c8b1;
-      background: #f3f8f0;
+    .hero-decor-leaf {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      opacity: 0.13;
+      pointer-events: none;
     }
 
-    .entry-option.active {
-      border-color: var(--green);
-      background: var(--green-2);
-      color: var(--ink);
-      box-shadow: 0 10px 24px rgba(79, 143, 69, .14);
+    .hero-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
     }
 
-    .entry-option.active::before {
-      border-color: var(--green);
-      background: var(--green);
-    }
-
-    .next-button {
-      width: 100%;
-      min-height: 48px;
-      border-radius: 8px;
-      background: var(--green);
-      color: #fff;
+    .hero-title {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.28;
       font-weight: 900;
-      font-size: 16px;
-      transition: .16s ease;
+      letter-spacing: 0.5px;
     }
 
-    .next-button:disabled {
-      cursor: not-allowed;
-      background: #dfe6da;
-      color: #7c897f;
+    .hero-header.compact .hero-title {
+      font-size: 22px;
     }
 
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0;
-      align-items: start;
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 17px;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    .hero-start-pill {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-badge);
+      color: #5c3c06;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    }
+
+    .main-wrap {
+      padding: 18px 16px 12px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .panel {
+    /* ========== 首页：2x2 四宫格选课入口 ========== */
+    .welcome-tip {
+      margin: 2px 2px 16px;
+    }
+
+    .welcome-tip h2 {
+      margin: 0 0 4px;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .welcome-tip p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--ink-2);
+    }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .entry-card {
       background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 168px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .filters {
-      position: sticky;
-      top: 82px;
-      max-height: calc(100vh - 102px);
-      overflow: auto;
-      padding: 18px;
-      scroll-margin-top: 88px;
+    .entry-card:active,
+    .entry-card:hover {
+      border-color: var(--green);
+      background: var(--green-pale);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
     }
 
-    .section-title {
-      margin: 0 0 10px;
+    .entry-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--green-light);
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .entry-icon-box.icon-amber {
+      background: #fdf0e2;
+      color: #bf5b16;
+    }
+
+    .entry-icon-box.icon-teal {
+      background: #e3f3f0;
+      color: #1f6e66;
+    }
+
+    .entry-icon-box.icon-olive {
+      background: #edf4df;
+      color: #4f772d;
+    }
+
+    .entry-card-title {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .entry-card-desc {
       font-size: 16px;
-      line-height: 1.35;
+      line-height: 1.4;
+      color: var(--ink-2);
+      font-weight: 500;
     }
 
-    .hint {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
+    /* 首页学院信息卡片 */
+    .campus-info-card {
+      margin-top: 18px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .field {
-      margin: 0 0 20px;
-    }
-
-    .field label {
-      display: block;
+    .campus-info-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
       margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .field-note {
-      margin: -2px 0 10px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
+    .campus-info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 17px;
+      color: var(--ink-2);
     }
 
-    .choice-grid {
+    .campus-info-list strong {
+      color: var(--ink);
+    }
+
+    /* ========== 选课子页面通用导航与路径条 ========== */
+    .sub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn:active,
+    .nav-btn:hover {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .nav-btn.home-link {
+      color: var(--green-dark);
+      background: var(--green-light);
+      border-color: #b7d7be;
+    }
+
+    .breadcrumb-bar {
+      background: var(--green-light);
+      border: 1.5px solid #b8d8bf;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .breadcrumb-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.4;
+    }
+
+    .breadcrumb-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .choice {
+    .crumb-chip {
       min-height: 38px;
-      border: 1px solid var(--line);
-      background: #fbfcfa;
+      padding: 4px 12px;
       border-radius: 8px;
-      padding: 8px 11px;
-      color: var(--ink);
-      transition: .16s ease;
-    }
-
-    .choice:hover {
-      border-color: #b7c8b1;
-      background: #f3f8f0;
-    }
-
-    .choice.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-      box-shadow: 0 8px 18px rgba(79, 143, 69, .24);
-    }
-
-    .reset {
-      width: 100%;
-      height: 42px;
-      border-radius: 8px;
-      background: #eef2eb;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .wizard {
-      min-height: calc(100vh - 108px);
-      padding: 22px;
-      display: grid;
-      align-content: start;
-      gap: 16px;
-    }
-
-    .wizard-head {
-      display: grid;
-      gap: 6px;
-    }
-
-    .wizard-step {
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .wizard-head h2 {
-      margin: 0;
-      font-size: 26px;
-      line-height: 1.25;
-    }
-
-    .wizard-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .wizard-section {
-      display: grid;
-      gap: 10px;
-    }
-
-    .wizard-section h3 {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.35;
-    }
-
-    .option-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
-      gap: 10px;
-    }
-
-    .option-card {
-      min-height: 52px;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fbfcfa;
-      color: var(--ink);
-      text-align: left;
-      display: grid;
-      gap: 5px;
-      transition: .16s ease;
-    }
-
-    .option-card:hover {
-      border-color: #b7c8b1;
-      background: #f3f8f0;
-    }
-
-    .option-card.active {
-      border-color: var(--green);
-      background: var(--green-2);
-      box-shadow: 0 10px 22px rgba(79, 143, 69, .14);
-    }
-
-    .option-card strong {
+      background: #ffffff;
+      border: 1.5px solid var(--green);
+      color: var(--green-dark);
       font-size: 16px;
-      line-height: 1.35;
+      font-weight: 800;
     }
 
-    .option-card span {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.45;
+    .step-panel {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .course-option-grid {
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    }
-
-    .wizard-nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 0;
-    }
-
-    .wizard-btn {
-      min-height: 46px;
-      border-radius: 8px;
+    .step-tag {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
       font-size: 15px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    .step-heading {
+      margin: 0 0 6px;
+      font-size: 23px;
       font-weight: 900;
-      background: #eef2eb;
+      line-height: 1.3;
       color: var(--ink);
     }
 
-    .wizard-btn.primary {
-      background: var(--green);
-      color: #fff;
+    .step-subhint {
+      margin: 0 0 16px;
+      font-size: 17px;
+      color: var(--ink-2);
     }
 
-    .wizard-btn:disabled {
-      cursor: not-allowed;
-      background: #dfe6da;
-      color: #7c897f;
-    }
-
-    .content {
-      display: grid;
-      gap: 14px;
-      scroll-margin-top: 88px;
-    }
-
-    .guide {
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      align-items: center;
-      background: #fff;
-    }
-
-    .guide h2 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      line-height: 1.25;
-    }
-
-    .guide p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .count-box {
-      min-width: 132px;
-      padding: 14px;
-      border-radius: 8px;
-      background: var(--green-2);
-      text-align: center;
-    }
-
-    .count-box strong {
-      display: block;
-      font-size: 32px;
-      line-height: 1;
-      color: var(--green);
-    }
-
-    .count-box span {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .interest-strip {
-      padding: 16px;
-      overflow: hidden;
-    }
-
-    .interest-strip .choice-grid {
-      max-height: 132px;
-      overflow: auto;
-      padding-right: 4px;
-    }
-
-    .courses {
+    /* 大号选择按钮网格 */
+    .choice-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .course {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
+    .choice-grid-1 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .choice-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .big-choice-btn {
+      background: #fafdfb;
+      border: 2px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 14px;
+      min-height: 70px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      transition: 0.14s ease;
+    }
+
+    .big-choice-btn:active,
+    .big-choice-btn:hover {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .big-choice-btn.row-between {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+    }
+
+    .big-choice-btn.all-btn {
+      background: var(--green-pale);
+      border-style: dashed;
+      border-color: var(--green);
+    }
+
+    .big-choice-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      background: #f3f5f3;
+    }
+
+    .choice-main {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .choice-sub {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .choice-arrow {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .campus-tag-inline {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-line);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+      align-self: flex-start;
+    }
+
+    /* 教室内星期快捷筛选条 */
+    .day-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .day-pill {
+      min-height: 44px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-2);
+    }
+
+    .day-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* ========== 课程大字卡片 ========== */
+    .course-list-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .day-group-block {
+      margin-bottom: 18px;
+    }
+
+    .day-group-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 10px;
+      padding: 8px 14px;
+      background: var(--green-dark);
+      color: #ffffff;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .day-group-header span {
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .course-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow-sm);
       display: grid;
       gap: 12px;
-      min-width: 0;
     }
 
-    .course.focused {
+    .course-card.is-selected {
       border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(79, 143, 69, .18), var(--shadow);
+      background: #f5fbf6;
+      box-shadow: 0 8px 22px rgba(45, 111, 65, 0.13);
     }
 
-    .course.conflict {
-      border-color: rgba(200, 72, 60, .45);
+    .course-card.has-conflict {
+      border-color: #e39b93;
+    }
+
+    .course-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .course-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .course-note-badge {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-line);
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .course-price-tag {
+      flex-shrink: 0;
+      background: var(--amber-bg);
+      color: var(--amber);
+      padding: 4px 11px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .course-time-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .dept-chip {
+      display: inline-block;
+      background: #eff4ef;
+      color: var(--ink-2);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .course-meta-grid {
+      display: grid;
+      gap: 6px;
+      font-size: 19px;
+      color: var(--ink);
+      background: #f9fbf9;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid #e3ece4;
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .meta-val {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .meta-val.special-campus {
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    .conflict-banner {
+      background: var(--red-bg);
+      border: 1.5px solid var(--red-line);
+      color: var(--red);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .add-course-btn {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(45, 111, 65, 0.22);
+      transition: 0.14s ease;
+    }
+
+    .add-course-btn:active {
+      transform: scale(0.99);
+    }
+
+    .add-course-btn.is-added {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 2.5px solid var(--green);
+      box-shadow: none;
+    }
+
+    .add-course-btn.is-conflict-btn {
+      background: #fff6f5;
+      color: var(--red);
+      border: 2px solid #e28d84;
+      box-shadow: none;
+    }
+
+    .after-list-back {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 2px solid var(--green);
+      color: var(--green-dark);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    /* ========== 我的课表（成果页） ========== */
+    .plan-summary-hero {
+      background: linear-gradient(135deg, #215b33 0%, #347d4a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .plan-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .plan-summary-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .plan-clear-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .plan-total-numbers {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-badge);
+    }
+
+    .plan-start-note {
+      margin-top: 8px;
+      font-size: 16px;
+      opacity: 0.94;
+    }
+
+    .plan-conflict-alert {
+      background: var(--red-bg);
+      border: 2px solid var(--red-line);
+      color: var(--red);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .plan-item-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 15px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-item-card.conflict-item {
+      border-color: #e3887e;
       background: #fffafa;
     }
 
-    .course-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: start;
-    }
-
-    .course h3 {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.35;
-    }
-
-    .tag {
-      flex: 0 0 auto;
-      max-width: 108px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      color: var(--green);
-      background: var(--green-2);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta {
-      display: grid;
-      gap: 7px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .meta strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .add {
-      flex: 1;
-      min-height: 42px;
-      border-radius: 8px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 800;
-    }
-
-    .add.added {
-      background: #e5efe1;
-      color: var(--green);
-    }
-
-    .add.blocked {
-      background: #f7e5e2;
-      color: var(--red);
-    }
-
-    .selected .conflict-note {
-      margin-top: 8px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      background: #fff1ef;
-      color: var(--red);
-      font-size: 14px;
+    .plan-item-time {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 17px;
       font-weight: 900;
-      line-height: 1.45;
-    }
-
-    .alternatives {
-      display: grid;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #fff4f2;
-      border: 1px solid rgba(200, 72, 60, .16);
-    }
-
-    .alternatives-title {
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .alternative {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .alternative strong {
-      display: block;
-      color: var(--ink);
-      font-size: 13px;
-    }
-
-    .alt-add {
-      min-height: 32px;
-      padding: 0 10px;
-      border-radius: 8px;
-      background: #fff;
-      color: var(--green);
-      border: 1px solid #c9dcc3;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .empty {
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .plan {
-      position: sticky;
-      top: 82px;
-      padding: 18px;
-      max-height: calc(100vh - 102px);
-      overflow: auto;
-      scroll-margin-top: 88px;
-    }
-
-    .plan.plan-full {
-      position: static;
-      max-height: none;
-      overflow: visible;
-      width: min(100%, 760px);
-      margin: 0 auto;
-    }
-
-    .plan-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .plan-head h2 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .clear {
-      color: var(--muted);
-      background: transparent;
-      padding: 6px 0;
-      font-size: 13px;
-    }
-
-    .home-btn {
-      width: 100%;
-      min-height: 48px;
-      margin-top: 8px;
-      border-radius: 8px;
-      background: #eef2eb;
-      color: var(--green);
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .notice {
-      margin: 0 0 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #f5f7f3;
-      color: var(--muted);
-      line-height: 1.5;
-      font-size: 14px;
-    }
-
-    .selected-list {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .selected {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px;
-      background: #fbfcfa;
-    }
-
-    .selected strong {
-      display: block;
-      font-size: 15px;
-      line-height: 1.35;
+      padding: 3px 10px;
+      border-radius: 7px;
       margin-bottom: 6px;
     }
 
-    .selected span {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
+    .plan-item-name {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.3;
     }
 
-    .remove {
-      margin-top: 8px;
-      color: var(--red);
-      background: transparent;
-      font-size: 13px;
-      padding: 0;
-    }
-
-    .plan-home-section,
-    .result-section {
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .plan-home-section {
-      margin-top: 6px;
-    }
-
-    .result-section {
-      margin-top: 14px;
-    }
-
-    .result-btn {
-      min-height: 40px;
-      width: 100%;
-      border-radius: 8px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 800;
-    }
-
-    .copy-help {
-      margin: 9px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .week {
-      display: grid;
-      gap: 8px;
-    }
-
-    .day {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .day-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 10px;
-      background: #f0f5ed;
-      font-weight: 800;
-    }
-
-    .day-title span {
-      font-size: 12px;
-      color: var(--muted);
+    .plan-item-meta {
+      font-size: 17px;
+      color: var(--ink-2);
       font-weight: 600;
-    }
-
-    .slot {
-      padding: 9px 10px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
       line-height: 1.45;
     }
 
-    .slot b {
-      display: block;
-      font-size: 14px;
+    .plan-item-price {
+      color: var(--amber);
+      font-weight: 900;
     }
 
-    .slot em {
-      color: var(--muted);
-      font-style: normal;
-    }
-
-    .slot-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: start;
-    }
-
-    .slot-remove {
-      min-height: 28px;
-      padding: 0 8px;
-      border-radius: 8px;
-      background: #f7e5e2;
+    .plan-remove-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--red-bg);
+      border: 1.5px solid var(--red-line);
       color: var(--red);
-      font-size: 12px;
+      font-size: 17px;
       font-weight: 800;
       white-space: nowrap;
     }
 
-    .mobile-nav {
-      display: none;
+    .continue-add-btn {
+      width: 100%;
+      min-height: 54px;
+      margin: 6px 0 18px;
+      border-radius: 14px;
+      background: var(--green-pale);
+      border: 2px dashed var(--green);
+      color: var(--green-dark);
+      font-size: 20px;
+      font-weight: 900;
     }
 
-    .course-modal {
+    .save-actions-box {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: grid;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .save-box-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .primary-action-btn {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #246036 0%, #36824c 100%);
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(36, 96, 54, 0.25);
+    }
+
+    .secondary-action-btn {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 14px;
+      background: var(--green-light);
+      border: 2px solid var(--green);
+      color: var(--green-dark);
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .screenshot-tip-box {
+      background: #fff9eb;
+      border: 1.5px solid #edd295;
+      color: #614308;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .empty-plan-box {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-plan-box h3 {
+      margin: 12px 0 8px;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .empty-plan-box p {
+      margin: 0 0 22px;
+      font-size: 18px;
+      color: var(--ink-2);
+    }
+
+    /* ========== 底部常驻悬浮课表栏 ========== */
+    .floating-bar-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(243,248,242,0) 0%, rgba(243,248,242,0.94) 28%, rgba(243,248,242,1) 100%);
+      pointer-events: none;
+    }
+
+    .floating-bar {
+      pointer-events: auto;
+      max-width: 692px;
+      margin: 0 auto;
+      background: #1d4f2c;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(20, 58, 31, 0.28);
+    }
+
+    .floating-bar.is-empty {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--line);
+      box-shadow: 0 8px 22px rgba(20, 58, 31, 0.12);
+    }
+
+    .floating-info {
+      min-width: 0;
+    }
+
+    .floating-title {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-sub {
+      font-size: 15px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .floating-bar.is-empty .floating-sub {
+      color: var(--muted);
+    }
+
+    .floating-go-btn {
+      flex-shrink: 0;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 11px;
+      background: var(--gold-badge);
+      color: #4f3303;
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .floating-bar.is-empty .floating-go-btn {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    /* ========== 弹窗：冲突提醒 & 课表长图预览 ========== */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      display: none;
-      align-items: end;
-      background: rgba(23, 33, 27, .28);
-    }
-
-    .course-modal.open {
+      z-index: 90;
+      background: rgba(15, 28, 18, 0.62);
       display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
     }
 
-    .course-modal-sheet {
-      width: 100%;
-      max-height: min(76vh, 680px);
-      padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
-      border-radius: 16px 16px 0 0;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 -20px 46px rgba(23, 33, 27, .16);
-      overflow: auto;
+    .modal-card {
+      width: min(100%, 500px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
     }
 
-    .course-modal-head {
-      position: sticky;
-      top: -16px;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-      align-items: start;
-      padding: 2px 0 12px;
-      background: #fff;
+    .modal-title {
+      margin: 0 0 12px;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .course-modal-head h2 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.25;
-    }
-
-    .course-modal-head p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .modal-close {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: #eef2eb;
+    .modal-body-text {
+      font-size: 19px;
+      line-height: 1.6;
       color: var(--ink);
-      font-size: 22px;
-      line-height: 1;
+      margin-bottom: 18px;
     }
 
-    .modal-course-list {
+    .modal-highlight-box {
+      background: #f8faf8;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .modal-btn-stack {
       display: grid;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .modal-course {
+    .modal-btn {
       width: 100%;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fbfcfa;
-      text-align: left;
-      color: var(--ink);
+      min-height: 52px;
+      border-radius: 12px;
+      font-size: 19px;
+      font-weight: 900;
+      padding: 10px 14px;
     }
 
-    .modal-course strong {
+    .modal-btn.safe {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .modal-btn.replace {
+      background: var(--amber-bg);
+      border: 2px solid var(--amber-line);
+      color: var(--amber);
+    }
+
+    .modal-btn.keep-both {
+      background: #f3f6f3;
+      border: 1.5px solid var(--line);
+      color: var(--ink-2);
+      font-size: 17px;
+    }
+
+    /* 图片预览弹窗 */
+    .poster-modal-card {
+      width: min(100%, 540px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    .poster-guide-banner {
+      flex-shrink: 0;
+      background: var(--green-light);
+      border: 2px solid var(--green);
+      color: var(--green-dark);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.42;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .poster-img-box {
+      flex: 1 1 auto;
+      min-height: 180px;
+      overflow-y: auto;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #eef4ee;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .poster-img-box img {
       display: block;
-      margin-bottom: 5px;
-      font-size: 16px;
-      line-height: 1.35;
+      width: 100%;
+      height: auto;
     }
 
-    .modal-course span {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
+    .poster-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    @media (max-width: 1080px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-
-      .plan {
-        position: static;
-        max-height: none;
-      }
+    /* 轻提示 Toast */
+    .toast-tip {
+      position: fixed;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(21, 36, 24, 0.94);
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.2s ease;
     }
 
-    @media (max-width: 760px) {
-      .topbar-inner {
-        align-items: flex-start;
-        flex-direction: column;
+    @media (max-width: 370px) {
+      .entry-card {
+        padding: 16px 12px;
       }
-
-      .summary {
-        width: 100%;
-        justify-content: space-between;
+      .entry-card-title {
+        font-size: 20px;
       }
-
-      main {
-        padding: 12px;
-      }
-
-      .start-page {
-        min-height: calc(100vh - 118px);
-      }
-
-      .start-card {
-        padding: 20px;
-      }
-
-      .start-card h2 {
-        font-size: 23px;
-      }
-
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-
-      .wizard {
-        min-height: calc(100vh - 104px);
-        padding: 16px;
-        gap: 13px;
-      }
-
-      .wizard-head h2 {
-        font-size: 22px;
-      }
-
-      .wizard-head p {
-        font-size: 13px;
-      }
-
-      .wizard-section h3 {
-        font-size: 16px;
-      }
-
-      .option-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .course-option-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .option-card {
-        min-height: 48px;
-        padding: 9px 10px;
-      }
-
-      .option-card strong {
-        font-size: 15px;
-      }
-
-      .option-card span {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-
-      .wizard-btn {
-        min-height: 44px;
-      }
-
-      .filters {
-        position: static;
-        max-height: none;
-      }
-
-      .guide {
-        grid-template-columns: 1fr;
-      }
-
-      .guide h2 {
-        font-size: 21px;
-      }
-
-      .courses {
-        grid-template-columns: 1fr;
-      }
-
-      .mobile-nav {
-        display: none;
-      }
-
-      .mobile-nav button {
-        min-height: 44px;
-        border-radius: 8px;
-        background: #eef2eb;
-        color: var(--ink);
-        font-size: 14px;
-        font-weight: 800;
-      }
-
-      .mobile-nav button.primary {
-        background: var(--green);
-        color: #fff;
+      .choice-main {
+        font-size: 19px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark">选</div>
-          <div>
-            <h1>乐龄学院选课助手</h1>
-            <p>2026年秋季课表 Demo · 选择入口，再继续选课</p>
-          </div>
-        </div>
-        <div class="summary">
-          <span>已选 <strong id="selectedCount">0</strong> 门</span>
-          <span>当前显示 <strong id="visibleCount">0</strong> 门</span>
-        </div>
+  <div class="app-shell">
+    <!-- 顶部春季学院绿横幅 -->
+    <header class="hero-header" id="heroHeader">
+      <div class="hero-decor"></div>
+      <svg class="hero-decor-leaf" width="96" height="96" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M54 10C32 10 14 24 12 48C28 48 48 36 54 10Z" fill="white"/>
+        <path d="M12 52C24 38 36 26 52 14" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-badge-top">国家老年大学四川分部 · 2027春季学期</div>
+      <h1 class="hero-title">四川乐龄学院27春选课助手</h1>
+      <p class="hero-sub" id="heroSub">不用打字，点选下方入口即可轻松排课</p>
+      <div class="hero-start-pill" id="heroStartPill">
+        <span>🌱 2027年3月8日起上课</span>
       </div>
     </header>
 
-    <main>
-      <section class="start-page" id="startPage">
-        <div class="start-card">
-          <h2>你想怎样选课？</h2>
-          <p>先选择一个入口，下一页再继续细选课程。三个选项只能选择一个。</p>
-          <div class="entry-options" id="entryOptions" role="radiogroup" aria-label="选课方式">
-            <button class="entry-option" type="button" role="radio" aria-checked="false" data-mode="time">按时间选课</button>
-            <button class="entry-option" type="button" role="radio" aria-checked="false" data-mode="interest">按兴趣选课</button>
-            <button class="entry-option" type="button" role="radio" aria-checked="false" data-mode="teacher">按老师选课</button>
-          </div>
-          <button class="next-button" id="nextPage" type="button" disabled>下一页</button>
+    <main class="main-wrap">
+      <!-- ==================== 首页：四大选课入口 ==================== -->
+      <section id="homeView">
+        <div class="welcome-tip">
+          <h2>您想怎样选课？</h2>
+          <p>点击下面任意一种方式，顺着点就能选好课</p>
+        </div>
+
+        <div class="entry-grid">
+          <!-- 1. 按时间选课 -->
+          <button type="button" class="entry-card" data-entry="time">
+            <div class="entry-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+            </div>
+            <div class="entry-card-title">按时间选课</div>
+            <div class="entry-card-desc">先点星期几<br/>再点上课时段</div>
+          </button>
+
+          <!-- 2. 按兴趣选课 -->
+          <button type="button" class="entry-card" data-entry="interest">
+            <div class="entry-icon-box icon-amber">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="13.5" cy="6.5" r="1" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r="1" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r="1" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r="1" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"></path>
+              </svg>
+            </div>
+            <div class="entry-card-title">按兴趣选课</div>
+            <div class="entry-card-desc">先点所属系别<br/>再点具体门类</div>
+          </button>
+
+          <!-- 3. 按老师选课 -->
+          <button type="button" class="entry-card" data-entry="teacher">
+            <div class="entry-icon-box icon-teal">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"></path>
+              </svg>
+            </div>
+            <div class="entry-card-title">按老师选课</div>
+            <div class="entry-card-desc">先点所属系别<br/>再点授课老师</div>
+          </button>
+
+          <!-- 4. 按教室选课 -->
+          <button type="button" class="entry-card" data-entry="room">
+            <div class="entry-icon-box icon-olive">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l7-4 7 4v14"></path>
+                <path d="M9 11h2"></path>
+                <path d="M13 11h2"></path>
+                <path d="M9 15h2"></path>
+                <path d="M13 15h2"></path>
+              </svg>
+            </div>
+            <div class="entry-card-title">按教室选课</div>
+            <div class="entry-card-desc">直接点选教室<br/>查看全周课程</div>
+          </button>
+        </div>
+
+        <div class="campus-info-card">
+          <div class="campus-info-title">📌 2027年春季班报名与上课信息</div>
+          <ul class="campus-info-list">
+            <li><strong>开课时间：</strong>2027年3月8日起上课（共106门课程）</li>
+            <li><strong>报名咨询：</strong>028-87026060</li>
+            <li><strong>上课地点：</strong>四川开放大学（注：川博校区课程在四川博物院校区·川博学苑上课）</li>
+          </ul>
         </div>
       </section>
 
-      <div class="workspace hidden" id="workspace">
-        <section class="panel wizard" id="wizardPanel" aria-live="polite"></section>
+      <!-- ==================== 选课操作视图 ==================== -->
+      <section id="pickerView" class="hidden">
+        <div class="sub-topbar">
+          <button type="button" class="nav-btn" id="btnStepBack">← 返回上一步</button>
+          <button type="button" class="nav-btn home-link" id="btnGoHome">⌂ 回首页</button>
+        </div>
+        <div id="breadcrumbWrap"></div>
+        <div id="pickerContent"></div>
+      </section>
 
-        <aside class="panel plan plan-full hidden" id="planPanel">
-          <div class="plan-head">
-            <h2>我的课表</h2>
-            <button class="clear" id="clearPlan" type="button">全部移除</button>
-          </div>
-          <p class="notice" id="planNotice">还没有选择课程。完成任一路径后，课程会自动加入这里。</p>
-          <div class="selected-list" id="selectedList"></div>
-          <div class="plan-home-section">
-            <button class="home-btn" id="backHomeFromPlan" type="button">返回首页</button>
-          </div>
-          <div class="result-section">
-            <button class="result-btn" id="copyResult">复制文字</button>
-            <p class="copy-help">可截屏此页保存，或点击“复制文字”，复制已选课程，再粘贴到微信的对话框中，发给自己保存。</p>
-          </div>
-          <div class="week hidden" id="weekPlan"></div>
-        </aside>
-      </div>
+      <!-- ==================== 我的课表（成果页） ==================== -->
+      <section id="planView" class="hidden">
+        <div class="sub-topbar">
+          <button type="button" class="nav-btn" id="btnBackFromPlan">← 继续选课</button>
+          <button type="button" class="nav-btn home-link" id="btnHomeFromPlan">⌂ 回首页</button>
+        </div>
+        <div id="planContent"></div>
+      </section>
     </main>
-
   </div>
 
+  <!-- 底部常驻悬浮课表栏 -->
+  <div class="floating-bar-wrap" id="floatingBarWrap">
+    <div class="floating-bar is-empty" id="floatingBar" role="button" tabindex="0" aria-label="查看我的课表">
+      <div class="floating-info">
+        <div class="floating-title" id="floatingTitle">我的课表（暂未选课）</div>
+        <div class="floating-sub" id="floatingSub">选好的课会自动保存在这里</div>
+      </div>
+      <div class="floating-go-btn" id="floatingBtnTxt">查看课表 ›</div>
+    </div>
+  </div>
+
+  <!-- 时间冲突二次确认弹窗 -->
+  <div class="modal-backdrop hidden" id="conflictModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="modal-title">⏰ 上课时间冲突提醒</h3>
+      <div class="modal-body-text" id="conflictModalBody"></div>
+      <div class="modal-btn-stack">
+        <button type="button" class="modal-btn safe" id="btnConflictCancel">先不加这门课</button>
+        <button type="button" class="modal-btn replace" id="btnConflictReplace">替换旧课，改选这门课</button>
+        <button type="button" class="modal-btn keep-both" id="btnConflictKeepBoth">两门都先留着对比</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 课表图片预览与保存弹窗 -->
+  <div class="modal-backdrop hidden" id="posterModal" role="dialog" aria-modal="true">
+    <div class="poster-modal-card">
+      <div class="poster-guide-banner">
+        微信内请直接【长按下方图片】保存到相册或发给好友；也可以直接【截屏】保存！
+      </div>
+      <div class="poster-img-box">
+        <img id="posterPreviewImg" alt="我的2027春季课表图片" />
+      </div>
+      <div class="modal-btn-stack">
+        <div class="poster-btn-row">
+          <button type="button" class="modal-btn safe" id="btnDownloadPoster">⬇ 保存图片</button>
+          <button type="button" class="modal-btn replace" id="btnCopyFromModal">📋 复制文字</button>
+        </div>
+        <button type="button" class="modal-btn keep-both" id="btnClosePoster">关闭窗口</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部轻提示 -->
+  <div class="toast-tip hidden" id="toastTip"></div>
+
   <script>
-    const courses = [
-      { id: 1, department: "舞蹈系", name: "国标舞提高班", teacher: "刘丽", weekday: "一", time: "09:00-10:30", classroom: "舞蹈教室", interest: "国标舞" },
-      { id: 2, department: "舞蹈系", name: "芭蕾形体班", teacher: "蒋萍", weekday: "一", time: "10:40-12:10", classroom: "舞蹈教室", interest: "形体" },
-      { id: 3, department: "舞蹈系", name: "锅庄中级班", teacher: "雷国红", weekday: "一", time: "14:40-16:10", classroom: "舞蹈教室", interest: "锅庄" },
-      { id: 4, department: "舞蹈系", name: "锅庄初级班", teacher: "雷国红", weekday: "一", time: "16:20-17:50", classroom: "舞蹈教室", interest: "锅庄" },
-      { id: 5, department: "舞蹈系", name: "形体一班(新班)", teacher: "邓莉", weekday: "一", time: "13:30-15:00", classroom: "电教大楼501教室", interest: "形体" },
-      { id: 6, department: "舞蹈系", name: "形体二班(新班)", teacher: "邓莉", weekday: "一", time: "15:10-16:40", classroom: "电教大楼501教室", interest: "形体" },
-      { id: 7, department: "舞蹈系", name: "国风走秀基础班", teacher: "卢世容", weekday: "二", time: "09:00-10:30", classroom: "电教大楼501教室", interest: "国风走秀" },
-      { id: 8, department: "舞蹈系", name: "国风走秀中级班", teacher: "卢世容", weekday: "二", time: "10:40-12:10", classroom: "电教大楼501教室", interest: "国风走秀" },
-      { id: 9, department: "舞蹈系", name: "T台秀表演班", teacher: "周岑", weekday: "二", time: "13:30-15:00", classroom: "舞蹈教室", interest: "T台秀" },
-      { id: 10, department: "舞蹈系", name: "T台秀初级班", teacher: "周岑", weekday: "二", time: "15:10-16:40", classroom: "电教大楼501教室", interest: "T台秀" },
-      { id: 11, department: "舞蹈系", name: "新疆舞成品舞班", teacher: "董小华", weekday: "二", time: "13:30-15:00", classroom: "电教大楼501教室", interest: "新疆舞" },
-      { id: 12, department: "舞蹈系", name: "新疆舞中级班", teacher: "董小华", weekday: "二", time: "15:10-16:40", classroom: "舞蹈教室", interest: "新疆舞" },
-      { id: 13, department: "舞蹈系", name: "国标舞初级班", teacher: "刘丽", weekday: "三", time: "10:40-12:10", classroom: "舞蹈教室", interest: "国标舞" },
-      { id: 14, department: "舞蹈系", name: "朝鲜族舞蹈班", teacher: "申昱允", weekday: "三", time: "13:30-15:00", classroom: "舞蹈教室", interest: "朝鲜族舞蹈" },
-      { id: 15, department: "舞蹈系", name: "时装走秀", teacher: "谢将红", weekday: "三", time: "15:10-16:40", classroom: "舞蹈教室", interest: "时装走秀" },
-      { id: 16, department: "舞蹈系", name: "古典舞基训", teacher: "陈俊", weekday: "三", time: "13:30-15:00", classroom: "电教大楼501教室", interest: "古典舞" },
-      { id: 17, department: "舞蹈系", name: "国风舞", teacher: "陈俊", weekday: "三", time: "15:10-16:40", classroom: "电教大楼501教室", interest: "国风舞" },
-      { id: 18, department: "舞蹈系", name: "锅庄提升一班", teacher: "李立", weekday: "四", time: "09:00-10:30", classroom: "舞蹈教室", interest: "锅庄" },
-      { id: 19, department: "舞蹈系", name: "锅庄提升二班", teacher: "李立", weekday: "四", time: "10:40-12:10", classroom: "舞蹈教室", interest: "锅庄" },
-      { id: 20, department: "舞蹈系", name: "民族舞蹈—古典伞舞", teacher: "蒋萍", weekday: "四", time: "13:30-15:00", classroom: "舞蹈教室", interest: "民族舞蹈" },
-      { id: 21, department: "舞蹈系", name: "印度舞", teacher: "卿夕纳", weekday: "四", time: "15:10-16:40", classroom: "舞蹈教室", interest: "印度舞" },
-      { id: 22, department: "舞蹈系", name: "古风现代舞", teacher: "赵巧", weekday: "四", time: "09:00-10:30", classroom: "电教大楼501教室", interest: "古风现代舞" },
-      { id: 23, department: "舞蹈系", name: "中国舞—羌族舞蹈", teacher: "熊弘杨", weekday: "四", time: "13:30-15:00", classroom: "电教大楼501教室", interest: "中国舞" },
-      { id: 24, department: "舞蹈系", name: "新疆舞初级班", teacher: "董小华", weekday: "四", time: "15:10-16:40", classroom: "电教大楼501教室", interest: "新疆舞" },
-      { id: 25, department: "舞蹈系", name: "形体与舞蹈一班", teacher: "邓莉", weekday: "五", time: "09:00-10:30", classroom: "舞蹈教室", interest: "形体" },
-      { id: 26, department: "舞蹈系", name: "形体与舞蹈二班", teacher: "邓莉", weekday: "五", time: "10:40-12:10", classroom: "舞蹈教室", interest: "形体" },
-      { id: 27, department: "舞蹈系", name: "中国古典成品舞", teacher: "沈佳璐", weekday: "五", time: "13:30-15:00", classroom: "舞蹈教室", interest: "古典舞" },
-      { id: 28, department: "舞蹈系", name: "拉丁舞基础进阶班", teacher: "齐文斌", weekday: "五", time: "15:10-16:40", classroom: "舞蹈教室", interest: "拉丁舞" },
-      { id: 29, department: "舞蹈系", name: "民族民间舞—藏族舞", teacher: "贾雪", weekday: "五", time: "13:30-15:00", classroom: "电教大楼501教室", interest: "藏族舞" },
-      { id: 30, department: "舞蹈系", name: "现代舞", teacher: "陈俊", weekday: "五", time: "15:10-16:40", classroom: "电教大楼501教室", interest: "现代舞" },
-      { id: 31, department: "声乐系", name: "经典红歌大家唱", teacher: "李申建", weekday: "二", time: "10:40-12:10", classroom: "东一会议室", interest: "经典红歌" },
-      { id: 32, department: "声乐系", name: "声乐中级三班", teacher: "胡裴海", weekday: "三", time: "13:30-15:00", classroom: "东三教室", interest: "声乐" },
-      { id: 33, department: "声乐系", name: "合唱班", teacher: "胡裴海", weekday: "三", time: "15:10-16:40", classroom: "东三教室", interest: "合唱" },
-      { id: 34, department: "声乐系", name: "声乐初级班", teacher: "陈慧娟", weekday: "四", time: "13:30-15:00", classroom: "多功能教室", interest: "声乐" },
-      { id: 35, department: "声乐系", name: "声乐精品小班（15人以内）", teacher: "陈慧娟", weekday: "四", time: "15:10-16:40", classroom: "多功能教室", interest: "声乐" },
-      { id: 36, department: "声乐系", name: "声乐中级一班", teacher: "李秀杰", weekday: "五", time: "09:00-10:30", classroom: "多功能教室", interest: "声乐" },
-      { id: 37, department: "声乐系", name: "声乐中级二班", teacher: "李秀杰", weekday: "五", time: "10:40-12:10", classroom: "多功能教室", interest: "声乐" },
-      { id: 38, department: "声乐系", name: "声乐提高班（15人以内）", teacher: "胡裴海", weekday: "五", time: "13:30-15:00", classroom: "多功能教室", interest: "声乐" },
-      { id: 39, department: "声乐系", name: "流行演唱圆梦班（15人以内）", teacher: "彭鹏", weekday: "五", time: "15:10-16:40", classroom: "东三教室", interest: "流行演唱" },
-      { id: 40, department: "器乐系", name: "古筝初级班", teacher: "胡月", weekday: "一", time: "09:00-10:30", classroom: "多功能教室", interest: "古筝" },
-      { id: 41, department: "器乐系", name: "古筝提升班", teacher: "胡月", weekday: "一", time: "10:40-12:10", classroom: "多功能教室", interest: "古筝" },
-      { id: 42, department: "器乐系", name: "竹笛初级班", teacher: "闫帅帅", weekday: "一", time: "10:40-12:10", classroom: "东三教室", interest: "竹笛" },
-      { id: 43, department: "器乐系", name: "非洲鼓", teacher: "周晓春", weekday: "一", time: "13:30-15:00", classroom: "东三教室", interest: "非洲鼓" },
-      { id: 44, department: "器乐系", name: "钢琴初级一期", teacher: "张佳", weekday: "一", time: "09:00-10:30", classroom: "电教大楼503教室", interest: "钢琴" },
-      { id: 45, department: "器乐系", name: "钢琴初级二期", teacher: "张佳", weekday: "一", time: "10:40-12:10", classroom: "电教大楼503教室", interest: "钢琴" },
-      { id: 46, department: "器乐系", name: "钢琴中级二期", teacher: "张佳", weekday: "一", time: "13:30-15:00", classroom: "电教大楼503教室", interest: "钢琴" },
-      { id: 47, department: "器乐系", name: "钢琴高级三期", teacher: "张佳", weekday: "一", time: "15:10-16:40", classroom: "电教大楼503教室", interest: "钢琴" },
-      { id: 48, department: "器乐系", name: "二胡经典名曲赏习", teacher: "蒋孟群", weekday: "二", time: "09:00-10:30", classroom: "多功能教室", interest: "二胡" },
-      { id: 49, department: "器乐系", name: "钢琴初级三期", teacher: "张佳", weekday: "二", time: "09:00-10:30", classroom: "电教大楼503教室", interest: "钢琴" },
-      { id: 50, department: "器乐系", name: "钢琴初级四期", teacher: "张佳", weekday: "二", time: "10:40-12:10", classroom: "电教大楼503教室", interest: "钢琴" },
-      { id: 51, department: "器乐系", name: "巴扬手风琴初级三期", teacher: "张佳", weekday: "二", time: "13:30-15:00", classroom: "多功能教室", interest: "手风琴" },
-      { id: 52, department: "器乐系", name: "长笛初级班", teacher: "王郭彬", weekday: "二", time: "15:10-16:40", classroom: "多功能教室", interest: "长笛" },
-      { id: 53, department: "器乐系", name: "基础陶笛演奏班", teacher: "杨阔芸辉", weekday: "三", time: "13:30-15:00", classroom: "多功能教室", interest: "陶笛" },
-      { id: 54, department: "器乐系", name: "古琴零基础入门课", teacher: "张兰", weekday: "四", time: "13:30-15:00", classroom: "电教大楼502教室", interest: "古琴" },
-      { id: 55, department: "器乐系", name: "古琴初级进阶班", teacher: "张兰", weekday: "四", time: "15:10-16:40", classroom: "电教大楼502教室", interest: "古琴" },
-      { id: 56, department: "语言文学系", name: "文学与人生20世纪中国文学作品鉴赏", teacher: "余娟", weekday: "一", time: "09:00-10:30", classroom: "电教大楼502教室", interest: "文学鉴赏" },
-      { id: 57, department: "语言文学系", name: "游必有方旅游知识与出行规划", teacher: "袁野", weekday: "一", time: "10:40-12:10", classroom: "电教大楼502教室", interest: "旅游" },
-      { id: 58, department: "语言文学系", name: "歌声记忆唱经典英文老歌学英文发音技巧", teacher: "李卓", weekday: "一", time: "13:30-15:00", classroom: "多功能教室", interest: "歌唱英文" },
-      { id: 59, department: "语言文学系", name: "银发汉语使者对外汉语教学入门与实操", teacher: "李卓", weekday: "一", time: "15:10-16:40", classroom: "多功能教室", interest: "汉语" },
-      { id: 60, department: "语言文学系", name: "经典影视配音", teacher: "李申建", weekday: "二", time: "09:00-10:30", classroom: "东一会议室", interest: "影视配音" },
-      { id: 61, department: "语言文学系", name: "隔代教育与家庭和谐", teacher: "陈娟", weekday: "二", time: "09:00-10:30", classroom: "电教大楼502教室", interest: "隔代教育" },
-      { id: 62, department: "语言文学系", name: "朗读研修班", teacher: "张泽林", weekday: "二", time: "13:40-15:00", classroom: "东三教室", interest: "朗读" },
-      { id: 63, department: "语言文学系", name: "电视主持人圆梦班", teacher: "李申建", weekday: "二", time: "13:30-15:00", classroom: "大演播厅", interest: "播音主持" },
-      { id: 64, department: "语言文学系", name: "出国实用英语基础班", teacher: "黄华", weekday: "三", time: "09:00-10:30", classroom: "东三教室", interest: "英语" },
-      { id: 65, department: "语言文学系", name: "出国实用英语提升班", teacher: "梁敏 黄华", weekday: "三", time: "10:40-12:10", classroom: "东三教室", interest: "英语" },
-      { id: 66, department: "语言文学系", name: "文学鉴赏与朗诵提升班", teacher: "胡琴", weekday: "三", time: "13:30-15:00", classroom: "电教大楼502教室", interest: "文学鉴赏" },
-      { id: 67, department: "语言文学系", name: "文学鉴赏与朗诵基础班", teacher: "胡琴", weekday: "三", time: "15:10-16:40", classroom: "电教大楼502教室", interest: "文学鉴赏" },
-      { id: 68, department: "语言文学系", name: "经典朗诵研学班（15人以内）", teacher: "胡琴", weekday: "四", time: "09:00-10:30", classroom: "东三教室", interest: "朗诵" },
-      { id: 69, department: "语言文学系", name: "好好说话·心里开花老年朋友开心沟通课", teacher: "吴雨桐", weekday: "四", time: "09:00-10:30", classroom: "多功能教室", interest: "沟通" },
-      { id: 70, department: "语言文学系", name: "旅游英语", teacher: "林宁", weekday: "四", time: "10:40-12:10", classroom: "东三教室", interest: "英语" },
-      { id: 71, department: "语言文学系", name: "阅享时光绘本品读课", teacher: "高玉洁", weekday: "五", time: "09:00-10:30", classroom: "电教大楼502教室", interest: "绘本品读" },
-      { id: 72, department: "语言文学系", name: "银龄雅集中华传统艺趣课舞蹈、礼仪、养生、绘画", teacher: "蒋怡星 王珂童 覃莉莉 徐晶晶", weekday: "五", time: "10:40-12:10", classroom: "电教大楼502教室", interest: "传统艺趣" },
-      { id: 73, department: "语言文学系", name: "普通话与诵读表演", teacher: "李申建", weekday: "五", time: "10:40-12:10", classroom: "东三教室", interest: "普通话" },
-      { id: 74, department: "语言文学系", name: "拼音入门与普通话", teacher: "李申建", weekday: "五", time: "13:30-15:00", classroom: "东三教室", interest: "普通话" },
-      { id: 75, department: "信息技术系", name: "掌上智慧生活出行、购物", teacher: "周密 纪娟", weekday: "一", time: "15:10-16:40", classroom: "电教大楼502教室", interest: "智慧生活" },
-      { id: 76, department: "信息技术系", name: "手机摄影与美照制作", teacher: "樊小龙", weekday: "二", time: "10:40-12:10", classroom: "东三教室", interest: "手机摄影" },
-      { id: 77, department: "信息技术系", name: "AI视频创作班", teacher: "周密", weekday: "二", time: "15:10-16:40", classroom: "东三教室", interest: "AI视频" },
-      { id: 78, department: "信息技术系", name: "乐龄智慧金融实操", teacher: "张磊", weekday: "三", time: "09:00-10:30", classroom: "电教大楼502教室", interest: "智慧金融" },
-      { id: 79, department: "信息技术系", name: "手机短视频拍摄与制作", teacher: "李申建", weekday: "五", time: "09:00-10:30", classroom: "东三教室", interest: "短视频" },
-      { id: 80, department: "生活保健系", name: "非遗剪纸班", teacher: "袁成祥", weekday: "一", time: "09:00-10:30", classroom: "东三教室", interest: "剪纸" },
-      { id: 81, department: "生活保健系", name: "常见慢性病中医养生保健", teacher: "勾宗惠", weekday: "一", time: "15:10-16:40", classroom: "东三教室", interest: "中医保健" },
-      { id: 82, department: "生活保健系", name: "如何健健康康活到100岁", teacher: "王正平", weekday: "二", time: "10:40-12:10", classroom: "多功能教室", interest: "健康" },
-      { id: 83, department: "生活保健系", name: "现代园艺与手工插花初级班", teacher: "燕露", weekday: "三", time: "09:00-10:30", classroom: "多功能教室", interest: "园艺插花" },
-      { id: 84, department: "生活保健系", name: "现代园艺与手工插花中级班", teacher: "燕露", weekday: "三", time: "10:40-12:10", classroom: "多功能教室", interest: "园艺插花" },
-      { id: 85, department: "生活保健系", name: "美学修养与生活", teacher: "马婧", weekday: "三", time: "10:40-12:10", classroom: "电教大楼502教室", interest: "美学修养" },
-      { id: 86, department: "生活保健系", name: "西点烘焙初级班", teacher: "韩全来", weekday: "三", time: "10:40-12:10", classroom: "烘焙教室", interest: "烘焙" },
-      { id: 87, department: "生活保健系", name: "用药、护理、疗愈一站式课堂", teacher: "戴建峰 李湘华 宁珂雪 荀维", weekday: "三", time: "15:10-16:40", classroom: "多功能教室", interest: "用药护理" },
-      { id: 88, department: "生活保健系", name: "茶艺与养生", teacher: "刘培中", weekday: "四", time: "10:40-12:10", classroom: "多功能教室", interest: "茶艺" },
-      { id: 89, department: "生活保健系", name: "乐享健康体重—慧吃慧动", teacher: "高亚丽", weekday: "四", time: "13:30-15:00", classroom: "东三教室", interest: "健康体重" },
-      { id: 90, department: "生活保健系", name: "微习惯大健康吃出百岁人生", teacher: "高亚丽", weekday: "四", time: "15:10-16:40", classroom: "东三教室", interest: "健康" },
-      { id: 91, department: "运动健身系", name: "杨式太极拳24式", teacher: "陈群", weekday: "一", time: "10:00-11:30", classroom: "电教大楼501教室", interest: "太极拳" },
-      { id: 92, department: "运动健身系", name: "杨式太极拳40式", teacher: "陈群", weekday: "一", time: "13:00-14:30", classroom: "舞蹈教室", interest: "太极拳" },
-      { id: 93, department: "运动健身系", name: "乒乓球初级班", teacher: "周密", weekday: "一", time: "14:00-15:30", classroom: "银杏苑乒乓球室", interest: "乒乓球" },
-      { id: 94, department: "运动健身系", name: "古月派养生武舞一班", teacher: "辜应芬", weekday: "二", time: "09:00-10:30", classroom: "舞蹈教室", interest: "养生武舞" },
-      { id: 95, department: "运动健身系", name: "古月派养生武舞二班", teacher: "辜应芬", weekday: "二", time: "10:40-12:10", classroom: "舞蹈教室", interest: "养生武舞" },
-      { id: 96, department: "运动健身系", name: "古月派养生武舞三班", teacher: "辜应芬", weekday: "三", time: "09:00-10:30", classroom: "舞蹈教室", interest: "养生武舞" },
-      { id: 97, department: "运动健身系", name: "中华脊柱游龙功", teacher: "路文忠", weekday: "三", time: "09:00-10:30", classroom: "电教大楼501教室", interest: "脊柱游龙功" },
-      { id: 98, department: "运动健身系", name: "易筋经", teacher: "路文忠", weekday: "三", time: "10:40-12:10", classroom: "电教大楼501教室", interest: "易筋经" },
-      { id: 99, department: "运动健身系", name: "艾扬格理疗瑜伽", teacher: "秦良秀", weekday: "四", time: "10:40-12:10", classroom: "电教大楼501教室", interest: "瑜伽" },
-      { id: 100, department: "运动健身系", name: "健身柔力球", teacher: "曾兵", weekday: "四", time: "13:30-15:00", classroom: "学术报告厅外厅", interest: "柔力球" },
-      { id: 101, department: "运动健身系", name: "乒乓球提升班", teacher: "周密", weekday: "四", time: "14:00-15:30", classroom: "银杏苑乒乓球室", interest: "乒乓球" },
-      { id: 102, department: "运动健身系", name: "八段锦", teacher: "王婷", weekday: "五", time: "09:00-10:30", classroom: "电教大楼501教室", interest: "八段锦" },
-      { id: 103, department: "书画系", name: "工笔花鸟人物画初级班", teacher: "黄莉", weekday: "二", time: "10:40-12:10", classroom: "电教大楼502教室", interest: "工笔画" },
-      { id: 104, department: "书画系", name: "书法绘画综合班", teacher: "郎超 刘先治", weekday: "二", time: "15:10-16:40", classroom: "电教大楼502教室", interest: "书法绘画" },
-      { id: 105, department: "书画系", name: "小楷进阶班", teacher: "夏雪", weekday: "四", time: "09:00-10:30", classroom: "电教大楼502教室", interest: "小楷" },
-      { id: 106, department: "书画系", name: "行书基础班", teacher: "夏雪", weekday: "四", time: "10:40-12:10", classroom: "电教大楼502教室", interest: "行书" },
-      { id: 107, department: "书画系", name: "小篆初级班", teacher: "徐晶晶", weekday: "五", time: "13:30-15:00", classroom: "电教大楼502教室", interest: "小篆" }
+    /* ========== 2027年春季学期完整核对课表（8大系别 · 106门） ========== */
+    const COURSES = [
+  {
+    "id": 1,
+    "department": "舞蹈系",
+    "name": "国标舞提高班",
+    "title": "国标舞提高班",
+    "badge": "",
+    "teacher": "刘丽",
+    "weekday": "一",
+    "time": "09:00-10:30",
+    "tuition": 400,
+    "classroom": "舞蹈教室",
+    "interest": "国标舞"
+  },
+  {
+    "id": 2,
+    "department": "舞蹈系",
+    "name": "芭蕾形体",
+    "title": "芭蕾形体",
+    "badge": "",
+    "teacher": "蒋萍",
+    "weekday": "一",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "形体舞蹈"
+  },
+  {
+    "id": 3,
+    "department": "舞蹈系",
+    "name": "锅庄中级班",
+    "title": "锅庄中级班",
+    "badge": "",
+    "teacher": "雷国红",
+    "weekday": "一",
+    "time": "14:40-16:10",
+    "tuition": 270,
+    "classroom": "舞蹈教室",
+    "interest": "锅庄"
+  },
+  {
+    "id": 4,
+    "department": "舞蹈系",
+    "name": "锅庄初级班",
+    "title": "锅庄初级班",
+    "badge": "",
+    "teacher": "雷国红",
+    "weekday": "一",
+    "time": "16:20-17:50",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "锅庄"
+  },
+  {
+    "id": 5,
+    "department": "舞蹈系",
+    "name": "形体和舞蹈三班（考核班）",
+    "title": "形体和舞蹈三班",
+    "badge": "考核班",
+    "teacher": "邓莉",
+    "weekday": "一",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "形体舞蹈"
+  },
+  {
+    "id": 6,
+    "department": "舞蹈系",
+    "name": "形体一班（考核班）",
+    "title": "形体一班",
+    "badge": "考核班",
+    "teacher": "邓莉",
+    "weekday": "一",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "形体舞蹈"
+  },
+  {
+    "id": 7,
+    "department": "舞蹈系",
+    "name": "形体二班（考核班）",
+    "title": "形体二班",
+    "badge": "考核班",
+    "teacher": "邓莉",
+    "weekday": "一",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "形体舞蹈"
+  },
+  {
+    "id": 8,
+    "department": "舞蹈系",
+    "name": "云模舞（马凌云老师模舞教学）",
+    "title": "云模舞",
+    "badge": "马凌云老师模舞教学",
+    "teacher": "卢世容",
+    "weekday": "二",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "走秀·云模舞"
+  },
+  {
+    "id": 9,
+    "department": "舞蹈系",
+    "name": "国风走秀提高班",
+    "title": "国风走秀提高班",
+    "badge": "",
+    "teacher": "卢世容",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 300,
+    "classroom": "电教大楼501教室",
+    "interest": "走秀·云模舞"
+  },
+  {
+    "id": 10,
+    "department": "舞蹈系",
+    "name": "T台秀表演班",
+    "title": "T台秀表演班",
+    "badge": "",
+    "teacher": "周芩",
+    "weekday": "二",
+    "time": "13:30-15:00",
+    "tuition": 320,
+    "classroom": "舞蹈教室",
+    "interest": "T台秀"
+  },
+  {
+    "id": 11,
+    "department": "舞蹈系",
+    "name": "T台秀基础班",
+    "title": "T台秀基础班",
+    "badge": "",
+    "teacher": "周芩",
+    "weekday": "二",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "T台秀"
+  },
+  {
+    "id": 12,
+    "department": "舞蹈系",
+    "name": "新疆舞成品舞班",
+    "title": "新疆舞成品舞班",
+    "badge": "",
+    "teacher": "童小华",
+    "weekday": "二",
+    "time": "13:30-15:00",
+    "tuition": 320,
+    "classroom": "电教大楼501教室",
+    "interest": "新疆舞"
+  },
+  {
+    "id": 13,
+    "department": "舞蹈系",
+    "name": "新疆舞中级班",
+    "title": "新疆舞中级班",
+    "badge": "",
+    "teacher": "童小华",
+    "weekday": "二",
+    "time": "15:10-16:40",
+    "tuition": 320,
+    "classroom": "舞蹈教室",
+    "interest": "新疆舞"
+  },
+  {
+    "id": 14,
+    "department": "舞蹈系",
+    "name": "国标舞初级班",
+    "title": "国标舞初级班",
+    "badge": "",
+    "teacher": "刘丽",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 320,
+    "classroom": "舞蹈教室",
+    "interest": "国标舞"
+  },
+  {
+    "id": 15,
+    "department": "舞蹈系",
+    "name": "成品舞表演班（考核班 20人以内）",
+    "title": "成品舞表演班",
+    "badge": "考核班 · 20人以内",
+    "teacher": "邓莉",
+    "weekday": "三",
+    "time": "13:30-15:00",
+    "tuition": 320,
+    "classroom": "舞蹈教室",
+    "interest": "成品舞·精品班"
+  },
+  {
+    "id": 16,
+    "department": "舞蹈系",
+    "name": "古典舞身韵",
+    "title": "古典舞身韵",
+    "badge": "",
+    "teacher": "陈俊",
+    "weekday": "三",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "古典舞"
+  },
+  {
+    "id": 17,
+    "department": "舞蹈系",
+    "name": "舞蹈精品班（15人以内）",
+    "title": "舞蹈精品班",
+    "badge": "15人以内",
+    "teacher": "陈俊",
+    "weekday": "三",
+    "time": "15:10-16:40",
+    "tuition": 580,
+    "classroom": "舞蹈教室",
+    "interest": "成品舞·精品班"
+  },
+  {
+    "id": 18,
+    "department": "舞蹈系",
+    "name": "朝鲜族舞",
+    "title": "朝鲜族舞",
+    "badge": "",
+    "teacher": "申昱允",
+    "weekday": "三",
+    "time": "15:10-16:40",
+    "tuition": 320,
+    "classroom": "电教大楼501教室",
+    "interest": "朝鲜族舞"
+  },
+  {
+    "id": 19,
+    "department": "舞蹈系",
+    "name": "锅庄提升一班",
+    "title": "锅庄提升一班",
+    "badge": "",
+    "teacher": "李立",
+    "weekday": "四",
+    "time": "09:00-10:30",
+    "tuition": 270,
+    "classroom": "舞蹈教室",
+    "interest": "锅庄"
+  },
+  {
+    "id": 20,
+    "department": "舞蹈系",
+    "name": "锅庄提升二班",
+    "title": "锅庄提升二班",
+    "badge": "",
+    "teacher": "李立",
+    "weekday": "四",
+    "time": "10:40-12:10",
+    "tuition": 270,
+    "classroom": "舞蹈教室",
+    "interest": "锅庄"
+  },
+  {
+    "id": 21,
+    "department": "舞蹈系",
+    "name": "民族舞蹈",
+    "title": "民族舞蹈",
+    "badge": "",
+    "teacher": "蒋萍",
+    "weekday": "四",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "民族舞·中国舞"
+  },
+  {
+    "id": 22,
+    "department": "舞蹈系",
+    "name": "印度舞",
+    "title": "印度舞",
+    "badge": "",
+    "teacher": "卿夕纳",
+    "weekday": "四",
+    "time": "15:10-16:40",
+    "tuition": 320,
+    "classroom": "舞蹈教室",
+    "interest": "印度舞"
+  },
+  {
+    "id": 23,
+    "department": "舞蹈系",
+    "name": "古风现代舞",
+    "title": "古风现代舞",
+    "badge": "",
+    "teacher": "赵巧",
+    "weekday": "四",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "现代舞"
+  },
+  {
+    "id": 24,
+    "department": "舞蹈系",
+    "name": "中国舞",
+    "title": "中国舞",
+    "badge": "",
+    "teacher": "熊弘杨",
+    "weekday": "四",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "民族舞·中国舞"
+  },
+  {
+    "id": 25,
+    "department": "舞蹈系",
+    "name": "新疆舞初级班",
+    "title": "新疆舞初级班",
+    "badge": "",
+    "teacher": "童小华",
+    "weekday": "四",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "新疆舞"
+  },
+  {
+    "id": 26,
+    "department": "舞蹈系",
+    "name": "形体和舞蹈一班",
+    "title": "形体和舞蹈一班",
+    "badge": "",
+    "teacher": "邓莉",
+    "weekday": "五",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "形体舞蹈"
+  },
+  {
+    "id": 27,
+    "department": "舞蹈系",
+    "name": "形体和舞蹈二班",
+    "title": "形体和舞蹈二班",
+    "badge": "",
+    "teacher": "邓莉",
+    "weekday": "五",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "形体舞蹈"
+  },
+  {
+    "id": 28,
+    "department": "舞蹈系",
+    "name": "古典成品舞",
+    "title": "古典成品舞",
+    "badge": "",
+    "teacher": "赵巧",
+    "weekday": "五",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "古典舞"
+  },
+  {
+    "id": 29,
+    "department": "舞蹈系",
+    "name": "藏族舞班",
+    "title": "藏族舞班",
+    "badge": "",
+    "teacher": "贾雪",
+    "weekday": "五",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "藏族舞"
+  },
+  {
+    "id": 30,
+    "department": "舞蹈系",
+    "name": "现代舞",
+    "title": "现代舞",
+    "badge": "",
+    "teacher": "陈俊",
+    "weekday": "五",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "现代舞"
+  },
+  {
+    "id": 31,
+    "department": "声乐系",
+    "name": "声乐演唱",
+    "title": "声乐演唱",
+    "badge": "",
+    "teacher": "钟进",
+    "weekday": "二",
+    "time": "09:00-10:30",
+    "tuition": 280,
+    "classroom": "东三教室",
+    "interest": "声乐演唱"
+  },
+  {
+    "id": 32,
+    "department": "声乐系",
+    "name": "声乐中级班",
+    "title": "声乐中级班",
+    "badge": "",
+    "teacher": "胡裴海",
+    "weekday": "三",
+    "time": "13:30-15:00",
+    "tuition": 280,
+    "classroom": "东三教室",
+    "interest": "声乐演唱"
+  },
+  {
+    "id": 33,
+    "department": "声乐系",
+    "name": "合唱班",
+    "title": "合唱班",
+    "badge": "",
+    "teacher": "胡裴海",
+    "weekday": "三",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "东三教室",
+    "interest": "合唱"
+  },
+  {
+    "id": 34,
+    "department": "声乐系",
+    "name": "流行歌曲演唱班",
+    "title": "流行歌曲演唱班",
+    "badge": "",
+    "teacher": "齐丹",
+    "weekday": "三",
+    "time": "15:10-16:40",
+    "tuition": 280,
+    "classroom": "多功能教室",
+    "interest": "流行歌曲演唱"
+  },
+  {
+    "id": 35,
+    "department": "声乐系",
+    "name": "声乐初级一班",
+    "title": "声乐初级一班",
+    "badge": "",
+    "teacher": "陈慧娟",
+    "weekday": "四",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "多功能教室",
+    "interest": "声乐演唱"
+  },
+  {
+    "id": 36,
+    "department": "声乐系",
+    "name": "声乐精品班（20人以内）",
+    "title": "声乐精品班",
+    "badge": "20人以内",
+    "teacher": "陈慧娟",
+    "weekday": "四",
+    "time": "15:10-16:40",
+    "tuition": 500,
+    "classroom": "多功能教室",
+    "interest": "声乐演唱"
+  },
+  {
+    "id": 37,
+    "department": "声乐系",
+    "name": "民族美声演唱（20人内）",
+    "title": "民族美声演唱",
+    "badge": "20人内",
+    "teacher": "帅双双",
+    "weekday": "五",
+    "time": "09:00-10:30",
+    "tuition": 500,
+    "classroom": "东三教室",
+    "interest": "民族美声"
+  },
+  {
+    "id": 38,
+    "department": "声乐系",
+    "name": "声乐提高班（20人以内）",
+    "title": "声乐提高班",
+    "badge": "20人以内",
+    "teacher": "胡裴海",
+    "weekday": "五",
+    "time": "13:30-15:00",
+    "tuition": 500,
+    "classroom": "多功能教室",
+    "interest": "声乐演唱"
+  },
+  {
+    "id": 39,
+    "department": "声乐系",
+    "name": "声乐初级二班",
+    "title": "声乐初级二班",
+    "badge": "",
+    "teacher": "胡裴海",
+    "weekday": "五",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "多功能教室",
+    "interest": "声乐演唱"
+  },
+  {
+    "id": 40,
+    "department": "声乐系",
+    "name": "流行演唱圆梦班（考核班 20人以内）",
+    "title": "流行演唱圆梦班",
+    "badge": "考核班 · 20人以内",
+    "teacher": "彭鹏",
+    "weekday": "五",
+    "time": "15:10-16:40",
+    "tuition": 500,
+    "classroom": "东三教室",
+    "interest": "流行歌曲演唱"
+  },
+  {
+    "id": 41,
+    "department": "器乐系",
+    "name": "古筝初级提升班",
+    "title": "古筝初级提升班",
+    "badge": "",
+    "teacher": "胡月",
+    "weekday": "一",
+    "time": "09:00-10:30",
+    "tuition": 500,
+    "classroom": "多功能教室",
+    "interest": "古筝"
+  },
+  {
+    "id": 42,
+    "department": "器乐系",
+    "name": "古筝中级班",
+    "title": "古筝中级班",
+    "badge": "",
+    "teacher": "胡月",
+    "weekday": "一",
+    "time": "10:40-12:10",
+    "tuition": 500,
+    "classroom": "多功能教室",
+    "interest": "古筝"
+  },
+  {
+    "id": 43,
+    "department": "器乐系",
+    "name": "古筝初级班",
+    "title": "古筝初级班",
+    "badge": "",
+    "teacher": "胡月",
+    "weekday": "二",
+    "time": "13:30-15:00",
+    "tuition": 480,
+    "classroom": "多功能教室",
+    "interest": "古筝"
+  },
+  {
+    "id": 44,
+    "department": "器乐系",
+    "name": "钢琴初级二期班",
+    "title": "钢琴初级二期班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "一",
+    "time": "09:00-10:30",
+    "tuition": 620,
+    "classroom": "电教大楼503教室",
+    "interest": "钢琴"
+  },
+  {
+    "id": 45,
+    "department": "器乐系",
+    "name": "钢琴初级三期班",
+    "title": "钢琴初级三期班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "一",
+    "time": "10:40-12:10",
+    "tuition": 620,
+    "classroom": "电教大楼503教室",
+    "interest": "钢琴"
+  },
+  {
+    "id": 46,
+    "department": "器乐系",
+    "name": "钢琴中级三期班",
+    "title": "钢琴中级三期班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "一",
+    "time": "13:30-15:00",
+    "tuition": 680,
+    "classroom": "电教大楼503教室",
+    "interest": "钢琴"
+  },
+  {
+    "id": 47,
+    "department": "器乐系",
+    "name": "竹笛初级班",
+    "title": "竹笛初级班",
+    "badge": "",
+    "teacher": "闫帅帅",
+    "weekday": "一",
+    "time": "10:40-12:10",
+    "tuition": 360,
+    "classroom": "东三教室",
+    "interest": "竹笛"
+  },
+  {
+    "id": 48,
+    "department": "器乐系",
+    "name": "非洲鼓",
+    "title": "非洲鼓",
+    "badge": "",
+    "teacher": "周晓春",
+    "weekday": "一",
+    "time": "13:30-15:00",
+    "tuition": 400,
+    "classroom": "东三教室",
+    "interest": "非洲鼓"
+  },
+  {
+    "id": 49,
+    "department": "器乐系",
+    "name": "二胡名曲赏析班",
+    "title": "二胡名曲赏析班",
+    "badge": "",
+    "teacher": "蒋孟群",
+    "weekday": "二",
+    "time": "09:00-10:30",
+    "tuition": 480,
+    "classroom": "多功能教室",
+    "interest": "二胡"
+  },
+  {
+    "id": 50,
+    "department": "器乐系",
+    "name": "钢琴初级四期班",
+    "title": "钢琴初级四期班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "二",
+    "time": "09:00-10:30",
+    "tuition": 620,
+    "classroom": "电教大楼503教室",
+    "interest": "钢琴"
+  },
+  {
+    "id": 51,
+    "department": "器乐系",
+    "name": "钢琴中级一期班",
+    "title": "钢琴中级一期班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 680,
+    "classroom": "电教大楼503教室",
+    "interest": "钢琴"
+  },
+  {
+    "id": 52,
+    "department": "器乐系",
+    "name": "钢琴初级一期班（新班）",
+    "title": "钢琴初级一期班",
+    "badge": "新班",
+    "teacher": "张佳",
+    "weekday": "二",
+    "time": "13:30-15:00",
+    "tuition": 750,
+    "classroom": "电教大楼503教室",
+    "interest": "钢琴"
+  },
+  {
+    "id": 53,
+    "department": "器乐系",
+    "name": "电吹管零基础班",
+    "title": "电吹管零基础班",
+    "badge": "",
+    "teacher": "秦琴",
+    "weekday": "三",
+    "time": "13:30-15:00",
+    "tuition": 560,
+    "classroom": "多功能教室",
+    "interest": "电吹管"
+  },
+  {
+    "id": 54,
+    "department": "器乐系",
+    "name": "古琴初级班",
+    "title": "古琴初级班",
+    "badge": "",
+    "teacher": "张兰",
+    "weekday": "四",
+    "time": "15:10-16:40",
+    "tuition": 540,
+    "classroom": "电教大楼502教室",
+    "interest": "古琴"
+  },
+  {
+    "id": 55,
+    "department": "器乐系",
+    "name": "埙演奏基础班",
+    "title": "埙演奏基础班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "五",
+    "time": "09:00-10:30",
+    "tuition": 360,
+    "classroom": "多功能教室",
+    "interest": "埙"
+  },
+  {
+    "id": 56,
+    "department": "器乐系",
+    "name": "巴扬手风琴初级四期班",
+    "title": "巴扬手风琴初级四期班",
+    "badge": "",
+    "teacher": "张佳",
+    "weekday": "五",
+    "time": "10:40-12:10",
+    "tuition": 560,
+    "classroom": "多功能教室",
+    "interest": "巴扬手风琴"
+  },
+  {
+    "id": 57,
+    "department": "器乐系",
+    "name": "基础陶笛演奏班",
+    "title": "基础陶笛演奏班",
+    "badge": "",
+    "teacher": "杨阎芸辉",
+    "weekday": "五",
+    "time": "13:30-15:00",
+    "tuition": 360,
+    "classroom": "电教大楼502教室",
+    "interest": "陶笛"
+  },
+  {
+    "id": 58,
+    "department": "语言文学系",
+    "name": "文学与人生 20世纪文学经典鉴赏",
+    "title": "文学与人生 20世纪文学经典鉴赏",
+    "badge": "",
+    "teacher": "余娉",
+    "weekday": "一",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "文学与朗诵"
+  },
+  {
+    "id": 59,
+    "department": "语言文学系",
+    "name": "英文发音轻松练",
+    "title": "英文发音轻松练",
+    "badge": "",
+    "teacher": "李卓",
+    "weekday": "一",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "多功能教室",
+    "interest": "实用英语"
+  },
+  {
+    "id": 60,
+    "department": "语言文学系",
+    "name": "旅游知识与出行规划",
+    "title": "旅游知识与出行规划",
+    "badge": "",
+    "teacher": "袁野",
+    "weekday": "一",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "旅游出行"
+  },
+  {
+    "id": 61,
+    "department": "语言文学系",
+    "name": "八九十年代金曲合唱MV拍摄班（15人以内）",
+    "title": "八九十年代金曲合唱MV拍摄班",
+    "badge": "15人以内",
+    "teacher": "李申建",
+    "weekday": "一",
+    "time": "13:30-15:00",
+    "tuition": 600,
+    "classroom": "东二会议室",
+    "interest": "红歌与金曲"
+  },
+  {
+    "id": 62,
+    "department": "语言文学系",
+    "name": "语言与红歌传唱基础班",
+    "title": "语言与红歌传唱基础班",
+    "badge": "",
+    "teacher": "李申建",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "东一会议室",
+    "interest": "红歌与金曲"
+  },
+  {
+    "id": 63,
+    "department": "语言文学系",
+    "name": "红歌舞台表演班（25人以内）",
+    "title": "红歌舞台表演班",
+    "badge": "25人以内",
+    "teacher": "李申建",
+    "weekday": "二",
+    "time": "13:30-15:00",
+    "tuition": 380,
+    "classroom": "东一会议室",
+    "interest": "红歌与金曲"
+  },
+  {
+    "id": 64,
+    "department": "语言文学系",
+    "name": "朗读研修班",
+    "title": "朗读研修班",
+    "badge": "",
+    "teacher": "张泽林",
+    "weekday": "二",
+    "time": "13:40-15:00",
+    "tuition": 300,
+    "classroom": "东三教室",
+    "interest": "文学与朗诵"
+  },
+  {
+    "id": 65,
+    "department": "语言文学系",
+    "name": "经典影视配音班",
+    "title": "经典影视配音班",
+    "badge": "",
+    "teacher": "李申建",
+    "weekday": "二",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "东一会议室",
+    "interest": "普通话·配音·表演"
+  },
+  {
+    "id": 66,
+    "department": "语言文学系",
+    "name": "演义里的真三国",
+    "title": "演义里的真三国",
+    "badge": "",
+    "teacher": "杨宝安",
+    "weekday": "二",
+    "time": "13:30-15:00",
+    "tuition": 300,
+    "classroom": "电教大楼502教室",
+    "interest": "历史与文化"
+  },
+  {
+    "id": 67,
+    "department": "语言文学系",
+    "name": "银龄文化交流课堂",
+    "title": "银龄文化交流课堂",
+    "badge": "",
+    "teacher": "李卓",
+    "weekday": "三",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "历史与文化"
+  },
+  {
+    "id": 68,
+    "department": "语言文学系",
+    "name": "出国实用英语初级",
+    "title": "出国实用英语初级",
+    "badge": "",
+    "teacher": "梁敏",
+    "weekday": "三",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "东三教室",
+    "interest": "实用英语"
+  },
+  {
+    "id": 69,
+    "department": "语言文学系",
+    "name": "出国实用英语提升班",
+    "title": "出国实用英语提升班",
+    "badge": "",
+    "teacher": "许柏琳",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 300,
+    "classroom": "东三教室",
+    "interest": "实用英语"
+  },
+  {
+    "id": 70,
+    "department": "语言文学系",
+    "name": "蜀地寻踪：跟着古迹读四川历史",
+    "title": "蜀地寻踪：跟着古迹读四川历史",
+    "badge": "",
+    "teacher": "吴玲玲",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 300,
+    "classroom": "电教大楼502教室",
+    "interest": "历史与文化"
+  },
+  {
+    "id": 71,
+    "department": "语言文学系",
+    "name": "文学鉴赏与朗诵一班",
+    "title": "文学鉴赏与朗诵一班",
+    "badge": "",
+    "teacher": "胡琴",
+    "weekday": "三",
+    "time": "13:30-15:00",
+    "tuition": 300,
+    "classroom": "电教大楼502教室",
+    "interest": "文学与朗诵"
+  },
+  {
+    "id": 72,
+    "department": "语言文学系",
+    "name": "文学鉴赏与朗诵二班",
+    "title": "文学鉴赏与朗诵二班",
+    "badge": "",
+    "teacher": "胡琴",
+    "weekday": "三",
+    "time": "15:10-16:40",
+    "tuition": 300,
+    "classroom": "电教大楼502教室",
+    "interest": "文学与朗诵"
+  },
+  {
+    "id": 73,
+    "department": "语言文学系",
+    "name": "普通话基础与朗诵技巧班",
+    "title": "普通话基础与朗诵技巧班",
+    "badge": "",
+    "teacher": "李申建",
+    "weekday": "四",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "东三教室",
+    "interest": "普通话·配音·表演"
+  },
+  {
+    "id": 74,
+    "department": "语言文学系",
+    "name": "语言舞台综艺表演班",
+    "title": "语言舞台综艺表演班",
+    "badge": "",
+    "teacher": "李申建",
+    "weekday": "四",
+    "time": "10:40-12:10",
+    "tuition": 380,
+    "classroom": "东三教室",
+    "interest": "普通话·配音·表演"
+  },
+  {
+    "id": 75,
+    "department": "语言文学系",
+    "name": "经典朗诵研学班（15人以内）",
+    "title": "经典朗诵研学班",
+    "badge": "15人以内",
+    "teacher": "胡琴",
+    "weekday": "四",
+    "time": "10:40-12:10",
+    "tuition": 580,
+    "classroom": "多功能教室",
+    "interest": "文学与朗诵"
+  },
+  {
+    "id": 76,
+    "department": "语言文学系",
+    "name": "阅享时光 绘本品读课",
+    "title": "阅享时光 绘本品读课",
+    "badge": "",
+    "teacher": "高玉洁",
+    "weekday": "五",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "东三教室",
+    "interest": "绘本品读"
+  },
+  {
+    "id": 77,
+    "department": "信息技术系",
+    "name": "乐龄AI通识课教育",
+    "title": "乐龄AI通识课教育",
+    "badge": "",
+    "teacher": "周密",
+    "weekday": "一",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "AI通识与智慧生活"
+  },
+  {
+    "id": 78,
+    "department": "信息技术系",
+    "name": "银龄智享：AI影像应用与安全防护（掌上智慧生活）",
+    "title": "银龄智享：AI影像应用与安全防护",
+    "badge": "掌上智慧生活",
+    "teacher": "纪娟",
+    "weekday": "一",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "多功能教室",
+    "interest": "AI通识与智慧生活"
+  },
+  {
+    "id": 79,
+    "department": "信息技术系",
+    "name": "手机摄影与美照制作",
+    "title": "手机摄影与美照制作",
+    "badge": "",
+    "teacher": "樊小龙",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 320,
+    "classroom": "东三教室",
+    "interest": "手机摄影"
+  },
+  {
+    "id": 80,
+    "department": "信息技术系",
+    "name": "银龄AI故事短视频班",
+    "title": "银龄AI故事短视频班",
+    "badge": "",
+    "teacher": "周密",
+    "weekday": "二",
+    "time": "15:10-16:40",
+    "tuition": 380,
+    "classroom": "东三教室",
+    "interest": "AI短视频创作"
+  },
+  {
+    "id": 81,
+    "department": "信息技术系",
+    "name": "智慧金融实操课",
+    "title": "智慧金融实操课",
+    "badge": "",
+    "teacher": "张磊",
+    "weekday": "二",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "智慧金融"
+  },
+  {
+    "id": 82,
+    "department": "信息技术系",
+    "name": "AI辅助图片美化和短视频制作",
+    "title": "AI辅助图片美化和短视频制作",
+    "badge": "",
+    "teacher": "刘迪昱",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 380,
+    "classroom": "东一会议室",
+    "interest": "AI短视频创作"
+  },
+  {
+    "id": 83,
+    "department": "信息技术系",
+    "name": "户外采风短视频AI作品班",
+    "title": "户外采风短视频AI作品班",
+    "badge": "",
+    "teacher": "李申建",
+    "weekday": "四",
+    "time": "13:30-15:00",
+    "tuition": 580,
+    "classroom": "东三教室",
+    "interest": "AI短视频创作"
+  },
+  {
+    "id": 84,
+    "department": "生活保健系",
+    "name": "非遗剪纸班",
+    "title": "非遗剪纸班",
+    "badge": "",
+    "teacher": "袁成祥",
+    "weekday": "一",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "东三教室",
+    "interest": "非遗剪纸"
+  },
+  {
+    "id": 85,
+    "department": "生活保健系",
+    "name": "AI 时代的营养健康管理",
+    "title": "AI 时代的营养健康管理",
+    "badge": "",
+    "teacher": "王正平",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "多功能教室",
+    "interest": "营养健康"
+  },
+  {
+    "id": 86,
+    "department": "生活保健系",
+    "name": "现代园艺与手工插花班",
+    "title": "现代园艺与手工插花班",
+    "badge": "",
+    "teacher": "燕露",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 280,
+    "classroom": "多功能教室",
+    "interest": "园艺插花"
+  },
+  {
+    "id": 87,
+    "department": "生活保健系",
+    "name": "健康烘焙",
+    "title": "健康烘焙",
+    "badge": "",
+    "teacher": "韩全来",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "烘焙教室",
+    "interest": "健康烘焙"
+  },
+  {
+    "id": 88,
+    "department": "生活保健系",
+    "name": "好好说话 心里开花",
+    "title": "好好说话 心里开花",
+    "badge": "",
+    "teacher": "吴雨桐",
+    "weekday": "四",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "多功能教室",
+    "interest": "身心沟通"
+  },
+  {
+    "id": 89,
+    "department": "运动健身系",
+    "name": "太极拳二十四式提高班",
+    "title": "太极拳二十四式提高班",
+    "badge": "",
+    "teacher": "陈群",
+    "weekday": "一",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "太极拳"
+  },
+  {
+    "id": 90,
+    "department": "运动健身系",
+    "name": "太极拳四十二式",
+    "title": "太极拳四十二式",
+    "badge": "",
+    "teacher": "陈群",
+    "weekday": "一",
+    "time": "13:00-14:30",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "太极拳"
+  },
+  {
+    "id": 91,
+    "department": "运动健身系",
+    "name": "乒乓球初级班",
+    "title": "乒乓球初级班",
+    "badge": "",
+    "teacher": "周密",
+    "weekday": "一",
+    "time": "14:00-15:30",
+    "tuition": 640,
+    "classroom": "校内银杏苑",
+    "interest": "乒乓球"
+  },
+  {
+    "id": 92,
+    "department": "运动健身系",
+    "name": "古月派.养生武舞一班",
+    "title": "古月派.养生武舞一班",
+    "badge": "",
+    "teacher": "辜应芬",
+    "weekday": "二",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "古月派养生武舞"
+  },
+  {
+    "id": 93,
+    "department": "运动健身系",
+    "name": "古月派.养生武舞二班",
+    "title": "古月派.养生武舞二班",
+    "badge": "",
+    "teacher": "辜应芬",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "古月派养生武舞"
+  },
+  {
+    "id": 94,
+    "department": "运动健身系",
+    "name": "古月派.养生武舞三班",
+    "title": "古月派.养生武舞三班",
+    "badge": "",
+    "teacher": "辜应芬",
+    "weekday": "三",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "古月派养生武舞"
+  },
+  {
+    "id": 95,
+    "department": "运动健身系",
+    "name": "脊柱功",
+    "title": "脊柱功",
+    "badge": "",
+    "teacher": "路文忠",
+    "weekday": "三",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "易筋经·脊柱功"
+  },
+  {
+    "id": 96,
+    "department": "运动健身系",
+    "name": "易筋经",
+    "title": "易筋经",
+    "badge": "",
+    "teacher": "路文忠",
+    "weekday": "三",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "易筋经·脊柱功"
+  },
+  {
+    "id": 97,
+    "department": "运动健身系",
+    "name": "健身瑜伽",
+    "title": "健身瑜伽",
+    "badge": "",
+    "teacher": "秦良秀",
+    "weekday": "四",
+    "time": "10:40-12:10",
+    "tuition": 320,
+    "classroom": "电教大楼501教室",
+    "interest": "健身瑜伽"
+  },
+  {
+    "id": 98,
+    "department": "运动健身系",
+    "name": "柔力球初级班",
+    "title": "柔力球初级班",
+    "badge": "",
+    "teacher": "曾兵",
+    "weekday": "四",
+    "time": "13:30-15:00",
+    "tuition": 260,
+    "classroom": "学术报告厅外厅",
+    "interest": "柔力球"
+  },
+  {
+    "id": 99,
+    "department": "运动健身系",
+    "name": "健身气功•五禽戏",
+    "title": "健身气功•五禽戏",
+    "badge": "",
+    "teacher": "王婷",
+    "weekday": "五",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "八段锦·五禽戏"
+  },
+  {
+    "id": 100,
+    "department": "运动健身系",
+    "name": "八段锦",
+    "title": "八段锦",
+    "badge": "",
+    "teacher": "王婷",
+    "weekday": "五",
+    "time": "10:50-12:20",
+    "tuition": 260,
+    "classroom": "电教大楼501教室",
+    "interest": "八段锦·五禽戏"
+  },
+  {
+    "id": 101,
+    "department": "运动健身系",
+    "name": "古月派.养生武舞四班",
+    "title": "古月派.养生武舞四班",
+    "badge": "",
+    "teacher": "辜应芬",
+    "weekday": "五",
+    "time": "15:10-16:40",
+    "tuition": 260,
+    "classroom": "舞蹈教室",
+    "interest": "古月派养生武舞"
+  },
+  {
+    "id": 102,
+    "department": "书画系",
+    "name": "工笔花鸟人物基础班",
+    "title": "工笔花鸟人物基础班",
+    "badge": "",
+    "teacher": "黄莉",
+    "weekday": "二",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "工笔花鸟人物画"
+  },
+  {
+    "id": 103,
+    "department": "书画系",
+    "name": "毛笔小楷班",
+    "title": "毛笔小楷班",
+    "badge": "",
+    "teacher": "夏雪",
+    "weekday": "四",
+    "time": "09:00-10:30",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "毛笔小楷"
+  },
+  {
+    "id": 104,
+    "department": "书画系",
+    "name": "行书基础班",
+    "title": "行书基础班",
+    "badge": "",
+    "teacher": "夏雪",
+    "weekday": "四",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "毛笔行书"
+  },
+  {
+    "id": 105,
+    "department": "书画系",
+    "name": "硬笔书法入门学习及创作",
+    "title": "硬笔书法入门学习及创作",
+    "badge": "",
+    "teacher": "王江水",
+    "weekday": "五",
+    "time": "10:40-12:10",
+    "tuition": 260,
+    "classroom": "电教大楼502教室",
+    "interest": "硬笔书法"
+  },
+  {
+    "id": 106,
+    "department": "书画系",
+    "name": "毛笔小楷班（四川博物院校区）",
+    "title": "毛笔小楷班",
+    "badge": "四川博物院校区",
+    "teacher": "夏雪",
+    "weekday": "三",
+    "time": "10:00-11:30",
+    "tuition": 260,
+    "classroom": "四川博物院校区·川博学苑",
+    "interest": "毛笔小楷"
+  }
+];
+
+    const WEEKDAYS = ["一", "二", "三", "四", "五"];
+    const WEEKDAY_NAMES = { "一": "星期一", "二": "星期二", "三": "星期三", "四": "星期四", "五": "星期五" };
+
+    const TIME_PERIODS = [
+      { key: "09:00-10:30", title: "上午第一节", label: "09:00 - 10:30", start: "09:00", end: "10:30" },
+      { key: "10:40-12:10", title: "上午第二节", label: "10:40 - 12:10", start: "10:40", end: "12:10" },
+      { key: "13:30-15:00", title: "下午第一节", label: "13:30 - 15:00", start: "13:30", end: "15:00" },
+      { key: "15:10-16:40", title: "下午第二节", label: "15:10 - 16:40", start: "15:10", end: "16:40" },
+      { key: "16:20-17:50", title: "下午第三节", label: "16:20 - 17:50", start: "16:20", end: "17:50" }
     ];
 
-    const weekdays = ["一", "二", "三", "四", "五"];
-    const tuitionById = {
-      1: 400, 2: 260, 3: 270, 4: 260, 5: 260, 6: 260, 7: 260, 8: 300, 9: 320, 10: 260,
-      11: 320, 12: 320, 13: 320, 14: 320, 15: 260, 16: 260, 17: 260, 18: 270, 19: 270, 20: 260,
-      21: 320, 22: 260, 23: 260, 24: 260, 25: 260, 26: 260, 27: 260, 28: 360, 29: 260, 30: 260,
-      31: 260, 32: 280, 33: 260, 34: 260, 35: 500, 36: 280, 37: 280, 38: 500, 39: 500,
-      40: 480, 41: 500, 42: 360, 43: 400, 44: 620, 45: 620, 46: 680, 47: 740, 48: 480, 49: 620,
-      50: 620, 51: 560, 52: 360, 53: 360, 54: 540, 55: 560,
-      56: 260, 57: 260, 58: 260, 59: 260, 60: 260, 61: 260, 62: 300, 63: 580, 64: 260, 65: 300,
-      66: 300, 67: 300, 68: 580, 69: 260, 70: 260, 71: 260, 72: 260, 73: 260, 74: 260,
-      75: 300, 76: 320, 77: 380, 78: 260, 79: 380,
-      80: 260, 81: 260, 82: 260, 83: 260, 84: 280, 85: 260, 86: 260, 87: 260, 88: 260, 89: 260, 90: 260,
-      91: 260, 92: 260, 93: 620, 94: 260, 95: 260, 96: 260, 97: 260, 98: 260, 99: 320, 100: 260,
-      101: 640, 102: 260, 103: 260, 104: 260, 105: 260, 106: 260, 107: 260
-    };
-
-    const periods = [
-      { key: "09:00-10:30", label: "09:00-10:30", start: "09:00", end: "10:30" },
-      { key: "10:40-12:10", label: "10:40-12:10", start: "10:40", end: "12:10" },
-      { key: "13:30-15:00", label: "13:30-15:00", start: "13:30", end: "15:00" },
-      { key: "15:10-16:40", label: "15:10-16:40", start: "15:10", end: "16:40" },
-      { key: "16:20-17:50", label: "16:20-17:50", start: "16:20", end: "17:50" }
-    ];
-
-    const interestCategories = [
-      { key: "舞蹈形体", interests: ["国标舞", "形体", "锅庄舞", "T台走秀", "新疆舞", "国风走秀", "民族舞", "印度舞", "现代舞", "瑜伽", "拉丁舞", "古典舞", "国风舞"] },
-      { key: "声乐器乐", interests: ["声乐", "合唱", "竹笛", "非洲鼓", "古筝", "钢琴", "手风琴", "古琴"] },
-      { key: "语言表达", interests: ["文学鉴赏", "朗读", "英语", "朗诵", "普通话", "播音主持"] },
-      { key: "手机与AI", interests: ["AI创作", "手机摄影", "短视频"] },
-      { key: "营养健康", interests: ["营养", "中医保健", "茶艺"] },
-      { key: "生活美学", interests: ["剪纸", "花艺", "美学修养", "烘焙"] },
-      { key: "运动健身", interests: ["太极拳", "养生武舞", "八段锦", "长寿功", "柔力球", "乒乓球"] },
-      { key: "书画手作", interests: ["工笔画", "书法绘画", "书法"] }
-    ];
-
-    const categoryByInterest = new Map(
-      interestCategories.flatMap(category => category.interests.map(interest => [interest, category.key]))
-    );
+    const STORAGE_KEY = "leling_2027_spring_selected_v1";
 
     const state = {
-      page: "start",
-      entryMode: "",
-      routeStep: 0,
-      timeDay: "",
-      timePeriod: "",
+      view: "home",        // 'home' | 'picker' | 'plan'
+      lastNonPlanView: "home",
+      mode: "",            // 'time' | 'interest' | 'teacher' | 'room'
+      day: "",
+      period: "",          // period key or 'ALL'
       department: "",
-      interest: "",
+      interest: "",        // interest name or 'ALL'
       teacher: "",
-      chosenCourseId: null,
-      selected: new Set()
+      room: "",
+      roomDayFilter: "ALL",
+      selectedIds: new Set(),
+      pendingConflictCourseId: null,
+      pendingConflictWithIds: []
     };
 
-    const $ = selector => document.querySelector(selector);
-
-    function jumpTo(targetId) {
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    /* ========== 本地持久化 ========== */
+    function loadSavedSelection() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          const validIds = new Set(COURSES.map(c => c.id));
+          arr.forEach(id => {
+            const num = Number(id);
+            if (validIds.has(num)) state.selectedIds.add(num);
+          });
+        }
+      } catch (e) {}
     }
 
-    function toMinutes(value) {
-      const [hour, minute] = value.split(":").map(Number);
-      return hour * 60 + minute;
+    function saveSelection() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.selectedIds]));
+      } catch (e) {}
     }
 
-    function timeRange(course) {
-      const [start, end] = course.time.split("-");
-      return { start: toMinutes(start), end: toMinutes(end) };
+    /* ========== 工具函数与时间冲突计算 ========== */
+    const $ = sel => document.querySelector(sel);
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function slotRange(period) {
-      return { start: toMinutes(period.start), end: toMinutes(period.end) };
+    let toastTimer = null;
+    function showToast(msg, duration = 2200) {
+      const el = $("#toastTip");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, duration);
     }
 
-    function overlaps(a, b) {
+    function toMinutes(hm) {
+      const [h, m] = hm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getCourseRange(course) {
+      const [s, e] = course.time.split("-");
+      return { start: toMinutes(s), end: toMinutes(e) };
+    }
+
+    function rangesOverlap(a, b) {
       return a.start < b.end && a.end > b.start;
     }
 
-    function hasConflict(course, selectedCourses = getSelectedCourses()) {
-      return selectedCourses.find(item => {
-        if (item.id === course.id || item.weekday !== course.weekday) return false;
-        const a = timeRange(course);
-        const b = timeRange(item);
-        return overlaps(a, b);
-      });
-    }
-
     function getSelectedCourses() {
-      return courses.filter(course => state.selected.has(course.id));
+      return sortCourses(COURSES.filter(c => state.selectedIds.has(c.id)));
     }
 
-    function selectedCourse() {
-      return courses.find(course => course.id === state.chosenCourseId);
-    }
-
-    function sortedUnique(key) {
-      return [...new Set(courses.map(course => course[key]))].sort((a, b) => a.localeCompare(b, "zh-Hans-CN"));
-    }
-
-    function uniqueInOrder(items) {
-      return [...new Set(items.filter(Boolean))];
-    }
-
-    function sortCourses(items) {
-      return [...items].sort((a, b) => {
-        const dayDiff = weekdays.indexOf(a.weekday) - weekdays.indexOf(b.weekday);
-        if (dayDiff) return dayDiff;
-        return timeRange(a).start - timeRange(b).start;
+    function findConflicts(course, pool = getSelectedCourses()) {
+      const r = getCourseRange(course);
+      return pool.filter(other => {
+        if (other.id === course.id || other.weekday !== course.weekday) return false;
+        return rangesOverlap(r, getCourseRange(other));
       });
     }
 
-    function courseTuition(course) {
-      return tuitionById[course.id] || 0;
+    function sortCourses(list) {
+      return [...list].sort((a, b) => {
+        const d = WEEKDAYS.indexOf(a.weekday) - WEEKDAYS.indexOf(b.weekday);
+        if (d !== 0) return d;
+        const t = getCourseRange(a).start - getCourseRange(b).start;
+        if (t !== 0) return t;
+        return a.id - b.id;
+      });
     }
 
-    function tuitionText(course) {
-      const tuition = courseTuition(course);
-      return tuition ? `${tuition}元` : "待确认";
+    function uniqueInOrder(arr) {
+      return [...new Set(arr.filter(Boolean))];
     }
 
-    function totalTuition(selected) {
-      return selected.reduce((sum, course) => sum + courseTuition(course), 0);
+    function totalTuition(list) {
+      return list.reduce((sum, c) => sum + (Number(c.tuition) || 0), 0);
     }
 
-    function teacherNames(course) {
-      return course.teacher
-        .replace(/（.*?）/g, "")
-        .split(/[、\s]+/)
-        .map(name => name.trim())
-        .filter(Boolean);
+    function isSpecialCampus(classroom) {
+      return classroom.indexOf("博物院") !== -1 || classroom.indexOf("银杏苑") !== -1;
     }
 
-    function departments() {
-      return uniqueInOrder(courses.map(course => course.department));
-    }
-
-    function interestsByDepartment(department) {
-      return uniqueInOrder(courses.filter(course => course.department === department).map(course => course.interest));
-    }
-
-    function teachersByDepartment(department) {
-      return uniqueInOrder(courses
-        .filter(course => course.department === department)
-        .flatMap(course => teacherNames(course)))
-        .sort((a, b) => a.localeCompare(b, "zh-Hans-CN"));
-    }
-
-    function courseHasTeacher(course, teacher) {
-      return teacherNames(course).includes(teacher);
-    }
-
-    function timeFilteredCourses() {
-      const period = periods.find(item => item.key === state.timePeriod);
-      if (!state.timeDay || !period) return [];
-      return sortCourses(courses.filter(course => (
-        course.weekday === state.timeDay && overlaps(timeRange(course), slotRange(period))
-      )));
-    }
-
-    function interestFilteredCourses() {
-      if (!state.department || !state.interest) return [];
-      return sortCourses(courses.filter(course => (
-        course.department === state.department && course.interest === state.interest
-      )));
-    }
-
-    function teacherFilteredCourses() {
-      if (!state.department || !state.teacher) return [];
-      return sortCourses(courses.filter(course => (
-        course.department === state.department && courseHasTeacher(course, state.teacher)
-      )));
-    }
-
-    function addChosenCourseToPlan() {
-      const course = selectedCourse();
-      if (!course) return;
-      state.selected.add(course.id);
-      state.page = "plan";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      render();
-    }
-
-    function resetRoute(mode = state.entryMode) {
-      state.entryMode = mode;
-      state.routeStep = 0;
-      state.timeDay = "";
-      state.timePeriod = "";
+    /* ========== 导航与视图切换 ========== */
+    function enterMode(mode) {
+      state.view = "picker";
+      state.lastNonPlanView = "picker";
+      state.mode = mode;
+      state.day = "";
+      state.period = "";
       state.department = "";
       state.interest = "";
       state.teacher = "";
-      state.chosenCourseId = null;
+      state.room = "";
+      state.roomDayFilter = "ALL";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function optionButton({ key, title, detail, active, onClick }) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = `option-card ${active ? "active" : ""}`;
-      button.setAttribute("role", "radio");
-      button.setAttribute("aria-checked", String(active));
-      button.innerHTML = `<strong>${title}</strong>${detail ? `<span>${detail}</span>` : ""}`;
-      button.addEventListener("click", () => onClick(key));
-      return button;
+    function goHome() {
+      state.view = "home";
+      state.lastNonPlanView = "home";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderOptionGrid(container, items, selectedKey, onClick, courseMode = false) {
-      container.innerHTML = "";
-      container.className = `option-grid ${courseMode ? "course-option-grid" : ""}`;
-      items.forEach(item => {
-        const key = typeof item === "string" ? item : item.key;
-        const title = typeof item === "string" ? item : item.title;
-        const detail = typeof item === "string" ? "" : item.detail;
-        container.appendChild(optionButton({
-          key,
-          title,
-          detail,
-          active: String(selectedKey) === String(key),
-          onClick
-        }));
-      });
+    function goPlan() {
+      if (state.view !== "plan") {
+        state.lastNonPlanView = state.view;
+      }
+      state.view = "plan";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function courseOptions(items) {
-      return items.map(course => ({
-        key: course.id,
-        title: course.name,
-        detail: `周${course.weekday} ${course.time} · ${course.teacher} · ${course.classroom}`
-      }));
+    function stepBack() {
+      if (state.mode === "time") {
+        if (state.period) { state.period = ""; render(); window.scrollTo({ top: 0 }); return; }
+        if (state.day) { state.day = ""; render(); window.scrollTo({ top: 0 }); return; }
+      } else if (state.mode === "interest") {
+        if (state.interest) { state.interest = ""; render(); window.scrollTo({ top: 0 }); return; }
+        if (state.department) { state.department = ""; render(); window.scrollTo({ top: 0 }); return; }
+      } else if (state.mode === "teacher") {
+        if (state.teacher) { state.teacher = ""; render(); window.scrollTo({ top: 0 }); return; }
+        if (state.department) { state.department = ""; render(); window.scrollTo({ top: 0 }); return; }
+      } else if (state.mode === "room") {
+        if (state.room) { state.room = ""; state.roomDayFilter = "ALL"; render(); window.scrollTo({ top: 0 }); return; }
+      }
+      goHome();
     }
 
-    function renderSection(title, id) {
+    /* ========== 选课 / 冲突处理 ========== */
+    function handleToggleCourse(courseId) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return;
+
+      if (state.selectedIds.has(courseId)) {
+        state.selectedIds.delete(courseId);
+        saveSelection();
+        render();
+        showToast(`已从课表移除《${course.title}》`);
+        return;
+      }
+
+      const conflicts = findConflicts(course);
+      if (conflicts.length > 0) {
+        openConflictModal(course, conflicts);
+        return;
+      }
+
+      state.selectedIds.add(courseId);
+      saveSelection();
+      render();
+      showToast(`✓ 已加入《${course.title}》`);
+    }
+
+    function openConflictModal(course, conflicts) {
+      state.pendingConflictCourseId = course.id;
+      state.pendingConflictWithIds = conflicts.map(c => c.id);
+
+      const conflictNames = conflicts.map(c => `《${escapeHtml(c.title)}》（周${c.weekday} ${c.time}）`).join("、");
+      $("#conflictModalBody").innerHTML = `
+        <div>您刚点击的课程：</div>
+        <div class="modal-highlight-box">
+          <strong>《${escapeHtml(course.title)}》</strong><br/>
+          时间：周${escapeHtml(course.weekday)} ${escapeHtml(course.time)} · ${escapeHtml(course.classroom)}
+        </div>
+        <div>与您课表里已选的 ${conflictNames} <strong>上课时间重叠</strong>了，请选择：</div>
+      `;
+      $("#conflictModal").classList.remove("hidden");
+    }
+
+    function closeConflictModal() {
+      state.pendingConflictCourseId = null;
+      state.pendingConflictWithIds = [];
+      $("#conflictModal").classList.add("hidden");
+    }
+
+    /* ========== 课程卡片 HTML 生成 ========== */
+    function renderCourseCardHtml(course) {
+      const isSelected = state.selectedIds.has(course.id);
+      const conflicts = findConflicts(course);
+      const hasConflict = conflicts.length > 0;
+      const specialRoom = isSpecialCampus(course.classroom);
+
+      const conflictBannerHtml = hasConflict
+        ? `<div class="conflict-banner">⚠ 时间冲突：与已选《${escapeHtml(conflicts[0].title)}》（周${conflicts[0].weekday} ${conflicts[0].time}）时间重叠</div>`
+        : "";
+
+      let btnClass = "add-course-btn";
+      let btnText = "＋ 加入我的课表";
+      if (isSelected) {
+        btnClass += " is-added";
+        btnText = "✓ 已在我的课表（点击可移除）";
+      } else if (hasConflict) {
+        btnClass += " is-conflict-btn";
+        btnText = "＋ 时间有冲突（点击可替换或备选）";
+      }
+
       return `
-        <div class="wizard-section">
-          <h3>${title}</h3>
-          <div id="${id}" role="radiogroup" aria-label="${title}"></div>
-        </div>
-      `;
-    }
-
-    function renderWizardShell({ stepLabel, title, hint, body, nextDisabled = false, nextText = "下一页" }) {
-      $("#wizardPanel").innerHTML = `
-        <div class="wizard-head">
-          <div class="wizard-step">${stepLabel}</div>
-          <h2>${title}</h2>
-          <p>${hint}</p>
-        </div>
-        ${body}
-        <div class="wizard-nav">
-          <button class="wizard-btn" id="wizardBack" type="button">返回上一页</button>
-          <button class="wizard-btn primary" id="wizardNext" type="button" ${nextDisabled ? "disabled" : ""}>${nextText}</button>
-        </div>
-      `;
-      $("#wizardBack").addEventListener("click", goBack);
-      $("#wizardNext").addEventListener("click", goNext);
-    }
-
-    function renderTimeWizard() {
-      if (state.routeStep === 0) {
-        renderWizardShell({
-          stepLabel: "按时间选课",
-          title: "选择日期和时间段",
-          hint: "日期只能选一个，时间段也只能选一个。选好后进入下一页查看这个时间段的全部课程。",
-          body: renderSection("按日期选择", "weekdayChoices") + renderSection("按时间段选择", "periodChoices"),
-          nextDisabled: !state.timeDay || !state.timePeriod
-        });
-        renderOptionGrid($("#weekdayChoices"), weekdays.map(day => ({ key: day, title: `周${day}` })), state.timeDay, key => {
-          state.timeDay = key;
-          render();
-        });
-        renderOptionGrid($("#periodChoices"), periods.map(period => ({ key: period.key, title: period.label })), state.timePeriod, key => {
-          state.timePeriod = key;
-          render();
-        });
-        return;
-      }
-
-      const visible = timeFilteredCourses();
-      renderWizardShell({
-        stepLabel: "按时间选课",
-        title: `周${state.timeDay} ${state.timePeriod} 的课程`,
-        hint: "这里仅显示所选日期和时间段内的课程。课程只能单选。",
-        body: renderSection("选择一门课程", "courseChoices"),
-        nextDisabled: !state.chosenCourseId,
-        nextText: "下一页，进入我的课表"
-      });
-      renderOptionGrid($("#courseChoices"), courseOptions(visible), state.chosenCourseId, key => {
-        state.chosenCourseId = Number(key);
-        render();
-      }, true);
-      if (!visible.length) $("#courseChoices").innerHTML = `<div class="empty">这个时间段暂时没有课程，请返回上一页换一个时间。</div>`;
-    }
-
-    function renderInterestWizard() {
-      if (state.routeStep === 0) {
-        renderWizardShell({
-          stepLabel: "按兴趣选课",
-          title: "先选择系别",
-          hint: "系别只能单选。下一页会看到这个系别里的课程名称。",
-          body: renderSection("系别", "departmentChoices"),
-          nextDisabled: !state.department
-        });
-        renderOptionGrid($("#departmentChoices"), departments(), state.department, key => {
-          state.department = key;
-          state.interest = "";
-          state.chosenCourseId = null;
-          render();
-        });
-        return;
-      }
-
-      if (state.routeStep === 1) {
-        renderWizardShell({
-          stepLabel: "按兴趣选课",
-          title: `${state.department}里的课程名称`,
-          hint: "课程名称只能单选。下一页会看到对应的具体班级，例如初级、中级、提高班等。",
-          body: renderSection("课程名称", "interestChoices"),
-          nextDisabled: !state.interest
-        });
-        renderOptionGrid($("#interestChoices"), interestsByDepartment(state.department), state.interest, key => {
-          state.interest = key;
-          state.chosenCourseId = null;
-          render();
-        });
-        return;
-      }
-
-      renderWizardShell({
-        stepLabel: "按兴趣选课",
-        title: `选择「${state.interest}」的具体班级`,
-        hint: "这一页只能选择一门具体课程。选好后进入我的课表。",
-        body: renderSection("具体课程", "courseChoices"),
-        nextDisabled: !state.chosenCourseId,
-        nextText: "下一页，进入我的课表"
-      });
-      renderOptionGrid($("#courseChoices"), courseOptions(interestFilteredCourses()), state.chosenCourseId, key => {
-        state.chosenCourseId = Number(key);
-        render();
-      }, true);
-    }
-
-    function renderTeacherWizard() {
-      if (state.routeStep === 0) {
-        renderWizardShell({
-          stepLabel: "按老师选课",
-          title: "先选择系别",
-          hint: "系别只能单选。点下一页后，再选择这个系别里的老师。",
-          body: renderSection("系别", "departmentChoices"),
-          nextDisabled: !state.department
-        });
-        renderOptionGrid($("#departmentChoices"), departments(), state.department, key => {
-          state.department = key;
-          state.teacher = "";
-          state.chosenCourseId = null;
-          render();
-        });
-        return;
-      }
-
-      if (state.routeStep === 1) {
-        renderWizardShell({
-          stepLabel: "按老师选课",
-          title: `${state.department}的老师`,
-          hint: "老师只能单选。点下一页后，会看到这位老师对应的课程。",
-          body: renderSection("老师", "teacherChoices"),
-          nextDisabled: !state.teacher
-        });
-        renderOptionGrid($("#teacherChoices"), teachersByDepartment(state.department), state.teacher, key => {
-          state.teacher = key;
-          state.chosenCourseId = null;
-          render();
-        });
-        return;
-      }
-
-      renderWizardShell({
-        stepLabel: "按老师选课",
-        title: `${state.teacher}老师的课程`,
-        hint: "课程只能单选。选好后进入我的课表。",
-        body: renderSection("对应课程", "courseChoices"),
-        nextDisabled: !state.chosenCourseId,
-        nextText: "下一页，进入我的课表"
-      });
-      renderOptionGrid($("#courseChoices"), courseOptions(teacherFilteredCourses()), state.chosenCourseId, key => {
-        state.chosenCourseId = Number(key);
-        render();
-      }, true);
-    }
-
-    function renderPlanIntro() {
-      const course = selectedCourse();
-      renderWizardShell({
-        stepLabel: "我的课表",
-        title: course ? `已加入：${course.name}` : "我的课表",
-        hint: course
-          ? "课程已经自动加入右侧课表。你可以复制文字，也可以返回上一页换一门课。"
-          : "右侧是当前课表。你可以继续回到首页选择新的选课方式。",
-        body: `<div class="notice">点击右侧“复制文字”，即可复制当前课表，方便发送给家人或老师。</div>`,
-        nextText: "回到首页"
-      });
-    }
-
-    function renderWizard() {
-      if (state.page === "plan") return;
-      if (state.entryMode === "time") renderTimeWizard();
-      if (state.entryMode === "interest") renderInterestWizard();
-      if (state.entryMode === "teacher") renderTeacherWizard();
-    }
-
-    function renderPlan() {
-      const selected = sortCourses(getSelectedCourses());
-      $("#selectedCount").textContent = selected.length;
-      $("#planNotice").textContent = selected.length
-        ? "下面是你当前的选课组合。若有时间冲突，课程卡片会出现红色提醒。"
-        : "还没有选择课程。完成选课后，课程会自动加入这里。";
-
-      const selectedList = $("#selectedList");
-      selectedList.innerHTML = "";
-      selected.forEach(course => {
-        const conflict = hasConflict(course, selected);
-        const item = document.createElement("div");
-        item.className = "selected";
-        item.innerHTML = `
-          <strong>${course.name}</strong>
-          <span>周${course.weekday} ${course.time} · ${course.classroom}</span>
-          <span>${course.teacher} · ${course.interest} · 学费：${tuitionText(course)}</span>
-          ${conflict ? `<span class="conflict-note">与「${conflict.name}」冲突</span>` : ""}
-          <button class="remove">移除</button>
-        `;
-        item.querySelector(".remove").addEventListener("click", () => {
-          state.selected.delete(course.id);
-          render();
-        });
-        selectedList.appendChild(item);
-      });
-
-      const weekPlan = $("#weekPlan");
-      weekPlan.innerHTML = "";
-      weekdays.forEach(day => {
-        const dayCourses = selected.filter(course => course.weekday === day);
-        const dayNode = document.createElement("div");
-        dayNode.className = "day";
-        dayNode.innerHTML = `
-          <div class="day-title">周${day}<span>${dayCourses.length} 门</span></div>
-          ${dayCourses.length ? dayCourses.map(course => `
-            <div class="slot">
-              <div class="slot-row">
-                <div>
-                  <b>${course.time} ${course.name}</b>
-                  <em>${course.classroom} · ${course.interest}</em>
-                </div>
-                <button class="slot-remove" data-id="${course.id}">删除</button>
-              </div>
+        <article class="course-card ${isSelected ? "is-selected" : ""} ${hasConflict ? "has-conflict" : ""}">
+          <div class="course-top-row">
+            <div class="course-title-wrap">
+              <h3 class="course-title">${escapeHtml(course.title)}</h3>
+              ${course.badge ? `<span class="course-note-badge">${escapeHtml(course.badge)}</span>` : ""}
             </div>
-          `).join("") : `<div class="slot"><em>暂未选择</em></div>`}
+            <div class="course-price-tag">${course.tuition}元</div>
+          </div>
+
+          <div class="course-time-bar">
+            <span class="time-chip">周${escapeHtml(course.weekday)} ${escapeHtml(course.time)}</span>
+            <span class="dept-chip">${escapeHtml(course.department)} · ${escapeHtml(course.interest)}</span>
+          </div>
+
+          <div class="course-meta-grid">
+            <div class="meta-line">
+              <span class="meta-label">授课老师：</span>
+              <span class="meta-val">${escapeHtml(course.teacher)}</span>
+            </div>
+            <div class="meta-line">
+              <span class="meta-label">上课教室：</span>
+              <span class="meta-val ${specialRoom ? "special-campus" : ""}">${escapeHtml(course.classroom)}</span>
+            </div>
+          </div>
+
+          ${conflictBannerHtml}
+
+          <button type="button" class="${btnClass}" data-toggle-course="${course.id}">
+            ${btnText}
+          </button>
+        </article>
+      `;
+    }
+
+    /* ========== 四大选课视图渲染 ========== */
+    function renderBreadcrumb(text, buttons) {
+      const wrap = $("#breadcrumbWrap");
+      if (!text) {
+        wrap.innerHTML = "";
+        return;
+      }
+      const btnsHtml = (buttons || []).map(b =>
+        `<button type="button" class="crumb-chip" data-crumb-action="${b.action}">${escapeHtml(b.label)}</button>`
+      ).join("");
+      wrap.innerHTML = `
+        <div class="breadcrumb-bar">
+          <div class="breadcrumb-text">${escapeHtml(text)}</div>
+          <div class="breadcrumb-actions">${btnsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderTimeMode() {
+      const box = $("#pickerContent");
+      // Step 1: 选星期
+      if (!state.day) {
+        renderBreadcrumb("", []);
+        const cards = WEEKDAYS.map(d => {
+          const count = COURSES.filter(c => c.weekday === d).length;
+          return `
+            <button type="button" class="big-choice-btn row-between" data-pick-day="${d}">
+              <div>
+                <div class="choice-main">${WEEKDAY_NAMES[d]}</div>
+                <div class="choice-sub">共 ${count} 门课程</div>
+              </div>
+              <span class="choice-arrow">›</span>
+            </button>
+          `;
+        }).join("");
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按时间选课 · 第 1 步</div>
+            <h2 class="step-heading">请选择星期几上课</h2>
+            <p class="step-subhint">点选一天，即可继续选择上午或下午时段</p>
+            <div class="choice-grid-1">${cards}</div>
+          </div>
         `;
-        dayNode.querySelectorAll(".slot-remove").forEach(button => {
-          button.addEventListener("click", () => {
-            state.selected.delete(Number(button.dataset.id));
-            render();
-          });
+        return;
+      }
+
+      // Step 2: 选时段
+      const dayCourses = COURSES.filter(c => c.weekday === state.day);
+      if (!state.period) {
+        renderBreadcrumb(`当前已选：${WEEKDAY_NAMES[state.day]}`, [
+          { label: "重选星期", action: "reset-day" }
+        ]);
+        const periodBtns = TIME_PERIODS.map(p => {
+          const range = { start: toMinutes(p.start), end: toMinutes(p.end) };
+          const matched = dayCourses.filter(c => rangesOverlap(getCourseRange(c), range));
+          const disabled = matched.length === 0;
+          return `
+            <button type="button" class="big-choice-btn row-between" data-pick-period="${p.key}" ${disabled ? "disabled" : ""}>
+              <div>
+                <div class="choice-main">${p.title}（${p.label}）</div>
+                <div class="choice-sub">${disabled ? "该时段暂无课程" : `有 ${matched.length} 门课程可选`}</div>
+              </div>
+              <span class="choice-arrow">${disabled ? "" : "›"}</span>
+            </button>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按时间选课 · 第 2 步</div>
+            <h2 class="step-heading">请选择「${WEEKDAY_NAMES[state.day]}」的上课时段</h2>
+            <p class="step-subhint">点选一个时段查看课程，也可以直接看当天全部课程</p>
+            <div class="choice-grid-1">
+              ${periodBtns}
+              <button type="button" class="big-choice-btn row-between all-btn" data-pick-period="ALL">
+                <div>
+                  <div class="choice-main">查看${WEEKDAY_NAMES[state.day]}全天所有课程</div>
+                  <div class="choice-sub">共 ${dayCourses.length} 门课程</div>
+                </div>
+                <span class="choice-arrow">›</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Step 3: 展示课程列表
+      let list = [];
+      let periodTitle = "";
+      if (state.period === "ALL") {
+        list = sortCourses(dayCourses);
+        periodTitle = "全天课程";
+      } else {
+        const p = TIME_PERIODS.find(item => item.key === state.period);
+        const range = { start: toMinutes(p.start), end: toMinutes(p.end) };
+        list = sortCourses(dayCourses.filter(c => rangesOverlap(getCourseRange(c), range)));
+        periodTitle = `${p.title}（${p.label}）`;
+      }
+
+      renderBreadcrumb(`${WEEKDAY_NAMES[state.day]} › ${periodTitle}`, [
+        { label: "换时段", action: "reset-period" },
+        { label: "换星期", action: "reset-day" }
+      ]);
+
+      box.innerHTML = `
+        <div class="step-panel" style="margin-bottom: 14px;">
+          <div class="step-tag">按时间选课 · 选课列表</div>
+          <h2 class="step-heading">${WEEKDAY_NAMES[state.day]} · ${escapeHtml(periodTitle)}</h2>
+          <p class="step-subhint" style="margin-bottom:0;">共找到 ${list.length} 门课程，点击下方绿按钮即可加入课表</p>
+        </div>
+        <div class="course-list-wrap">
+          ${list.map(renderCourseCardHtml).join("")}
+        </div>
+        <button type="button" class="after-list-back" data-crumb-action="reset-period">← 返回换一个时段继续选</button>
+      `;
+    }
+
+    function renderInterestMode() {
+      const box = $("#pickerContent");
+      const depts = uniqueInOrder(COURSES.map(c => c.department));
+
+      // Step 1: 选系别
+      if (!state.department) {
+        renderBreadcrumb("", []);
+        const deptBtns = depts.map(dep => {
+          const count = COURSES.filter(c => c.department === dep).length;
+          return `
+            <button type="button" class="big-choice-btn" data-pick-dept="${escapeHtml(dep)}">
+              <div class="choice-main">${escapeHtml(dep)}</div>
+              <div class="choice-sub">共 ${count} 门课程</div>
+            </button>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按兴趣选课 · 第 1 步</div>
+            <h2 class="step-heading">请先选择系别</h2>
+            <p class="step-subhint">点选一个系别，再继续挑选里面的具体课程门类</p>
+            <div class="choice-grid-2">${deptBtns}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const deptCourses = COURSES.filter(c => c.department === state.department);
+      const interests = uniqueInOrder(deptCourses.map(c => c.interest));
+
+      // Step 2: 选具体兴趣/门类
+      if (!state.interest) {
+        renderBreadcrumb(`当前已选：${state.department}`, [
+          { label: "换其他系别", action: "reset-dept" }
+        ]);
+
+        const interestBtns = interests.map(intr => {
+          const cnt = deptCourses.filter(c => c.interest === intr).length;
+          return `
+            <button type="button" class="big-choice-btn" data-pick-interest="${escapeHtml(intr)}">
+              <div class="choice-main">${escapeHtml(intr)}</div>
+              <div class="choice-sub">${cnt} 个班级</div>
+            </button>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按兴趣选课 · 第 2 步</div>
+            <h2 class="step-heading">请选择「${escapeHtml(state.department)}」的具体门类</h2>
+            <p class="step-subhint">点选下方门类，即可查看对应的初级、中级或提高班</p>
+            <div class="choice-grid-2">
+              ${interestBtns}
+              <button type="button" class="big-choice-btn all-btn" data-pick-interest="ALL">
+                <div class="choice-main">查看本系全部</div>
+                <div class="choice-sub">共 ${deptCourses.length} 个班级</div>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Step 3: 展示具体班级卡片
+      const isAll = state.interest === "ALL";
+      const list = sortCourses(
+        isAll ? deptCourses : deptCourses.filter(c => c.interest === state.interest)
+      );
+      const titleLabel = isAll ? `${state.department}全部课程` : state.interest;
+
+      renderBreadcrumb(`${state.department} › ${titleLabel}`, [
+        { label: "换门类", action: "reset-interest" },
+        { label: "换系别", action: "reset-dept" }
+      ]);
+
+      box.innerHTML = `
+        <div class="step-panel" style="margin-bottom: 14px;">
+          <div class="step-tag">按兴趣选课 · 具体班级</div>
+          <h2 class="step-heading">「${escapeHtml(titleLabel)}」共有 ${list.length} 个班级</h2>
+          <p class="step-subhint" style="margin-bottom:0;">点击下方「＋ 加入我的课表」即可选定课程</p>
+        </div>
+        <div class="course-list-wrap">
+          ${list.map(renderCourseCardHtml).join("")}
+        </div>
+        <button type="button" class="after-list-back" data-crumb-action="reset-interest">← 返回换看「${escapeHtml(state.department)}」其他门类</button>
+      `;
+    }
+
+    function renderTeacherMode() {
+      const box = $("#pickerContent");
+      const depts = uniqueInOrder(COURSES.map(c => c.department));
+
+      // Step 1: 选系别
+      if (!state.department) {
+        renderBreadcrumb("", []);
+        const deptBtns = depts.map(dep => {
+          const dc = COURSES.filter(c => c.department === dep);
+          const tCount = new Set(dc.map(c => c.teacher)).size;
+          return `
+            <button type="button" class="big-choice-btn" data-pick-dept="${escapeHtml(dep)}">
+              <div class="choice-main">${escapeHtml(dep)}</div>
+              <div class="choice-sub">${tCount} 位老师 · ${dc.length} 门课</div>
+            </button>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按老师选课 · 第 1 步</div>
+            <h2 class="step-heading">请先选择老师所在的系别</h2>
+            <p class="step-subhint">点选系别后，即可看到该系全部授课老师名单</p>
+            <div class="choice-grid-2">${deptBtns}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const deptCourses = COURSES.filter(c => c.department === state.department);
+      const teachers = uniqueInOrder(deptCourses.map(c => c.teacher))
+        .sort((a, b) => a.localeCompare(b, "zh-Hans-CN"));
+
+      // Step 2: 选老师
+      if (!state.teacher) {
+        renderBreadcrumb(`当前已选：${state.department}`, [
+          { label: "换其他系别", action: "reset-dept" }
+        ]);
+
+        const teacherBtns = teachers.map(tea => {
+          const cnt = deptCourses.filter(c => c.teacher === tea).length;
+          return `
+            <button type="button" class="big-choice-btn" data-pick-teacher="${escapeHtml(tea)}">
+              <div class="choice-main">${escapeHtml(tea)}</div>
+              <div class="choice-sub">${cnt} 门课程</div>
+            </button>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按老师选课 · 第 2 步</div>
+            <h2 class="step-heading">请选择「${escapeHtml(state.department)}」的老师</h2>
+            <p class="step-subhint">点击老师名字，即可查看老师本学期教授的班级</p>
+            <div class="choice-grid-3">${teacherBtns}</div>
+          </div>
+        `;
+        return;
+      }
+
+      // Step 3: 展示该老师的课程（包括跨系课程也友好提示，本系优先）
+      const list = sortCourses(COURSES.filter(c => c.department === state.department && c.teacher === state.teacher));
+      const otherDeptList = sortCourses(COURSES.filter(c => c.department !== state.department && c.teacher === state.teacher));
+
+      renderBreadcrumb(`${state.department} › ${state.teacher}老师`, [
+        { label: "换老师", action: "reset-teacher" },
+        { label: "换系别", action: "reset-dept" }
+      ]);
+
+      const extraHtml = otherDeptList.length ? `
+        <div class="step-panel" style="margin: 18px 0 12px;">
+          <div class="step-tag">跨系授课提醒</div>
+          <h3 class="step-heading" style="font-size:20px;margin-bottom:0;">${escapeHtml(state.teacher)}老师在其他系还有 ${otherDeptList.length} 门课程：</h3>
+        </div>
+        <div class="course-list-wrap">
+          ${otherDeptList.map(renderCourseCardHtml).join("")}
+        </div>
+      ` : "";
+
+      box.innerHTML = `
+        <div class="step-panel" style="margin-bottom: 14px;">
+          <div class="step-tag">按老师选课 · 课程列表</div>
+          <h2 class="step-heading">${escapeHtml(state.teacher)}老师（${escapeHtml(state.department)}）</h2>
+          <p class="step-subhint" style="margin-bottom:0;">共 ${list.length} 门课程，点击按钮即可加入我的课表</p>
+        </div>
+        <div class="course-list-wrap">
+          ${list.map(renderCourseCardHtml).join("")}
+        </div>
+        ${extraHtml}
+        <button type="button" class="after-list-back" data-crumb-action="reset-teacher">← 返回换看其他老师</button>
+      `;
+    }
+
+    function renderRoomMode() {
+      const box = $("#pickerContent");
+      const roomOrder = [
+        "舞蹈教室",
+        "多功能教室",
+        "东三教室",
+        "电教大楼501教室",
+        "电教大楼502教室",
+        "电教大楼503教室",
+        "东一会议室",
+        "东二会议室",
+        "烘焙教室",
+        "学术报告厅外厅",
+        "校内银杏苑",
+        "四川博物院校区·川博学苑"
+      ];
+      const allRooms = uniqueInOrder([...roomOrder, ...COURSES.map(c => c.classroom)])
+        .filter(r => COURSES.some(c => c.classroom === r));
+
+      if (!state.room) {
+        renderBreadcrumb("", []);
+        const roomBtns = allRooms.map(rm => {
+          const cnt = COURSES.filter(c => c.classroom === rm).length;
+          const isMuseum = rm.indexOf("博物院") !== -1;
+          return `
+            <button type="button" class="big-choice-btn" data-pick-room="${escapeHtml(rm)}">
+              <div class="choice-main">${escapeHtml(rm)}</div>
+              <div class="choice-sub">共 ${cnt} 门课程</div>
+              ${isMuseum ? `<span class="campus-tag-inline">川博教学点</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="step-panel">
+            <div class="step-tag">按教室选课 · 第 1 步</div>
+            <h2 class="step-heading">请选择上课教室</h2>
+            <p class="step-subhint">点选教室后，按周一至周五顺序查看该教室的全部课程</p>
+            <div class="choice-grid-2">${roomBtns}</div>
+          </div>
+        `;
+        return;
+      }
+
+      // 已选教室：按星期分组展示
+      const roomCourses = sortCourses(COURSES.filter(c => c.classroom === state.room));
+      const activeDays = WEEKDAYS.filter(d => roomCourses.some(c => c.weekday === d));
+
+      renderBreadcrumb(`当前教室：${state.room}（共 ${roomCourses.length} 门）`, [
+        { label: "换其他教室", action: "reset-room" }
+      ]);
+
+      const filterPillsHtml = activeDays.length > 1 ? `
+        <div class="day-filter-bar">
+          <button type="button" class="day-pill ${state.roomDayFilter === "ALL" ? "active" : ""}" data-room-day="ALL">全部星期（${roomCourses.length}）</button>
+          ${activeDays.map(d => {
+            const cnt = roomCourses.filter(c => c.weekday === d).length;
+            return `<button type="button" class="day-pill ${state.roomDayFilter === d ? "active" : ""}" data-room-day="${d}">周${d}（${cnt}）</button>`;
+          }).join("")}
+        </div>
+      ` : "";
+
+      const daysToShow = state.roomDayFilter === "ALL"
+        ? activeDays
+        : activeDays.filter(d => d === state.roomDayFilter);
+
+      const groupsHtml = daysToShow.map(d => {
+        const dList = roomCourses.filter(c => c.weekday === d);
+        return `
+          <div class="day-group-block">
+            <div class="day-group-header">
+              ${WEEKDAY_NAMES[d]} <span>（${dList.length} 门课）</span>
+            </div>
+            <div class="course-list-wrap">
+              ${dList.map(renderCourseCardHtml).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        ${filterPillsHtml}
+        ${groupsHtml}
+        <button type="button" class="after-list-back" data-crumb-action="reset-room">← 返回换一间教室查看</button>
+      `;
+    }
+
+    /* ========== 我的课表（成果页）渲染 ========== */
+    function getConflictPairs(selected) {
+      const pairs = [];
+      const seen = new Set();
+      selected.forEach(c => {
+        const cfs = findConflicts(c, selected);
+        cfs.forEach(other => {
+          const key = [c.id, other.id].sort((a, b) => a - b).join("-");
+          if (!seen.has(key)) {
+            seen.add(key);
+            pairs.push([c, other]);
+          }
         });
-        weekPlan.appendChild(dayNode);
       });
+      return pairs;
     }
 
-    function buildResultText(selected = sortCourses(getSelectedCourses())) {
-      if (!selected.length) return "我的选课清单：\n暂未选择课程。";
-      const conflictPairs = new Map();
-      selected.forEach(course => {
-        const conflict = hasConflict(course, selected);
-        if (!conflict) return;
-        const key = [course.id, conflict.id].sort((a, b) => a - b).join("-");
-        if (!conflictPairs.has(key)) conflictPairs.set(key, `${course.name} 与 ${conflict.name} 时间冲突`);
+    function renderPlanView() {
+      const box = $("#planContent");
+      const selected = getSelectedCourses();
+
+      if (selected.length === 0) {
+        box.innerHTML = `
+          <div class="empty-plan-box">
+            <div style="font-size: 48px;">🌱</div>
+            <h3>您的课表还是空的</h3>
+            <p>返回首页，按时间、兴趣、老师或教室点选课程后，就会自动汇总到这里。</p>
+            <button type="button" class="primary-action-btn" id="btnEmptyGoPick">去挑选课程</button>
+          </div>
+        `;
+        $("#btnEmptyGoPick").addEventListener("click", goHome);
+        return;
+      }
+
+      const sum = totalTuition(selected);
+      const conflictPairs = getConflictPairs(selected);
+
+      const conflictAlertHtml = conflictPairs.length > 0 ? `
+        <div class="plan-conflict-alert">
+          ⚠ 时间重叠提醒：您当前选的课程中有 ${conflictPairs.length} 处上课时间冲突（已在下方红框标出），正式报名前请留意取舍：
+          <div style="margin-top:6px;font-weight:700;">
+            ${conflictPairs.map(([a, b]) => `· 周${a.weekday}：《${escapeHtml(a.title)}》与《${escapeHtml(b.title)}》`).join("<br/>")}
+          </div>
+        </div>
+      ` : "";
+
+      const activeDays = WEEKDAYS.filter(d => selected.some(c => c.weekday === d));
+      const groupedHtml = activeDays.map(d => {
+        const dayItems = selected.filter(c => c.weekday === d);
+        return `
+          <div class="day-group-block">
+            <div class="day-group-header">${WEEKDAY_NAMES[d]} <span>（${dayItems.length} 门）</span></div>
+            ${dayItems.map(c => {
+              const hasCf = findConflicts(c, selected).length > 0;
+              return `
+                <div class="plan-item-card ${hasCf ? "conflict-item" : ""}">
+                  <div>
+                    <div class="plan-item-time">周${escapeHtml(c.weekday)} ${escapeHtml(c.time)}</div>
+                    <div class="plan-item-name">
+                      ${escapeHtml(c.title)}
+                      ${c.badge ? `<span class="course-note-badge">${escapeHtml(c.badge)}</span>` : ""}
+                    </div>
+                    <div class="plan-item-meta">
+                      老师：${escapeHtml(c.teacher)} · 教室：${escapeHtml(c.classroom)}<br/>
+                      系别：${escapeHtml(c.department)} · 学费：<span class="plan-item-price">${c.tuition}元</span>
+                    </div>
+                    ${hasCf ? `<div style="color:var(--red);font-size:16px;font-weight:800;margin-top:4px;">⚠ 与同日其他已选课程时间重叠</div>` : ""}
+                  </div>
+                  <button type="button" class="plan-remove-btn" data-remove-plan="${c.id}">移除</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="plan-summary-hero">
+          <div class="plan-summary-top">
+            <h2 class="plan-summary-title">我的2027春季课表</h2>
+            <button type="button" class="plan-clear-btn" id="btnClearAllPlan">清空重选</button>
+          </div>
+          <div class="plan-total-numbers">共选 ${selected.length} 门课程 · 学费合计 ${sum} 元</div>
+          <div class="plan-start-note">🌱 2027年3月8日起上课 · 四川开放大学</div>
+        </div>
+
+        ${conflictAlertHtml}
+
+        ${groupedHtml}
+
+        <button type="button" class="continue-add-btn" id="btnContinuePick">＋ 继续添加其他课程</button>
+
+        <div class="save-actions-box">
+          <h3 class="save-box-title">保存或分享我的选课单</h3>
+          <button type="button" class="primary-action-btn" id="btnGeneratePoster">
+            <span>🖼 生成我的课表图片</span>
+          </button>
+          <button type="button" class="secondary-action-btn" id="btnCopyPlanText">
+            <span>📋 复制课表文字（粘贴到微信）</span>
+          </button>
+          <div class="screenshot-tip-box">
+            💡 <strong>保存小贴士：</strong><br/>
+            1. 点击<strong>「生成我的课表图片」</strong>后，长按图片即可存入手机相册或发给微信好友；<br/>
+            2. 您也可以直接用手机<strong>【截屏】</strong>保存本页；<br/>
+            3. 或点击<strong>「复制课表文字」</strong>，打开微信粘贴发送给自己或老师备忘。
+          </div>
+        </div>
+      `;
+
+      $("#btnClearAllPlan").addEventListener("click", () => {
+        if (confirm("确定要清空当前已选的全部课程吗？")) {
+          state.selectedIds.clear();
+          saveSelection();
+          render();
+          showToast("已清空我的课表");
+        }
       });
-      const conflictLines = [...conflictPairs.values()];
-      const lines = selected.map((course, index) => (
-        `${index + 1}. ${course.name}：周${course.weekday} ${course.time}，${course.classroom}，教师：${course.teacher}，学费：${tuitionText(course)}`
-      ));
+
+      $("#btnContinuePick").addEventListener("click", goHome);
+      $("#btnCopyPlanText").addEventListener("click", copyPlanToClipboard);
+      $("#btnGeneratePoster").addEventListener("click", openPosterModal);
+    }
+
+    /* ========== 复制文字版课表 ========== */
+    function buildPlanPlainText() {
+      const selected = getSelectedCourses();
+      if (!selected.length) return "【四川乐龄学院27春选课助手】暂未选择课程。";
+      const sum = totalTuition(selected);
+      const lines = selected.map((c, idx) =>
+        `${idx + 1}. 《${c.name}》\n   时间：周${c.weekday} ${c.time}\n   老师：${c.teacher} ｜ 教室：${c.classroom} ｜ 学费：${c.tuition}元`
+      );
+      const conflictPairs = getConflictPairs(selected);
+      const conflictNote = conflictPairs.length
+        ? `\n⚠ 时间重叠提醒：\n` + conflictPairs.map(([a, b]) => `· 周${a.weekday}《${a.title}》与《${b.title}》时间重叠`).join("\n")
+        : "";
+
       return [
-        "我的选课清单：",
+        "【四川乐龄学院27春选课助手 · 我的课表】",
+        "国家老年大学四川分部 · 2027年春季学期",
+        "------------------------",
         ...lines,
-        "",
-        `学费合计：${totalTuition(selected)}元`,
-        "",
-        conflictLines.length ? "时间提醒：\n" + conflictLines.join("\n") : "当前无时间冲突。"
-      ].join("\n");
+        "------------------------",
+        `已选共 ${selected.length} 门课程，学费合计：${sum} 元`,
+        conflictNote,
+        "开课时间：2027年3月8日起上课",
+        "报名咨询：028-87026060",
+        "上课地点：四川开放大学（特殊标注校区以教室为准）"
+      ].filter(Boolean).join("\n");
     }
 
-    function renderStartPage() {
-      $("#startPage").classList.toggle("hidden", state.page !== "start");
-      $("#workspace").classList.toggle("hidden", state.page === "start");
-      $("#wizardPanel").classList.toggle("hidden", state.page === "start" || state.page === "plan");
-      $("#planPanel").classList.toggle("hidden", state.page !== "plan");
-      document.querySelector(".summary").classList.add("hidden");
-      $("#nextPage").disabled = !state.entryMode;
-      document.querySelectorAll(".entry-option").forEach(button => {
-        const active = button.dataset.mode === state.entryMode;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-checked", String(active));
+    async function copyPlanToClipboard() {
+      const text = buildPlanPlainText();
+      let ok = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch (e) {
+          ok = false;
+        }
+      }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+      }
+      if (ok) {
+        showToast("✓ 已复制课表文字！可打开微信粘贴保存", 2800);
+      } else {
+        alert("复制未成功，请直接截屏保存或使用生成课表图片功能。");
+      }
+    }
+
+    /* ========== Canvas 绘制高清春季学院绿课表图片 ========== */
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const chars = Array.from(text);
+      const lines = [];
+      let current = "";
+      for (const ch of chars) {
+        const test = current + ch;
+        if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+          lines.push(current);
+          current = ch;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function generatePosterDataUrl() {
+      const selected = getSelectedCourses();
+      const W = 820;
+      const dpr = 2; // 输出 1640px 超清宽度，字体锐利且体积适中易保存
+      const padX = 36;
+      const cardW = W - padX * 2;
+
+      // 先用临时 context 测量每门课卡片高度（支持长课名自动折行，绝不重叠）
+      const measureCanvas = document.createElement("canvas");
+      const mctx = measureCanvas.getContext("2d");
+
+      const fontFamily = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+      const preparedCards = selected.map(c => {
+        mctx.font = `900 36px ${fontFamily}`;
+        const displayTitle = c.badge ? `${c.title}（${c.badge}）` : c.title;
+        const titleLines = wrapCanvasLines(mctx, displayTitle, cardW - 56);
+        mctx.font = `700 26px ${fontFamily}`;
+        const metaStr = `老师：${c.teacher}   ｜   教室：${c.classroom}`;
+        const metaLines = wrapCanvasLines(mctx, metaStr, cardW - 56);
+        const hasCf = findConflicts(c, selected).length > 0;
+        // 卡片内部排版高度计算（支持课名与教室信息自动多行）
+        const baseH = 116 + titleLines.length * 46 + metaLines.length * 36 + (hasCf ? 40 : 0);
+        return { course: c, titleLines, metaLines, hasCf, cardH: baseH };
       });
+
+      const headerH = 268;
+      const cardsTotalH = preparedCards.reduce((acc, item) => acc + item.cardH + 20, 0);
+      const summaryH = 112;
+      const footerH = 178;
+      const H = headerH + 28 + cardsTotalH + 10 + summaryH + footerH;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.textBaseline = "top";
+
+      // 1. 整体春宣暖绿底色
+      ctx.fillStyle = "#f2f8f1";
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. 顶部春季学院绿渐变横幅
+      const grad = ctx.createLinearGradient(0, 0, W, headerH);
+      grad.addColorStop(0, "#1e5630");
+      grad.addColorStop(0.6, "#2e7343");
+      grad.addColorStop(1, "#3f8c56");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, headerH);
+
+      // 右上角柔光春叶装饰圆
+      ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+      ctx.beginPath();
+      ctx.arc(W - 60, 48, 120, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(W - 150, 190, 75, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 顶部副标胶囊
+      drawRoundRect(ctx, padX, 34, 410, 42, 21);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.17)";
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 23px ${fontFamily}`;
+      ctx.fillText("国家老年大学四川分部 · 2027春季学期", padX + 18, 43);
+
+      // 主标题
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 46px ${fontFamily}`;
+      ctx.fillText("四川乐龄学院27春选课助手", padX, 98);
+
+      // 开课时间暖金胶囊
+      drawRoundRect(ctx, padX, 174, 370, 56, 14);
+      ctx.fillStyle = "#fef6d8";
+      ctx.fill();
+      ctx.fillStyle = "#5c3c06";
+      ctx.font = `900 27px ${fontFamily}`;
+      ctx.fillText("🌱 2027年3月8日起上课", padX + 20, 188);
+
+      // 右侧“我的课表”印章感角标
+      drawRoundRect(ctx, W - padX - 170, 174, 170, 56, 14);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.20)";
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 27px ${fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.fillText("我的选课单", W - padX - 85, 188);
+      ctx.textAlign = "left";
+
+      // 3. 逐张绘制已选课程卡片
+      let curY = headerH + 28;
+      preparedCards.forEach(item => {
+        const { course: c, titleLines, metaLines, hasCf, cardH } = item;
+
+        // 卡片投影与白底
+        ctx.save();
+        ctx.shadowColor = "rgba(25, 70, 38, 0.08)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 5;
+        drawRoundRect(ctx, padX, curY, cardW, cardH, 18);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.restore();
+
+        // 卡片描边
+        drawRoundRect(ctx, padX, curY, cardW, cardH, 18);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = hasCf ? "#e58e85" : "#cfe0d0";
+        ctx.stroke();
+
+        // 第一行：左侧星期绿徽章 + 上课时间 + 系别 + 右侧学费
+        drawRoundRect(ctx, padX + 26, curY + 24, 110, 48, 11);
+        ctx.fillStyle = "#2d6f41";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 27px ${fontFamily}`;
+        ctx.textAlign = "center";
+        ctx.fillText("周" + c.weekday, padX + 26 + 55, curY + 34);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#1f5630";
+        ctx.font = `900 31px ${fontFamily}`;
+        ctx.fillText(c.time, padX + 152, curY + 32);
+        const timeW = ctx.measureText(c.time).width;
+        ctx.fillStyle = "#5c7060";
+        ctx.font = `700 24px ${fontFamily}`;
+        ctx.fillText("· " + c.department, padX + 152 + timeW + 14, curY + 37);
+
+        // 右侧学费胶囊
+        const priceStr = `${c.tuition}元`;
+        ctx.font = `900 31px ${fontFamily}`;
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#c45614";
+        ctx.fillText(priceStr, W - padX - 28, curY + 32);
+        ctx.textAlign = "left";
+
+        // 第二行：课程名（支持多行）
+        ctx.fillStyle = "#152418";
+        ctx.font = `900 36px ${fontFamily}`;
+        let titleY = curY + 92;
+        titleLines.forEach(ln => {
+          ctx.fillText(ln, padX + 28, titleY);
+          titleY += 46;
+        });
+
+        // 第三行：老师 · 教室 · 系别（完整多行绘制，绝不截断）
+        let metaY = titleY + 8;
+        ctx.fillStyle = "#485d4c";
+        ctx.font = `700 26px ${fontFamily}`;
+        metaLines.forEach(ml => {
+          ctx.fillText(ml, padX + 28, metaY);
+          metaY += 36;
+        });
+
+        if (hasCf) {
+          ctx.fillStyle = "#c2392b";
+          ctx.font = `800 23px ${fontFamily}`;
+          ctx.fillText("⚠ 提醒：与同日其他已选课程时间有重叠", padX + 28, metaY + 4);
+        }
+
+        curY += cardH + 20;
+      });
+
+      // 4. 合计金额深绿横幅
+      const sum = totalTuition(selected);
+      curY += 6;
+      drawRoundRect(ctx, padX, curY, cardW, summaryH, 18);
+      ctx.fillStyle = "#1f5630";
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 35px ${fontFamily}`;
+      ctx.fillText(`共选 ${selected.length} 门课程`, padX + 32, curY + 36);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#fef6d8";
+      ctx.font = `900 37px ${fontFamily}`;
+      ctx.fillText(`学费合计：${sum} 元`, W - padX - 32, curY + 35);
+      ctx.textAlign = "left";
+
+      // 5. 页脚：开课日期、电话、地点
+      const footY = curY + summaryH + 26;
+      ctx.fillStyle = "#2d5437";
+      ctx.font = `800 25px ${fontFamily}`;
+      ctx.fillText("开课时间：2027年3月8日起上课", padX + 8, footY);
+      ctx.fillText("报名咨询：028-87026060", padX + 8, footY + 40);
+      ctx.fillStyle = "#526856";
+      ctx.font = `700 24px ${fontFamily}`;
+      ctx.fillText("上课地点：四川开放大学（川博校区课程在四川博物院校区上课）", padX + 8, footY + 80);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function openPosterModal() {
+      const selected = getSelectedCourses();
+      if (!selected.length) return;
+      try {
+        const dataUrl = generatePosterDataUrl();
+        $("#posterPreviewImg").src = dataUrl;
+        $("#posterModal").classList.remove("hidden");
+      } catch (e) {
+        alert("生成课表图片失败，您可以直接截屏本页保存。");
+      }
+    }
+
+    function downloadPosterImage() {
+      const src = $("#posterPreviewImg").src;
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = "四川乐龄学院27春_我的课表.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("已触发保存；若在微信内请直接长按图片保存", 3000);
+    }
+
+    /* ========== 底部悬浮栏与顶栏总控渲染 ========== */
+    function renderFloatingBar() {
+      const wrap = $("#floatingBarWrap");
+      // 在成果页隐藏底部悬浮跳转条，避免遮挡保存按钮
+      if (state.view === "plan") {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+
+      const selected = getSelectedCourses();
+      const bar = $("#floatingBar");
+      const titleEl = $("#floatingTitle");
+      const subEl = $("#floatingSub");
+      const btnEl = $("#floatingBtnTxt");
+
+      if (selected.length === 0) {
+        bar.classList.add("is-empty");
+        titleEl.textContent = "我的课表（暂未选课）";
+        subEl.textContent = "点选课程加入后，可生成课表图片";
+        btnEl.textContent = "查看课表 ›";
+      } else {
+        const sum = totalTuition(selected);
+        const cfCount = getConflictPairs(selected).length;
+        bar.classList.remove("is-empty");
+        titleEl.textContent = `我的课表：已选 ${selected.length} 门 · ${sum} 元`;
+        subEl.textContent = cfCount > 0
+          ? `⚠ 含 ${cfCount} 处时间冲突，点击查看详情`
+          : "点击可查看明细、复制或生成课表图片";
+        btnEl.textContent = "查看课表 ›";
+      }
     }
 
     function render() {
-      renderStartPage();
-      if (state.page !== "start") renderWizard();
-      renderPlan();
-      $("#visibleCount").textContent = state.page === "start" ? courses.length : visibleCountForRoute();
+      const hero = $("#heroHeader");
+      const heroSub = $("#heroSub");
+      const heroPill = $("#heroStartPill");
+
+      $("#homeView").classList.toggle("hidden", state.view !== "home");
+      $("#pickerView").classList.toggle("hidden", state.view !== "picker");
+      $("#planView").classList.toggle("hidden", state.view !== "plan");
+
+      if (state.view === "home") {
+        hero.classList.remove("compact");
+        heroSub.classList.remove("hidden");
+        heroPill.classList.remove("hidden");
+      } else {
+        hero.classList.add("compact");
+        heroSub.classList.add("hidden");
+        heroPill.classList.add("hidden");
+      }
+
+      if (state.view === "picker") {
+        if (state.mode === "time") renderTimeMode();
+        else if (state.mode === "interest") renderInterestMode();
+        else if (state.mode === "teacher") renderTeacherMode();
+        else if (state.mode === "room") renderRoomMode();
+      } else if (state.view === "plan") {
+        renderPlanView();
+      }
+
+      renderFloatingBar();
     }
 
-    document.querySelectorAll(".entry-option").forEach(button => {
-      button.addEventListener("click", () => {
-        state.entryMode = button.dataset.mode;
-        renderStartPage();
-      });
-    });
-
-    $("#nextPage").addEventListener("click", () => {
-      if (!state.entryMode) return;
-      resetRoute(state.entryMode);
-      state.page = "wizard";
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    function visibleCountForRoute() {
-      if (state.page === "plan") return getSelectedCourses().length;
-      if (state.entryMode === "time" && state.routeStep === 1) return timeFilteredCourses().length;
-      if (state.entryMode === "interest" && state.routeStep === 2) return interestFilteredCourses().length;
-      if (state.entryMode === "teacher" && state.routeStep === 2) return teacherFilteredCourses().length;
-      return courses.length;
-    }
-
-    function goBack() {
-      if (state.page === "plan") {
-        state.page = "wizard";
-        render();
+    /* ========== 全局事件委托（极简可靠） ========== */
+    document.addEventListener("click", e => {
+      const entryBtn = e.target.closest("[data-entry]");
+      if (entryBtn) {
+        enterMode(entryBtn.dataset.entry);
         return;
       }
 
-      if (state.routeStep > 0) {
-        state.routeStep -= 1;
-        state.chosenCourseId = null;
-        if (state.entryMode === "interest" && state.routeStep < 1) state.interest = "";
-        if (state.entryMode === "teacher" && state.routeStep < 1) state.teacher = "";
-        render();
-        return;
-      }
-
-      state.page = "start";
-      render();
-    }
-
-    function goNext() {
-      if (state.page === "plan") {
-        state.page = "start";
-        resetRoute("");
+      const dayBtn = e.target.closest("[data-pick-day]");
+      if (dayBtn) {
+        state.day = dayBtn.dataset.pickDay;
+        state.period = "";
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
-      if (state.entryMode === "time") {
-        if (state.routeStep === 0 && state.timeDay && state.timePeriod) {
-          state.routeStep = 1;
-          state.chosenCourseId = null;
-          render();
-          return;
-        }
-        if (state.routeStep === 1 && state.chosenCourseId) addChosenCourseToPlan();
+      const periodBtn = e.target.closest("[data-pick-period]");
+      if (periodBtn && !periodBtn.disabled) {
+        state.period = periodBtn.dataset.pickPeriod;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
-      if (state.entryMode === "interest") {
-        if (state.routeStep === 0 && state.department) {
-          state.routeStep = 1;
-          state.interest = "";
-          state.chosenCourseId = null;
-          render();
-          return;
-        }
-        if (state.routeStep === 1 && state.interest) {
-          state.routeStep = 2;
-          state.chosenCourseId = null;
-          render();
-          return;
-        }
-        if (state.routeStep === 2 && state.chosenCourseId) addChosenCourseToPlan();
+      const deptBtn = e.target.closest("[data-pick-dept]");
+      if (deptBtn) {
+        state.department = deptBtn.dataset.pickDept;
+        state.interest = "";
+        state.teacher = "";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
-      if (state.entryMode === "teacher") {
-        if (state.routeStep === 0 && state.department) {
-          state.routeStep = 1;
-          state.teacher = "";
-          state.chosenCourseId = null;
-          render();
-          return;
-        }
-        if (state.routeStep === 1 && state.teacher) {
-          state.routeStep = 2;
-          state.chosenCourseId = null;
-          render();
-          return;
-        }
-        if (state.routeStep === 2 && state.chosenCourseId) addChosenCourseToPlan();
+      const intrBtn = e.target.closest("[data-pick-interest]");
+      if (intrBtn) {
+        state.interest = intrBtn.dataset.pickInterest;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
       }
-    }
 
-    $("#clearPlan").addEventListener("click", () => {
-      state.selected.clear();
-      render();
+      const teaBtn = e.target.closest("[data-pick-teacher]");
+      if (teaBtn) {
+        state.teacher = teaBtn.dataset.pickTeacher;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const roomBtn = e.target.closest("[data-pick-room]");
+      if (roomBtn) {
+        state.room = roomBtn.dataset.pickRoom;
+        state.roomDayFilter = "ALL";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const roomDayBtn = e.target.closest("[data-room-day]");
+      if (roomDayBtn) {
+        state.roomDayFilter = roomDayBtn.dataset.roomDay;
+        render();
+        return;
+      }
+
+      const crumbBtn = e.target.closest("[data-crumb-action]");
+      if (crumbBtn) {
+        const act = crumbBtn.dataset.crumbAction;
+        if (act === "reset-day") { state.day = ""; state.period = ""; }
+        else if (act === "reset-period") { state.period = ""; }
+        else if (act === "reset-dept") { state.department = ""; state.interest = ""; state.teacher = ""; }
+        else if (act === "reset-interest") { state.interest = ""; }
+        else if (act === "reset-teacher") { state.teacher = ""; }
+        else if (act === "reset-room") { state.room = ""; state.roomDayFilter = "ALL"; }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const toggleBtn = e.target.closest("[data-toggle-course]");
+      if (toggleBtn) {
+        handleToggleCourse(Number(toggleBtn.dataset.toggleCourse));
+        return;
+      }
+
+      const removePlanBtn = e.target.closest("[data-remove-plan]");
+      if (removePlanBtn) {
+        const id = Number(removePlanBtn.dataset.removePlan);
+        const c = COURSES.find(item => item.id === id);
+        state.selectedIds.delete(id);
+        saveSelection();
+        render();
+        if (c) showToast(`已移除《${c.title}》`);
+        return;
+      }
     });
 
-    $("#backHomeFromPlan").addEventListener("click", () => {
-      state.page = "start";
-      resetRoute("");
+    $("#btnStepBack").addEventListener("click", stepBack);
+    $("#btnGoHome").addEventListener("click", goHome);
+    $("#btnBackFromPlan").addEventListener("click", () => {
+      state.view = state.lastNonPlanView || "home";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+    $("#btnHomeFromPlan").addEventListener("click", goHome);
+    $("#floatingBar").addEventListener("click", goPlan);
 
-    $("#copyResult").addEventListener("click", async () => {
-      const text = buildResultText();
-      try {
-        await navigator.clipboard.writeText(text);
-        $("#copyResult").textContent = "已复制";
-        setTimeout(() => { $("#copyResult").textContent = "复制文字"; }, 1200);
-      } catch (error) {
-        $("#copyResult").textContent = "请手动复制";
-        setTimeout(() => { $("#copyResult").textContent = "复制文字"; }, 1400);
-      }
+    // 冲突弹窗按钮
+    $("#btnConflictCancel").addEventListener("click", closeConflictModal);
+    $("#btnConflictReplace").addEventListener("click", () => {
+      const newId = state.pendingConflictCourseId;
+      if (!newId) return;
+      state.pendingConflictWithIds.forEach(oldId => state.selectedIds.delete(oldId));
+      state.selectedIds.add(newId);
+      saveSelection();
+      const c = COURSES.find(item => item.id === newId);
+      closeConflictModal();
+      render();
+      if (c) showToast(`✓ 已替换为《${c.title}》`);
+    });
+    $("#btnConflictKeepBoth").addEventListener("click", () => {
+      const newId = state.pendingConflictCourseId;
+      if (!newId) return;
+      state.selectedIds.add(newId);
+      saveSelection();
+      const c = COURSES.find(item => item.id === newId);
+      closeConflictModal();
+      render();
+      if (c) showToast(`已同时保留《${c.title}》，请在课表中留意冲突`);
     });
 
+    // 海报弹窗按钮
+    $("#btnDownloadPoster").addEventListener("click", downloadPosterImage);
+    $("#btnCopyFromModal").addEventListener("click", copyPlanToClipboard);
+    $("#btnClosePoster").addEventListener("click", () => {
+      $("#posterModal").classList.add("hidden");
+    });
+    $("#posterModal").addEventListener("click", e => {
+      if (e.target === $("#posterModal")) $("#posterModal").classList.add("hidden");
+    });
+    $("#conflictModal").addEventListener("click", e => {
+      if (e.target === $("#conflictModal")) closeConflictModal();
+    });
+
+    // 初始化启动
+    loadSavedSelection();
     render();
   </script>
 </body>
