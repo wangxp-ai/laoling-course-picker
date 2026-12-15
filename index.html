@@ -696,19 +696,9 @@
       font-weight: 800;
     }
 
-    .plan-conflict-strip {
-      background: var(--red-bg);
-      border-bottom: 1px solid var(--red-line);
-      color: var(--red);
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
     /* 上下拉通的星期与课程行（同一张整版白纸内无缝贯通） */
     .plan-sheet-body {
-      padding: 4px 18px 8px;
+      padding: 4px 16px 12px;
     }
 
     .plan-day-section {
@@ -727,6 +717,7 @@
       font-weight: 700;
       color: var(--accent-deep);
       margin-bottom: 6px;
+      padding: 0 2px;
     }
 
     .plan-day-tag::before {
@@ -738,7 +729,7 @@
     }
 
     .plan-row {
-      padding: 9px 0;
+      padding: 9px 2px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
@@ -747,6 +738,20 @@
 
     .plan-row + .plan-row {
       border-top: 1px dashed #eff1ee;
+    }
+
+    /* 冲突课程直接用醒目红框单独框选标亮 */
+    .plan-row.is-conflict,
+    .plan-row + .plan-row.is-conflict {
+      margin: 6px 0;
+      padding: 10px 12px;
+      border: 1.5px solid #e03e31;
+      border-radius: 11px;
+      background: #fff7f6;
+    }
+
+    .plan-row.is-conflict + .plan-row:not(.is-conflict) {
+      border-top: 0;
     }
 
     .plan-row-name {
@@ -3206,13 +3211,6 @@
       }
 
       const sum = totalTuition(selected);
-      const conflictPairs = getConflictPairs(selected);
-
-      const conflictStripHtml = conflictPairs.length > 0 ? `
-        <div class="plan-conflict-strip">
-          时间冲突提醒：${conflictPairs.map(([a, b]) => `周${a.weekday}《${escapeHtml(a.title)}》与《${escapeHtml(b.title)}》重叠`).join("；")}
-        </div>
-      ` : "";
 
       const activeDays = WEEKDAYS.filter(d => selected.some(c => c.weekday === d));
       const sectionsHtml = activeDays.map(d => {
@@ -3223,7 +3221,7 @@
             ${dayItems.map(c => {
               const hasCf = findConflicts(c, selected).length > 0;
               return `
-                <div class="plan-row">
+                <div class="plan-row ${hasCf ? "is-conflict" : ""}">
                   <div>
                     <div class="plan-row-name">
                       ${escapeHtml(c.title)}
@@ -3253,7 +3251,6 @@
               已选 <span class="num-highlight">${selected.length}</span> 门课 · 合计 <span class="num-highlight">${sum}</span> 元
             </div>
           </div>
-          ${conflictStripHtml}
           <div class="plan-sheet-body">
             ${sectionsHtml}
           </div>
