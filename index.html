@@ -178,22 +178,22 @@
       align-items: center;
       gap: 8px;
       background: var(--paper);
-      border: 1.5px solid #d7e2da;
-      border-radius: 14px;
+      border: 2px solid #2b9855;
+      border-radius: 13px;
       padding: 0 10px 0 13px;
       height: 48px;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 4px 14px rgba(36, 145, 78, 0.10);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .search-input-shell:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 3px 14px rgba(43, 152, 85, 0.12);
+      border-color: #1d7e42;
+      box-shadow: 0 4px 16px rgba(36, 145, 78, 0.18);
     }
 
     .search-icon {
       flex-shrink: 0;
-      color: #969e9a;
+      color: #2b9855;
       display: grid;
       place-items: center;
     }
@@ -295,9 +295,20 @@
 
     .welcome-tip h2 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 19.5px;
+      font-weight: 800;
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-tip h2::before {
+      content: "";
+      width: 4.5px;
+      height: 18px;
+      border-radius: 3px;
+      background: #f5a623;
     }
 
     .entry-grid {
@@ -348,8 +359,8 @@
 
     .entry-card-arrow {
       font-size: 22px;
-      color: var(--gray-light);
-      font-weight: 400;
+      color: #38a160;
+      font-weight: 500;
       line-height: 1;
     }
 
@@ -372,10 +383,21 @@
     }
 
     .campus-info-title {
-      font-size: 17.5px;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-deep);
       margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .campus-info-title::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: #f5a623;
     }
 
     .campus-info-list {
