@@ -994,10 +994,15 @@
 
     .clean-shot-hint {
       display: none;
-      margin-top: 12px;
+      margin-top: 16px;
       text-align: center;
-      font-size: 15px;
+      font-size: 18px;
+      line-height: 1.65;
       color: var(--gray);
+    }
+
+    .clean-shot-hint p {
+      margin: 0;
     }
 
     .is-clean-shot .clean-shot-hint {
@@ -3503,7 +3508,10 @@
           </div>
         </div>
 
-        <div class="clean-shot-hint">请直接用手机【截屏】保存当前课表（轻触屏幕恢复操作）</div>
+        <div class="clean-shot-hint">
+          <p>直接用手机截屏保存当前课表</p>
+          <p>轻触屏幕恢复上一级界面</p>
+        </div>
 
         <div class="plan-bottom-actions">
           <div class="plan-action-grid">
@@ -3534,7 +3542,6 @@
         state.cleanShot = true;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast("已切换为整版纯净课表，请直接用手机截屏保存", 2800);
       });
 
       $("#btnShareCompanion").addEventListener("click", e => {
