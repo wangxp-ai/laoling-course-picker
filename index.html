@@ -698,17 +698,25 @@
     .course-note-badge {
       display: inline-block;
       background: #f2f3f1;
-      color: #6f7572;
+      color: #686e6b;
       padding: 1px 7px;
       border-radius: 5px;
       font-size: 13.5px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.3;
     }
 
-    .course-note-badge.is-campus-green {
-      background: var(--accent-soft);
-      color: var(--accent-deep);
+    /* 零基础友好：新班标为清新嫩绿 */
+    .course-note-badge.badge-new {
+      background: #e5f7ec;
+      color: #1b7f43;
+      font-weight: 600;
+    }
+
+    /* 门槛避坑：考核班标为温和琥珀棕 */
+    .course-note-badge.badge-exam {
+      background: #fff2db;
+      color: #9c5708;
       font-weight: 600;
     }
 
@@ -956,15 +964,32 @@
       box-shadow: 0 4px 14px rgba(235, 165, 15, 0.20);
     }
 
-    .continue-add-btn {
+    .transition-hint {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: #a66112;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .btn-share-friend {
       width: 100%;
-      min-height: 44px;
-      border-radius: 12px;
+      min-height: 46px;
+      border-radius: 13px;
       background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--ink);
+      border: 1.5px solid var(--accent-border);
+      color: var(--accent-deep);
       font-size: 16.5px;
-      font-weight: 600;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-share-friend:active {
+      background: var(--accent-soft);
     }
 
     /* 纯净截屏状态下隐藏编辑与操作控件，让整版课表一尘不染 */
@@ -1246,7 +1271,7 @@
             <ul class="campus-info-list">
               <li>开课时间：2027年3月8日起上课</li>
               <li>报名咨询：028-87026060</li>
-              <li>上课地点：四川开放大学</li>
+              <li>上课地点：四川开放大学（中医学院斜对面）</li>
             </ul>
           </div>
         </div>
@@ -1292,6 +1317,19 @@
         <button type="button" class="modal-btn safe" id="btnConflictCancel">先不加这门课</button>
         <button type="button" class="modal-btn replace" id="btnConflictReplace">替换旧课，改选这门课</button>
         <button type="button" class="modal-btn keep-both" id="btnConflictKeepBoth">两门都先留着对比</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 约伴同报：收到好友分享课单弹窗 -->
+  <div class="modal-backdrop hidden" id="sharedPlanModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="modal-title" style="color:var(--accent-deep);">收到好友分享的选课单</h3>
+      <div class="modal-body-text" id="sharedPlanModalBody"></div>
+      <div class="modal-btn-stack">
+        <button type="button" class="modal-btn safe" id="btnSharedReplace">查看并采用这份课单</button>
+        <button type="button" class="modal-btn replace" id="btnSharedMerge">合并加入我现有的课表</button>
+        <button type="button" class="modal-btn keep-both" id="btnSharedIgnore">保留我原来的课表</button>
       </div>
     </div>
   </div>
@@ -1768,7 +1806,7 @@
     "time": "15:10-16:40",
     "tuition": 500,
     "classroom": "多功能教室",
-    "interest": "声乐演唱"
+    "interest": "成品舞·精品班"
   },
   {
     "id": 37,
@@ -2093,7 +2131,7 @@
     "time": "13:30-15:00",
     "tuition": 600,
     "classroom": "东二会议室",
-    "interest": "红歌与金曲"
+    "interest": "合唱"
   },
   {
     "id": 62,
@@ -2405,7 +2443,7 @@
     "time": "10:40-12:10",
     "tuition": 260,
     "classroom": "多功能教室",
-    "interest": "营养健康"
+    "interest": "AI通识与智慧生活"
   },
   {
     "id": 86,
@@ -2795,6 +2833,40 @@
       return [...new Set(arr.filter(Boolean))];
     }
 
+    function getBadgeClass(badge) {
+      if (!badge) return "course-note-badge";
+      if (badge.indexOf("新班") !== -1) return "course-note-badge badge-new";
+      if (badge.indexOf("考核") !== -1) return "course-note-badge badge-exam";
+      return "course-note-badge";
+    }
+
+    function isChuanboRoom(room) {
+      return room.indexOf("川博") !== -1 || room.indexOf("博物院") !== -1;
+    }
+
+    /* 检测同日相邻两门不冲突课程是否存在“10分钟急促换教室”或“跨川博校区与本部” */
+    function getTransitionNote(dayItems, idx) {
+      if (idx <= 0) return "";
+      const prev = dayItems[idx - 1];
+      const curr = dayItems[idx];
+      const rPrev = getCourseRange(prev);
+      const rCurr = getCourseRange(curr);
+      // 若本身已时间重叠，交由红框冲突展示，不重复提示换教室
+      if (rangesOverlap(rPrev, rCurr)) return "";
+
+      const prevCb = isChuanboRoom(prev.classroom);
+      const currCb = isChuanboRoom(curr.classroom);
+      if (prevCb !== currCb) {
+        return `留意：与上一节《${prev.title}》分处川博校区与校本部，请预留路上时间`;
+      }
+
+      const gap = rCurr.start - rPrev.end;
+      if (gap >= 0 && gap <= 20 && prev.classroom !== curr.classroom) {
+        return `留意：距上一节下课仅 ${gap} 分钟，需从${prev.classroom}换至${curr.classroom}`;
+      }
+      return "";
+    }
+
     function totalTuition(list) {
       return list.reduce((sum, c) => sum + (Number(c.tuition) || 0), 0);
     }
@@ -2972,7 +3044,7 @@
             <div class="course-info-col">
               <div class="course-line-1">
                 <h3 class="course-title">${escapeHtml(course.title)}</h3>
-                ${(course.badge && !(isChuanbo && !opts.hideRoom)) ? `<span class="course-note-badge">${escapeHtml(course.badge)}</span>` : ""}
+                ${(course.badge && !(isChuanbo && !opts.hideRoom)) ? `<span class="${getBadgeClass(course.badge)}">${escapeHtml(course.badge)}</span>` : ""}
               </div>
               <div class="course-line-2">${grayMetaLine}</div>
             </div>
@@ -3396,23 +3468,24 @@
         return `
           <div class="plan-day-section">
             <div class="plan-day-tag">${WEEKDAY_NAMES[d]}</div>
-            ${dayItems.map(c => {
+            ${dayItems.map((c, idx) => {
               const hasCf = findConflicts(c, selected).length > 0;
-              const isCb = c.classroom.indexOf("川博") !== -1 || c.classroom.indexOf("博物院") !== -1;
+              const isCb = isChuanboRoom(c.classroom);
               const roomHtml = isCb
                 ? `<span class="campus-green-txt">${escapeHtml(c.classroom)}</span>`
                 : escapeHtml(c.classroom);
+              const transNote = getTransitionNote(dayItems, idx);
               return `
                 <div class="plan-row ${hasCf ? "is-conflict" : ""}">
                   <div>
                     <div class="plan-row-name">
                       ${escapeHtml(c.title)}
-                      ${(c.badge && !isCb) ? `<span class="course-note-badge">${escapeHtml(c.badge)}</span>` : ""}
+                      ${(c.badge && !isCb) ? `<span class="${getBadgeClass(c.badge)}">${escapeHtml(c.badge)}</span>` : ""}
                     </div>
                     <div class="plan-row-meta">
                       ${escapeHtml(c.time)} · ${escapeHtml(c.teacher)} · ${roomHtml} · ${c.tuition}元
                     </div>
-
+                    ${transNote ? `<div class="transition-hint">${escapeHtml(transNote)}</div>` : ""}
                   </div>
                   <button type="button" class="plan-remove-btn" data-remove-plan="${c.id}">移除</button>
                 </div>
@@ -3445,7 +3518,7 @@
             <button type="button" class="btn-screenshot-mode" id="btnScreenshotSave">截屏留存</button>
             <button type="button" class="btn-copy-text" id="btnCopyPlanText">复制课表文字</button>
           </div>
-
+          <button type="button" class="btn-share-friend" id="btnShareCompanion">约伴同报：复制课单链接发给好友</button>
         </div>
       `;
 
@@ -3470,6 +3543,11 @@
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
         showToast("已切换为整版纯净课表，请直接用手机截屏保存", 2800);
+      });
+
+      $("#btnShareCompanion").addEventListener("click", e => {
+        e.stopPropagation();
+        shareCompanionLink();
       });
     }
 
@@ -3525,6 +3603,100 @@
       } else {
         alert("复制未成功，请直接用手机截屏留存。");
       }
+    }
+
+    /* ========== 约伴同报：生成与识别分享课单链接 ========== */
+    let pendingSharedIds = [];
+
+    function buildCompanionShareUrl() {
+      const ids = getSelectedCourses().map(c => c.id).join(",");
+      const base = window.location.origin && window.location.origin !== "null"
+        ? (window.location.origin + window.location.pathname)
+        : window.location.href.split("?")[0];
+      return `${base}?plan=${ids}`;
+    }
+
+    async function shareCompanionLink() {
+      const selected = getSelectedCourses();
+      if (!selected.length) return;
+      const url = buildCompanionShareUrl();
+      const names = selected.slice(0, 3).map(c => `《${c.title}》`).join("、") + (selected.length > 3 ? "等" : "");
+      const shareText = `我选了四川乐龄学院2027春季班的 ${selected.length} 门课（${names}），点开链接就能直接看我的课单，也可以改成你自己的课表：\n${url}`;
+
+      let ok = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          ok = true;
+        } catch (e) { ok = false; }
+      }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = shareText;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      if (ok) {
+        showToast("已复制同报链接，去微信粘贴发给好友即可", 2800);
+      } else {
+        alert("请复制此链接发给好友：\n" + url);
+      }
+    }
+
+    function clearPlanQueryFromUrl() {
+      try {
+        const u = new URL(window.location.href);
+        if (u.searchParams.has("plan")) {
+          u.searchParams.delete("plan");
+          window.history.replaceState({}, "", u.pathname + (u.search || "") + (u.hash || ""));
+        }
+      } catch (e) {}
+    }
+
+    function checkIncomingSharedPlan() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get("plan");
+        if (!raw) return;
+        const validSet = new Set(COURSES.map(c => c.id));
+        const incoming = [...new Set(
+          raw.split(",")
+            .map(s => Number(s.trim()))
+            .filter(n => Number.isInteger(n) && validSet.has(n))
+        )];
+        if (!incoming.length) return;
+
+        // 若当前课表本就与分享课单完全一致，或本机尚未选课：直接打开课表页展示
+        const currentArr = [...state.selectedIds].sort((a,b) => a-b);
+        const incomingSorted = [...incoming].sort((a,b) => a-b);
+        const isSame = currentArr.length === incomingSorted.length && currentArr.every((v, i) => v === incomingSorted[i]);
+
+        if (state.selectedIds.size === 0 || isSame) {
+          incoming.forEach(id => state.selectedIds.add(id));
+          saveSelection();
+          clearPlanQueryFromUrl();
+          state.view = "plan";
+          if (!isSame) {
+            setTimeout(() => showToast(`已打开好友分享的 ${incoming.length} 门课单`, 2600), 120);
+          }
+          return;
+        }
+
+        // 本机已有其它选课：弹窗询问替换、合并或保留原课表
+        pendingSharedIds = incoming;
+        const sharedCourses = sortCourses(COURSES.filter(c => incoming.includes(c.id)));
+        const listHtml = sharedCourses.map(c => `· 《${escapeHtml(c.title)}》（周${c.weekday} ${c.time}）`).join("<br/>");
+        $("#sharedPlanModalBody").innerHTML = `
+          <div>好友给您分享了 <strong>${incoming.length} 门</strong>课程：</div>
+          <div class="modal-highlight-box" style="font-size:15.5px;line-height:1.5;">${listHtml}</div>
+          <div style="font-size:15.5px;color:var(--gray);">您手机里原先已选有 ${state.selectedIds.size} 门课，希望如何处理？</div>
+        `;
+        $("#sharedPlanModal").classList.remove("hidden");
+      } catch (e) {}
     }
 
     /* ========== 底部明朗暖阳黄悬浮栏 ========== */
@@ -3806,7 +3978,33 @@
       render();
     });
 
+    $("#btnSharedReplace").addEventListener("click", () => {
+      state.selectedIds = new Set(pendingSharedIds);
+      saveSelection();
+      clearPlanQueryFromUrl();
+      $("#sharedPlanModal").classList.add("hidden");
+      state.view = "plan";
+      render();
+      showToast("已采用好友分享的课单");
+    });
+
+    $("#btnSharedMerge").addEventListener("click", () => {
+      pendingSharedIds.forEach(id => state.selectedIds.add(id));
+      saveSelection();
+      clearPlanQueryFromUrl();
+      $("#sharedPlanModal").classList.add("hidden");
+      state.view = "plan";
+      render();
+      showToast("已将好友课程合并进我的课表");
+    });
+
+    $("#btnSharedIgnore").addEventListener("click", () => {
+      clearPlanQueryFromUrl();
+      $("#sharedPlanModal").classList.add("hidden");
+    });
+
     loadSavedSelection();
+    checkIncomingSharedPlan();
     render();
   </script>
 </body>
