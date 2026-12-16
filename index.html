@@ -95,7 +95,7 @@
       overflow: hidden;
       background: linear-gradient(135deg, var(--spring-1) 0%, #34a55d 52%, var(--spring-2) 100%);
       color: #ffffff;
-      padding: 21px 18px 19px;
+      padding: 19px 18px 17px;
       border-radius: 0 0 22px 22px;
       text-align: center;
       box-shadow: 0 6px 20px rgba(36, 145, 78, 0.20);
@@ -149,25 +149,9 @@
     }
 
     .hero-tips-stack {
-      margin-top: 12px;
+      margin-top: 10px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-oval-tip {
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      padding: 5px 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      color: #ffffff;
-      font-size: 15.5px;
-      font-weight: 500;
-      line-height: 1.3;
     }
 
     .hero-notice-block {
@@ -181,6 +165,104 @@
       font-size: 14.5px;
       font-weight: 600;
       line-height: 1.3;
+    }
+
+    /* 首页模糊搜索框 */
+    .search-box-wrap {
+      margin-bottom: 13px;
+      flex-shrink: 0;
+    }
+
+    .search-input-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+      border: 1.5px solid #d7e2da;
+      border-radius: 14px;
+      padding: 0 10px 0 13px;
+      height: 48px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input-shell:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 3px 14px rgba(43, 152, 85, 0.12);
+    }
+
+    .search-icon {
+      flex-shrink: 0;
+      color: #969e9a;
+      display: grid;
+      place-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      font-size: 17px;
+      color: var(--ink);
+      height: 100%;
+      padding: 0;
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      display: none;
+    }
+
+    .search-input::placeholder {
+      color: #959c98;
+      font-weight: 400;
+    }
+
+    .search-clear-btn {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #eff1ef;
+      color: #555c58;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .search-clear-btn:active {
+      background: #e1e5e2;
+    }
+
+    .home-default-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .search-result-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 3px 9px;
+      font-size: 14.5px;
+      color: var(--gray);
+    }
+
+    .search-empty-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 16px;
+      box-shadow: var(--shadow-card);
     }
 
     .main-wrap {
@@ -224,20 +306,20 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
       gap: 13px;
-      min-height: 290px;
+      min-height: 256px;
     }
 
     .entry-card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 22px 17px;
       text-align: left;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 10px;
-      min-height: 140px;
+      min-height: 122px;
+      padding: 18px 16px;
       box-shadow: var(--shadow-card);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
@@ -1070,17 +1152,38 @@
       <h1 class="hero-school">四川乐龄学院</h1>
       <div class="hero-subtitle-main">2027春季学期选课小助手</div>
       <div class="hero-tips-stack" id="heroOvalTip">
-        <div class="hero-oval-tip">不用打字，点选下方入口即可轻松选课</div>
         <div class="hero-notice-block">仅用于帮助选课，没有报名功能</div>
       </div>
     </header>
 
     <main class="main-wrap">
-      <!-- ==================== 首页：满屏饱满四宫格 + 上课与报名咨询 ==================== -->
+      <!-- ==================== 首页：模糊搜索框 + 满屏四宫格 + 上课与报名咨询 ==================== -->
       <section id="homeView">
-        <div class="welcome-tip">
-          <h2>请选择选课方式</h2>
+        <div class="search-box-wrap">
+          <div class="search-input-shell">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+            </span>
+            <input
+              type="text"
+              inputmode="search"
+              id="homeSearchInput"
+              class="search-input"
+              placeholder="搜索课程或老师，如形体、旅游、夏雪"
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <button type="button" class="search-clear-btn hidden" id="btnClearSearch">清空</button>
+          </div>
         </div>
+
+        <div class="home-default-body" id="homeDefaultBody">
+          <div class="welcome-tip">
+            <h2>请选择选课方式</h2>
+          </div>
 
         <div class="entry-grid">
           <button type="button" class="entry-card" data-entry="time">
@@ -1116,14 +1219,17 @@
           </button>
         </div>
 
-        <div class="campus-info-card">
-          <div class="campus-info-title">上课与报名咨询</div>
-          <ul class="campus-info-list">
-            <li>开课时间：2027年3月8日起上课</li>
-            <li>报名咨询：028-87026060</li>
-            <li>上课地点：四川开放大学</li>
-          </ul>
+          <div class="campus-info-card">
+            <div class="campus-info-title">上课与报名咨询</div>
+            <ul class="campus-info-list">
+              <li>开课时间：2027年3月8日起上课</li>
+              <li>报名咨询：028-87026060</li>
+              <li>上课地点：四川开放大学</li>
+            </ul>
+          </div>
         </div>
+
+        <div id="homeSearchResults" class="hidden"></div>
       </section>
 
       <!-- ==================== 选课操作视图 ==================== -->
@@ -2578,6 +2684,7 @@
       teacher: "",
       room: "",
       roomDayFilter: "ALL",
+      searchQuery: "",
       cleanShot: false,
       selectedIds: new Set(),
       pendingConflictCourseId: null,
@@ -2691,6 +2798,9 @@
       state.cleanShot = false;
       state.view = "home";
       state.lastNonPlanView = "home";
+      state.searchQuery = "";
+      const inp = $("#homeSearchInput");
+      if (inp) inp.value = "";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3424,12 +3534,63 @@
       }
     }
 
+    function matchCoursesByQuery(rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      if (!q) return [];
+      const tokens = q.split(/[\s,，、·]+/).filter(Boolean);
+      if (!tokens.length) return [];
+      return sortCourses(COURSES.filter(c => {
+        const hay = [
+          c.name, c.title, c.badge, c.teacher,
+          c.department, c.interest, c.classroom,
+          "周" + c.weekday, "星期" + c.weekday, c.time
+        ].join(" ").toLowerCase();
+        return tokens.every(tk => hay.indexOf(tk) !== -1);
+      }));
+    }
+
+    function renderHomeSearchArea() {
+      const q = state.searchQuery.trim();
+      const isSearching = q.length > 0;
+      $("#btnClearSearch").classList.toggle("hidden", !isSearching);
+      $("#homeDefaultBody").classList.toggle("hidden", isSearching);
+      const resBox = $("#homeSearchResults");
+      resBox.classList.toggle("hidden", !isSearching);
+
+      if (!isSearching) {
+        resBox.innerHTML = "";
+        return;
+      }
+
+      const matched = matchCoursesByQuery(q);
+      if (matched.length === 0) {
+        resBox.innerHTML = `
+          <div class="search-empty-box">
+            未找到与「${escapeHtml(q)}」相关的课程<br/>
+            <span style="font-size:14.5px;">请换个关键词，或点右上角「清空」按分类查找</span>
+          </div>
+        `;
+        return;
+      }
+
+      resBox.innerHTML = `
+        <div class="search-result-meta">
+          <span>找到 ${matched.length} 门相关课程</span>
+          <span>点右侧「＋」加入课表</span>
+        </div>
+        <div class="course-list-wrap">
+          ${matched.map(c => renderCourseCardHtml(c)).join("")}
+        </div>
+      `;
+    }
+
     function render() {
       const shell = $("#appShell");
       const hero = $("#heroHeader");
       const ovalTip = $("#heroOvalTip");
+      const isSearchingOnHome = state.view === "home" && state.searchQuery.trim().length > 0;
 
-      shell.classList.toggle("is-home", state.view === "home");
+      shell.classList.toggle("is-home", state.view === "home" && !isSearchingOnHome);
       shell.classList.toggle("is-clean-shot", state.view === "plan" && state.cleanShot);
       $("#homeView").classList.toggle("hidden", state.view !== "home");
       $("#pickerView").classList.toggle("hidden", state.view !== "picker");
@@ -3438,6 +3599,7 @@
       if (state.view === "home") {
         hero.classList.remove("compact");
         ovalTip.classList.remove("hidden");
+        renderHomeSearchArea();
       } else {
         hero.classList.add("compact");
         ovalTip.classList.add("hidden");
@@ -3594,6 +3756,32 @@
 
     $("#conflictModal").addEventListener("click", e => {
       if (e.target === $("#conflictModal")) closeConflictModal();
+    });
+
+    let isComposing = false;
+    const searchInputEl = $("#homeSearchInput");
+    searchInputEl.addEventListener("compositionstart", () => { isComposing = true; });
+    searchInputEl.addEventListener("compositionend", () => {
+      isComposing = false;
+      state.searchQuery = searchInputEl.value;
+      render();
+    });
+    searchInputEl.addEventListener("input", () => {
+      if (isComposing) return;
+      state.searchQuery = searchInputEl.value;
+      render();
+    });
+    searchInputEl.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchInputEl.blur();
+      }
+    });
+
+    $("#btnClearSearch").addEventListener("click", () => {
+      searchInputEl.value = "";
+      state.searchQuery = "";
+      render();
     });
 
     loadSavedSelection();
